@@ -1,0 +1,1588 @@
+{
+ "_note": "Juicio de un solo lector (27/12/2026), sin validación clínica. La prioridad es una propuesta pendiente del propietario, salvo el orden de la primera tanda, aceptado en `first_batch_decision`. No contiene dosis.",
+ "plans_source": "clinical/qa/MED-C22-PLAN-INTEGRAL-20261209.md",
+ "sections": {
+  "clinical-image-interpretation": [
+   "imagen",
+   "—",
+   "conclusión clínica a partir de una imagen aislada"
+  ],
+  "musculoskeletal-xray": [
+   "imagen",
+   "—",
+   "fractura o luxación no reconocida"
+  ],
+  "chest-xray": [
+   "imagen",
+   "—",
+   "neumotórax o malposición de dispositivo no reconocidos"
+  ],
+  "pocus-image": [
+   "imagen",
+   "—",
+   "falso negativo en shock o trauma"
+  ],
+  "ecg-image": [
+   "imagen",
+   "—",
+   "isquemia o arritmia no reconocida"
+  ],
+  "blood-gas-image": [
+   "imagen",
+   "—",
+   "valor o unidad mal leídos"
+  ],
+  "skin-wound-image": [
+   "imagen",
+   "—",
+   "infección necrosante no reconocida"
+  ],
+  "ct-mri-screenshot": [
+   "imagen",
+   "—",
+   "captura parcial tomada como estudio completo"
+  ],
+  "ophthalmology-image": [
+   "imagen",
+   "—",
+   "amenaza visual no reconocida"
+  ],
+  "other-clinical-image": [
+   "imagen",
+   "—",
+   "interpretación fuera de alcance"
+  ],
+  "electrolytes": [
+   "herramienta",
+   "—",
+   "derivación al ion equivocado"
+  ],
+  "observation-discharge": [
+   "herramienta",
+   "—",
+   "alta insegura"
+  ],
+  "medication-selection-safety": [
+   "herramienta",
+   "—",
+   "producto, concentración o interacción no comprobados"
+  ],
+  "ecg-pocus-integration": [
+   "herramienta",
+   "—",
+   "hallazgo aislado que cierra el diagnóstico"
+  ],
+  "pocus": [
+   "herramienta",
+   "—",
+   "estudio negativo que descarta en falso"
+  ],
+  "clinical-scores-calculators": [
+   "herramienta",
+   "—",
+   "escala usada fuera de su población"
+  ],
+  "clinical-note-diagnostic-support": [
+   "herramienta",
+   "—",
+   "dato desconocido leído como negativo"
+  ],
+  "final-human-review-gate": [
+   "herramienta",
+   "—",
+   "salida sin revisión humana"
+  ],
+  "emergency-procedures": [
+   "herramienta",
+   "—",
+   "elección o indicación errónea de la técnica"
+  ],
+  "airway-rsi": [
+   "transversal",
+   "P1",
+   "hipoxemia, colapso hemodinámico o intubación fallida"
+  ],
+  "pediatric-airway-rsi": [
+   "transversal",
+   "P1",
+   "hipoxemia y error de tamaño o dosis por peso"
+  ],
+  "sedoanalgesia": [
+   "transversal",
+   "P1",
+   "depresión respiratoria e hipotensión"
+  ],
+  "icu-sedation-analgesia-infusions": [
+   "transversal",
+   "P2",
+   "sobresedación y error de perfusión"
+  ],
+  "empiric-antibiotics": [
+   "transversal",
+   "P1",
+   "retraso o cobertura inadecuada; alergia y función renal"
+  ],
+  "pediatric-procedural-sedation": [
+   "transversal",
+   "P1",
+   "apnea y pérdida de vía aérea"
+  ],
+  "pediatric-acute-respiratory-support": [
+   "transversal",
+   "P1",
+   "fracaso respiratorio y escalada tardía"
+  ],
+  "pediatric-emergency-medications": [
+   "transversal",
+   "P1",
+   "error de dosis por peso"
+  ],
+  "pediatric-outpatient-medications": [
+   "transversal",
+   "P3",
+   "error de dosis al alta"
+  ],
+  "pediatric-iv-fluid-therapy": [
+   "transversal",
+   "P2",
+   "hiponatremia y sobrecarga"
+  ],
+  "pediatric-blood-transfusion-major-hemorrhage": [
+   "transversal",
+   "P1",
+   "exanguinación, hipocalcemia e hiperpotasemia"
+  ],
+  "iv-antihypertensive-selection": [
+   "transversal",
+   "P1",
+   "descenso excesivo de la presión arterial"
+  ],
+  "oxygen-therapy-emergency": [
+   "transversal",
+   "P2",
+   "hipoxemia o hipercapnia inducida"
+  ],
+  "high-flow-nasal-oxygen": [
+   "transversal",
+   "P2",
+   "retraso de la intubación"
+  ],
+  "noninvasive-ventilation": [
+   "transversal",
+   "P2",
+   "retraso de la intubación y aspiración"
+  ],
+  "anticoagulation-reversal": [
+   "transversal",
+   "P1",
+   "hemorragia crítica o trombosis tras revertir"
+  ],
+  "vasoactive-inotrope-infusions": [
+   "transversal",
+   "P1",
+   "error de concentración o ritmo; extravasación"
+  ],
+  "acute-ischemic-stroke": [
+   "cuadro",
+   "P1",
+   "pérdida de la ventana de reperfusión y hemorragia"
+  ],
+  "spontaneous-intracerebral-hemorrhage": [
+   "cuadro",
+   "P1",
+   "expansión del hematoma y herniación"
+  ],
+  "acute-coronary-syndrome": [
+   "cuadro",
+   "P1",
+   "retraso de la reperfusión y arritmia letal"
+  ],
+  "pulmonary-embolism": [
+   "cuadro",
+   "—",
+   "shock obstructivo y hemorragia por fibrinólisis"
+  ],
+  "sepsis-shock": [
+   "cuadro",
+   "—",
+   "retraso del antimicrobiano, de la perfusión o del control del foco"
+  ],
+  "arrhythmias-cardiac-arrest": [
+   "cuadro",
+   "P1",
+   "ritmo inestable o desfibrilable no tratado"
+  ],
+  "adult-arrhythmias": [
+   "cuadro",
+   "P1",
+   "inestabilidad y fármaco contraindicado para el ritmo"
+  ],
+  "adult-cardiac-arrest": [
+   "cuadro",
+   "P1",
+   "retraso de compresiones, desfibrilación o causa reversible"
+  ],
+  "undifferentiated-shock": [
+   "cuadro",
+   "P1",
+   "tratar el mecanismo de shock equivocado"
+  ],
+  "sodium-emergencies": [
+   "cuadro",
+   "P1",
+   "herniación y desmielinización por corrección rápida"
+  ],
+  "potassium-emergencies": [
+   "cuadro",
+   "P1",
+   "arritmia letal e hipoglucemia por insulina"
+  ],
+  "calcium-magnesium-emergencies": [
+   "cuadro",
+   "P1",
+   "arritmia, convulsión y confusión entre sales"
+  ],
+  "anaphylaxis": [
+   "cuadro",
+   "P1",
+   "retraso de la adrenalina; formas refractarias"
+  ],
+  "toxicology": [
+   "cuadro",
+   "P1",
+   "antídoto tardío o contraindicado"
+  ],
+  "pediatric-emergencies": [
+   "cuadro",
+   "P2",
+   "no reconocer al niño grave"
+  ],
+  "pediatric-cns-infection": [
+   "cuadro",
+   "P1",
+   "retraso del antimicrobiano y herniación"
+  ],
+  "pediatric-dka": [
+   "cuadro",
+   "P1",
+   "edema cerebral e hipopotasemia"
+  ],
+  "pediatric-sepsis": [
+   "cuadro",
+   "P1",
+   "retraso del antimicrobiano y sobrecarga"
+  ],
+  "pediatric-hematology-oncology-emergencies": [
+   "cuadro",
+   "P1",
+   "sepsis neutropénica, lisis tumoral y crisis falciforme"
+  ],
+  "pediatric-drowning-hypothermia": [
+   "cuadro",
+   "P1",
+   "hipoxemia y arritmia por hipotermia"
+  ],
+  "pediatric-foreign-body-emergencies": [
+   "cuadro",
+   "P1",
+   "asfixia y perforación por pila de botón"
+  ],
+  "pediatric-hypertensive-emergency": [
+   "cuadro",
+   "P1",
+   "encefalopatía e isquemia por descenso rápido"
+  ],
+  "pediatric-major-trauma": [
+   "cuadro",
+   "P1",
+   "exanguinación y vía aérea"
+  ],
+  "pediatric-head-injury": [
+   "cuadro",
+   "P1",
+   "herniación; maltrato no reconocido"
+  ],
+  "pediatric-abdominal-surgical-emergencies": [
+   "cuadro",
+   "P1",
+   "pérdida de intestino, testículo u ovario"
+  ],
+  "pediatric-adrenal-crisis": [
+   "cuadro",
+   "P1",
+   "shock e hipoglucemia"
+  ],
+  "pediatric-burns": [
+   "cuadro",
+   "P1",
+   "vía aérea, fluidos e intoxicación por humo"
+  ],
+  "pediatric-toxicology": [
+   "cuadro",
+   "P1",
+   "dosis letal pequeña y antídoto por peso"
+  ],
+  "pediatric-acute-asthma": [
+   "cuadro",
+   "P1",
+   "fracaso respiratorio"
+  ],
+  "pediatric-electrolyte-emergencies": [
+   "cuadro",
+   "P1",
+   "arritmia, convulsión y corrección rápida"
+  ],
+  "febrile-infant-0-90-days": [
+   "cuadro",
+   "P1",
+   "infección bacteriana invasiva no reconocida"
+  ],
+  "bronchiolitis": [
+   "cuadro",
+   "P2",
+   "apnea y agotamiento"
+  ],
+  "croup": [
+   "cuadro",
+   "P2",
+   "obstrucción de vía aérea alta"
+  ],
+  "pediatric-dehydration-shock": [
+   "cuadro",
+   "P1",
+   "shock hipovolémico e hipoglucemia"
+  ],
+  "pediatric-shock": [
+   "cuadro",
+   "P1",
+   "shock no reconocido antes de la hipotensión"
+  ],
+  "pediatric-arrhythmias": [
+   "cuadro",
+   "P1",
+   "ritmo inestable y energía o dosis por peso"
+  ],
+  "pediatric-cardiac-arrest": [
+   "cuadro",
+   "P1",
+   "hipoxia no corregida y retraso de adrenalina"
+  ],
+  "pediatric-status-epilepticus": [
+   "cuadro",
+   "P1",
+   "retraso de la segunda línea y apnea"
+  ],
+  "pediatric-fever-3-months-5-years": [
+   "cuadro",
+   "P2",
+   "infección grave no reconocida"
+  ],
+  "trauma-major-hemorrhage": [
+   "cuadro",
+   "P1",
+   "exanguinación y coagulopatía"
+  ],
+  "major-burns": [
+   "cuadro",
+   "P1",
+   "vía aérea, fluidos y síndrome compartimental"
+  ],
+  "smoke-inhalation-toxic-injury": [
+   "cuadro",
+   "P1",
+   "monóxido de carbono, cianuro y edema de vía aérea"
+  ],
+  "obstetric-emergencies": [
+   "cuadro",
+   "P1",
+   "muerte materna por hemorragia, eclampsia o sepsis"
+  ],
+  "hypertensive-emergencies": [
+   "cuadro",
+   "P1",
+   "isquemia por descenso excesivo; objetivo distinto por síndrome"
+  ],
+  "acute-respiratory-failure": [
+   "cuadro",
+   "P1",
+   "hipoxemia y escalada tardía"
+  ],
+  "acute-severe-asthma": [
+   "cuadro",
+   "P1",
+   "agotamiento y parada respiratoria"
+  ],
+  "copd-exacerbation": [
+   "cuadro",
+   "P1",
+   "hipercapnia y fracaso ventilatorio"
+  ],
+  "life-threatening-hemoptysis": [
+   "cuadro",
+   "P1",
+   "asfixia"
+  ],
+  "tension-pneumothorax": [
+   "cuadro",
+   "P1",
+   "parada por retraso de la descompresión"
+  ],
+  "status-epilepticus": [
+   "cuadro",
+   "P1",
+   "retraso de la segunda línea y vía aérea"
+  ],
+  "altered-consciousness": [
+   "cuadro",
+   "P1",
+   "causa reversible no tratada"
+  ],
+  "headache-sah": [
+   "cuadro",
+   "P1",
+   "resangrado e hidrocefalia"
+  ],
+  "cns-infection": [
+   "cuadro",
+   "P1",
+   "retraso del antimicrobiano"
+  ],
+  "traumatic-intracranial-mass-effect": [
+   "cuadro",
+   "P1",
+   "herniación"
+  ],
+  "acute-spinal-cord-compression": [
+   "cuadro",
+   "P1",
+   "paraplejia por retraso"
+  ],
+  "cauda-equina-conus-emergency": [
+   "cuadro",
+   "P1",
+   "daño esfinteriano permanente"
+  ],
+  "upper-gi-bleeding": [
+   "cuadro",
+   "P1",
+   "exanguinación y aspiración"
+  ],
+  "lower-gi-bleeding": [
+   "cuadro",
+   "P2",
+   "shock hemorrágico"
+  ],
+  "acute-mesenteric-ischemia": [
+   "cuadro",
+   "P1",
+   "necrosis intestinal"
+  ],
+  "acute-abdomen": [
+   "cuadro",
+   "P1",
+   "perforación, sepsis y retraso quirúrgico"
+  ],
+  "abdominal-aortic-aneurysm": [
+   "cuadro",
+   "P1",
+   "rotura"
+  ],
+  "urologic-emergencies": [
+   "cuadro",
+   "P1",
+   "pérdida testicular y obstrucción infectada"
+  ],
+  "endocrine-metabolic": [
+   "cuadro",
+   "P1",
+   "hipoglucemia y crisis no reconocidas"
+  ],
+  "adrenal-crisis": [
+   "cuadro",
+   "P1",
+   "shock por retraso del corticoide"
+  ],
+  "thyroid-storm": [
+   "cuadro",
+   "P1",
+   "fracaso cardiaco y orden erróneo de fármacos"
+  ],
+  "myxedema-coma": [
+   "cuadro",
+   "P1",
+   "hipoventilación; corticoide antes que tiroxina"
+  ],
+  "diabetic-ketoacidosis-hhs": [
+   "cuadro",
+   "P1",
+   "hipopotasemia y edema cerebral"
+  ],
+  "acid-base-emergencies": [
+   "cuadro",
+   "P2",
+   "causa tóxica o ventilatoria no reconocida"
+  ],
+  "aki-nephrology": [
+   "cuadro",
+   "P2",
+   "hiperpotasemia y sobrecarga"
+  ],
+  "rhabdomyolysis": [
+   "cuadro",
+   "P2",
+   "hiperpotasemia y fracaso renal"
+  ],
+  "acute-liver-failure": [
+   "cuadro",
+   "P1",
+   "edema cerebral y retraso de antídoto o traslado"
+  ],
+  "pancreatitis": [
+   "cuadro",
+   "P2",
+   "fracaso orgánico y sepsis biliar"
+  ],
+  "hematology-oncology": [
+   "cuadro",
+   "P1",
+   "neutropenia febril y lisis tumoral"
+  ],
+  "ophthalmology-emergencies": [
+   "cuadro",
+   "P1",
+   "pérdida visual irreversible"
+  ],
+  "ent-emergencies": [
+   "cuadro",
+   "P1",
+   "obstrucción de vía aérea"
+  ],
+  "dermatology-severe": [
+   "cuadro",
+   "P2",
+   "fracaso cutáneo y sepsis"
+  ],
+  "soft-tissue-infections": [
+   "cuadro",
+   "P1",
+   "retraso quirúrgico en infección necrosante"
+  ],
+  "orthopedic-emergencies": [
+   "cuadro",
+   "P1",
+   "pérdida de extremidad e infección articular"
+  ],
+  "acute-musculoskeletal-pain": [
+   "cuadro",
+   "P3",
+   "bandera roja no reconocida"
+  ],
+  "geriatric-emergencies": [
+   "cuadro",
+   "P2",
+   "presentación atípica y yatrogenia"
+  ],
+  "delirium": [
+   "cuadro",
+   "P2",
+   "causa grave no buscada"
+  ],
+  "syncope-falls-frailty": [
+   "cuadro",
+   "P2",
+   "causa cardiaca no reconocida"
+  ],
+  "psychiatric-emergencies": [
+   "cuadro",
+   "P2",
+   "causa orgánica no buscada y sobresedación"
+  ],
+  "suicide-risk": [
+   "cuadro",
+   "P2",
+   "alta insegura"
+  ],
+  "alcohol-withdrawal": [
+   "cuadro",
+   "P1",
+   "convulsión, delirium tremens y Wernicke"
+  ],
+  "environmental-emergencies": [
+   "cuadro",
+   "P1",
+   "hipertermia o hipotermia extremas"
+  ],
+  "emergency-infectious-diseases": [
+   "cuadro",
+   "P2",
+   "sepsis o aislamiento tardíos"
+  ],
+  "non-coronary-chest-pain": [
+   "cuadro",
+   "P2",
+   "rotura esofágica o miocarditis no reconocidas"
+  ],
+  "acute-heart-failure": [
+   "cuadro",
+   "P1",
+   "fracaso respiratorio y shock"
+  ],
+  "cardiogenic-shock": [
+   "cuadro",
+   "P1",
+   "hipoperfusión y retraso de reperfusión"
+  ],
+  "acute-aortic-syndrome": [
+   "cuadro",
+   "P1",
+   "rotura; antitrombótico erróneo"
+  ],
+  "cardiac-tamponade-pericardial-emergency": [
+   "cuadro",
+   "P1",
+   "parada por retraso del drenaje"
+  ],
+  "critical-valvular-disease": [
+   "cuadro",
+   "P1",
+   "colapso por vasodilatador inadecuado"
+  ],
+  "infective-endocarditis": [
+   "cuadro",
+   "P2",
+   "embolia y fracaso valvular"
+  ],
+  "dvt": [
+   "cuadro",
+   "P2",
+   "embolia pulmonar y extremidad amenazada"
+  ],
+  "device-complications": [
+   "cuadro",
+   "P1",
+   "estimulación fallida o descargas repetidas"
+  ]
+ },
+ "plans": {
+  "pulmonary-embolism": {
+   "keys": [
+    "embolia-pulmonar"
+   ],
+   "scope": "embolia pulmonar del adulto",
+   "missing": "fondaparinux no se genera sin datos del caso",
+   "whole_section": true
+  },
+  "sepsis-shock": {
+   "keys": [
+    "sepsis-shock"
+   ],
+   "scope": "sepsis y shock séptico del adulto",
+   "missing": "antimicrobianos por foco sin auditar por opción",
+   "whole_section": true
+  },
+  "acute-ischemic-stroke": {
+   "keys": [
+    "ictus-isquemico"
+   ],
+   "scope": "trombólisis estándar, antiagregación, control tensional por fase y guía visible de trombectomía, complicaciones y edema",
+   "missing": "dosis en ventana extendida y del despertar, por decisión del propietario; técnica de trombectomía y segundo lector de lo añadido (ICT-01 a ICT-12)",
+   "whole_section": false
+  },
+  "acute-heart-failure": {
+   "keys": [
+    "edema-agudo-pulmon"
+   ],
+   "scope": "edema agudo de pulmón",
+   "missing": "insuficiencia cardiaca sin edema y cotejo de la pauta con ESC 2026",
+   "whole_section": false
+  },
+  "adult-arrhythmias": {
+   "keys": [
+    "bradicardia"
+   ],
+   "scope": "bradicardia sintomática",
+   "missing": "taquiarritmias; la bradicardia se cotejó el 27/12/2026 (BRA-01 a BRA-10): ya recoge la aminofilina de la denervación, el glucagón, el riesgo de asistolia, la percusión y las notas de producto españolas",
+   "whole_section": false
+  },
+  "acute-severe-asthma": {
+   "keys": [
+    "asma-adulto"
+   ],
+   "scope": "crisis moderada o grave",
+   "missing": "rescate de riesgo vital y ventilación",
+   "whole_section": false
+  },
+  "copd-exacerbation": {
+   "keys": [
+    "epoc-agudizado"
+   ],
+   "scope": "agudización sin ventilación inmediata",
+   "missing": "hipercapnia y ventilación",
+   "whole_section": false
+  },
+  "anaphylaxis": {
+   "keys": [
+    "anafilaxia-adulto"
+   ],
+   "scope": "primera línea del adulto",
+   "missing": "forma refractaria y pediatría",
+   "whole_section": false
+  },
+  "emergency-infectious-diseases": {
+   "keys": [
+    "nac-no-grave",
+    "neumonia-grave",
+    "gastroenteritis-adulto"
+   ],
+   "scope": "neumonía comunitaria y gastroenteritis",
+   "missing": "el resto de infecciones",
+   "whole_section": false
+  },
+  "urologic-emergencies": {
+   "keys": [
+    "cistitis-no-complicada",
+    "pielonefritis-estable",
+    "colico-renal"
+   ],
+   "scope": "cistitis, pielonefritis estable y cólico renal",
+   "missing": "torsión, obstrucción infectada, retención, priapismo y hematuria con coágulos",
+   "whole_section": false
+  },
+  "acute-musculoskeletal-pain": {
+   "keys": [
+    "lumbalgia-aguda"
+   ],
+   "scope": "lumbalgia aguda no específica",
+   "missing": "otros dolores agudos",
+   "whole_section": false
+  },
+  "headache-sah": {
+   "keys": [
+    "migrana-aguda"
+   ],
+   "scope": "migraña conocida",
+   "missing": "hemorragia subaracnoidea y cefalea secundaria",
+   "whole_section": false
+  },
+  "dermatology-severe": {
+   "keys": [
+    "urticaria-aguda"
+   ],
+   "scope": "urticaria sin anafilaxia",
+   "missing": "SJS/NET, DRESS y púrpura fulminante",
+   "whole_section": false
+  },
+  "endocrine-metabolic": {
+   "keys": [
+    "hipoglucemia-adulto"
+   ],
+   "scope": "hipoglucemia en diabetes",
+   "missing": "hipoglucemia de otra causa y apoplejía hipofisaria",
+   "whole_section": false
+  }
+ },
+ "without_section": [
+  {
+   "title": "Hemorragia posparto",
+   "population": [
+    "pregnancy"
+   ],
+   "priority": "P1",
+   "search": "postpartum ha?emorrhage|hemorragia posparto",
+   "home": "`obstetric-emergencies`",
+   "risk": "exanguinación",
+   "profiles": [
+    "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
+   ]
+  },
+  {
+   "title": "Sepsis materna y puerperal",
+   "population": [
+    "pregnancy"
+   ],
+   "priority": "P1",
+   "search": "puerperal|maternal sepsis|postpartum sepsis",
+   "home": "`obstetric-emergencies`",
+   "risk": "muerte materna",
+   "profiles": []
+  },
+  {
+   "title": "Embarazo ectópico",
+   "population": [
+    "pregnancy"
+   ],
+   "priority": "P1",
+   "search": "ectopic pregnan\\w*|embarazo ectópico",
+   "home": "`obstetric-emergencies`",
+   "risk": "hemorragia interna",
+   "profiles": []
+  },
+  {
+   "title": "Parto inminente y complicaciones",
+   "population": [
+    "pregnancy",
+    "neonatal"
+   ],
+   "priority": "P1",
+   "search": "shoulder dystocia|cord prolapse|imminent (birth|delivery)|parto vaginal inminente|distocia|prolapso de cordón",
+   "home": "`obstetric-emergencies`; hay fichas PROC-OBS",
+   "risk": "hipoxia fetal y hemorragia materna",
+   "profiles": []
+  },
+  {
+   "title": "Reanimación neonatal al nacer",
+   "population": [
+    "neonatal"
+   ],
+   "priority": "P1",
+   "search": "newborn (life support|resuscitation)|neonatal (life support|resuscitation)|reanimación neonatal",
+   "home": "sección nueva",
+   "risk": "hipoxia",
+   "profiles": []
+  },
+  {
+   "title": "Neonato grave: cardiopatía ductal o error metabólico",
+   "population": [
+    "neonatal"
+   ],
+   "priority": "P1",
+   "search": "duct-dependent|ductal-dependent|alprostadil|inborn error",
+   "home": "sección nueva",
+   "risk": "colapso por cierre ductal",
+   "profiles": []
+  },
+  {
+   "title": "Isquemia aguda de extremidad",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "acute limb isch\\w+|isquemia aguda de (la )?extremidad",
+   "home": "sección nueva",
+   "risk": "pérdida de extremidad",
+   "profiles": [
+    "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
+   ]
+  },
+  {
+   "title": "Síndrome de Guillain-Barré y crisis miasténica",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "guillain|myasthenic crisis|crisis miasténica",
+   "home": "sección nueva",
+   "risk": "fracaso ventilatorio y fármacos que agravan",
+   "profiles": [
+    "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
+   ]
+  },
+  {
+   "title": "Cirrosis descompensada, peritonitis bacteriana espontánea y encefalopatía",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "spontaneous bacterial peritonitis|decompensated cirrhosis|hepatorenal|cirrho\\w+",
+   "home": "sección nueva",
+   "risk": "sepsis y fracaso renal",
+   "profiles": [
+    "tx-cirrhosis-decompensation-sbp-he-and-hrs-aki-adult"
+   ]
+  },
+  {
+   "title": "Púrpura trombótica trombocitopénica y otras microangiopatías",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "thrombotic thrombocytopenic|thrombotic microangiopath\\w+|\\bTTP\\b",
+   "home": "`hematology-oncology`",
+   "risk": "retraso del recambio plasmático",
+   "profiles": []
+  },
+  {
+   "title": "Angioedema hereditario o por IECA",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "hereditary angio-?edema|icatibant|C1[- ](esterase )?inhibitor|bradykinin",
+   "home": "`anaphylaxis` o sección nueva",
+   "risk": "asfixia; no responde como la anafilaxia",
+   "profiles": []
+  },
+  {
+   "title": "Epiglotitis e infección cervical profunda",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "epiglottitis|supraglottitis|ludwig|deep-neck|retropharyngeal",
+   "home": "`ent-emergencies`, ampliar",
+   "risk": "obstrucción de vía aérea",
+   "profiles": []
+  },
+  {
+   "title": "Cuerpo extraño en la vía aérea del adulto",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "choking|foreign[- ]body airway obstruction",
+   "home": "sección nueva",
+   "risk": "asfixia",
+   "profiles": []
+  },
+  {
+   "title": "Neumotórax sin tensión y hemotórax",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "spontaneous pneumothorax|simple pneumothorax|ha?emothorax",
+   "home": "sección nueva",
+   "risk": "progresión a tensión",
+   "profiles": []
+  },
+  {
+   "title": "Traumatismo torácico y abdominal del adulto",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "flail chest|blunt (chest|cardiac|abdominal) \\w+|abdominal trauma|rib fracture",
+   "home": "`trauma-major-hemorrhage`, ampliar",
+   "risk": "hemorragia oculta",
+   "profiles": []
+  },
+  {
+   "title": "Traumatismo en la embarazada",
+   "population": [
+    "pregnancy"
+   ],
+   "priority": "P1",
+   "search": "trauma[^.]{0,40}pregnan\\w+|pregnan\\w+[^.]{0,40}trauma|histerotomía resucitativa",
+   "home": "sección nueva",
+   "risk": "desprendimiento de placenta",
+   "profiles": []
+  },
+  {
+   "title": "Lesión medular traumática",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "(traumatic|acute) spinal cord injury|neurogenic shock",
+   "home": "`acute-spinal-cord-compression`, ampliar",
+   "risk": "hipoventilación y shock neurogénico",
+   "profiles": [
+    "tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult"
+   ]
+  },
+  {
+   "title": "Trombosis venosa cerebral y arteritis de células gigantes",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "cerebral venous (sinus )?thrombosis|venous sinus thrombosis|(?-i:\\bCVT\\b)|giant[- ]cell arteritis",
+   "home": "`headache-sah` o sección nueva",
+   "risk": "infarto venoso y ceguera",
+   "profiles": [
+    "tx-high-risk-acute-headache-gca-and-cvt-adult"
+   ]
+  },
+  {
+   "title": "Agresión sexual",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "sexual (assault|abuse|violence)",
+   "home": "sección nueva",
+   "risk": "profilaxis a tiempo, prueba forense y seguridad",
+   "profiles": []
+  },
+  {
+   "title": "Malaria grave",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "severe malaria|artesunate|falciparum",
+   "home": "`emergency-infectious-diseases` o sección nueva",
+   "risk": "retraso del tratamiento",
+   "profiles": []
+  },
+  {
+   "title": "Tóxicos colinérgicos y agentes químicos",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "organophosph\\w+|nerve agent|pralidoxime",
+   "home": "`toxicology`, ampliar",
+   "risk": "broncorrea y contaminación del equipo",
+   "profiles": []
+  },
+  {
+   "title": "Transfusión: reacciones graves",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "transfusion reaction|(?-i:\\bTRALI\\b|\\bTACO\\b)|ha?emolytic transfusion",
+   "home": "sección nueva",
+   "risk": "hemólisis y fracaso respiratorio",
+   "profiles": []
+  },
+  {
+   "title": "Torsión ovárica del adulto",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "(ovarian|adnexal) torsion",
+   "home": "`acute-abdomen`, ampliar",
+   "risk": "pérdida ovárica",
+   "profiles": []
+  },
+  {
+   "title": "Púrpura fulminante y meningococemia del adulto",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "purpura fulminans|meningococc?(emia|aemia)",
+   "home": "`sepsis-shock` o `cns-infection`",
+   "risk": "muerte en horas",
+   "profiles": []
+  },
+  {
+   "title": "Ingestión de cáusticos",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "caustic ingest\\w+|corrosive (ingest\\w+|injur\\w+)|caustic (material|injur\\w+|substance)",
+   "home": "`toxicology`, ampliar",
+   "risk": "perforación y vía aérea",
+   "profiles": []
+  },
+  {
+   "title": "Electrocución y fulguración",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "electrical (injur\\w+|burn\\w*)|lightning",
+   "home": "`environmental-emergencies`, ampliar",
+   "risk": "arritmia y lesión profunda",
+   "profiles": []
+  },
+  {
+   "title": "Enfermedad por descompresión",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "decompression sickness|arterial gas embol\\w+",
+   "home": "`environmental-emergencies`, ampliar",
+   "risk": "retraso de la cámara hiperbárica",
+   "profiles": []
+  },
+  {
+   "title": "Mal de altura",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "high[- ]altitude|altitude (illness|sickness)|mountain sickness",
+   "home": "`environmental-emergencies`, ampliar",
+   "risk": "edema cerebral o pulmonar",
+   "profiles": []
+  },
+  {
+   "title": "Congelación",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "frostbite",
+   "home": "`environmental-emergencies`, ampliar",
+   "risk": "amputación",
+   "profiles": []
+  },
+  {
+   "title": "Tétanos, botulismo y rabia",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "\\btetanus\\b|botulism|\\brabies\\b",
+   "home": "`emergency-infectious-diseases`, ampliar",
+   "risk": "profilaxis omitida y fracaso respiratorio",
+   "profiles": []
+  },
+  {
+   "title": "Profilaxis postexposición a VIH y virus hepáticos",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "post-?exposure prophylaxis",
+   "home": "sección nueva",
+   "risk": "pérdida de la ventana",
+   "profiles": []
+  },
+  {
+   "title": "Enfermedad inflamatoria pélvica",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "pelvic inflammatory|tubo-?ovarian",
+   "home": "`acute-abdomen` o sección nueva",
+   "risk": "absceso y sepsis",
+   "profiles": []
+  },
+  {
+   "title": "Virus de alta consecuencia",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "ebola|viral ha?emorrhagic fever|high[- ]consequence infect\\w+",
+   "home": "`emergency-infectious-diseases`, ampliar",
+   "risk": "contagio del equipo",
+   "profiles": []
+  },
+  {
+   "title": "Shock tóxico",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "toxic shock",
+   "home": "`sepsis-shock` o `soft-tissue-infections`",
+   "risk": "control del foco tardío",
+   "profiles": []
+  },
+  {
+   "title": "Absceso periamigdalino",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "peritonsillar abscess|quinsy|absceso periamigdalino",
+   "home": "`ent-emergencies`, ampliar",
+   "risk": "obstrucción y extensión",
+   "profiles": []
+  },
+  {
+   "title": "Impactación alimentaria esofágica del adulto",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "food bolus|food impaction|esophageal impaction",
+   "home": "`acute-abdomen` o sección nueva",
+   "risk": "perforación",
+   "profiles": []
+  },
+  {
+   "title": "Obstrucción intestinal y hernia incarcerada del adulto",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "bowel obstruction|incarcerated hernia|strangulated hernia|intestinal obstruction",
+   "home": "`acute-abdomen`, ampliar",
+   "risk": "estrangulación",
+   "profiles": []
+  },
+  {
+   "title": "Gota aguda",
+   "population": [
+    "adult"
+   ],
+   "priority": "P3",
+   "search": "\\bgout\\b",
+   "home": "sección nueva",
+   "risk": "confundirla con artritis séptica",
+   "profiles": [
+    "tx-acute-gout-flare-adult"
+   ]
+  },
+  {
+   "title": "Retención urinaria aguda",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "(acute )?urinary retention|retención urinaria",
+   "home": "`urologic-emergencies`, ampliar",
+   "risk": "fracaso renal y compresión medular no reconocida",
+   "profiles": [
+    "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
+   ]
+  },
+  {
+   "title": "Vértigo agudo",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "\\bvertigo\\b|(?-i:\\bHINTS\\b)|vestibular",
+   "home": "sección nueva",
+   "risk": "ictus de fosa posterior no reconocido",
+   "profiles": []
+  },
+  {
+   "title": "Accidente isquémico transitorio",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "transient isch(a)?emic attack|(?-i:\\bTIA\\b)",
+   "home": "`acute-ischemic-stroke`, ampliar",
+   "risk": "ictus precoz",
+   "profiles": []
+  },
+  {
+   "title": "Paciente en diálisis",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "missed dialysis|dialysis (patient|access|catheter)",
+   "home": "`aki-nephrology`, ampliar",
+   "risk": "hiperpotasemia y sangrado del acceso",
+   "profiles": []
+  },
+  {
+   "title": "Crisis falciforme del adulto",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "sickle[- ]cell",
+   "home": "`hematology-oncology`, ampliar",
+   "risk": "síndrome torácico agudo",
+   "profiles": []
+  },
+  {
+   "title": "Hemofilia y otros trastornos hemorrágicos",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P1",
+   "search": "\\bha?emophilia\\b|von willebrand",
+   "home": "`hematology-oncology`, ampliar",
+   "risk": "hemorragia sin factor",
+   "profiles": []
+  },
+  {
+   "title": "Abstinencia de opioides",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "opioid withdrawal|buprenorphine",
+   "home": "`psychiatric-emergencies` o sección nueva",
+   "risk": "recaída y sobredosis",
+   "profiles": []
+  },
+  {
+   "title": "Estimulantes y otras drogas recreativas",
+   "population": [
+    "adult"
+   ],
+   "priority": "P1",
+   "search": "cocaine|amphetamine|\\bMDMA\\b|sympathomimetic tox\\w+",
+   "home": "`toxicology`, ampliar",
+   "risk": "hipertermia, isquemia y arritmia",
+   "profiles": []
+  },
+  {
+   "title": "Violencia de pareja",
+   "population": [
+    "adult"
+   ],
+   "priority": "P2",
+   "search": "intimate partner|domestic violence",
+   "home": "sección nueva",
+   "risk": "alta insegura",
+   "profiles": []
+  },
+  {
+   "title": "Cuidados al final de la vida en urgencias",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "end[- ]of[- ]life|palliative",
+   "home": "sección nueva",
+   "risk": "síntomas sin tratar y medidas desproporcionadas",
+   "profiles": []
+  },
+  {
+   "title": "Incidente con múltiples víctimas",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "mass[- ]casualty|major incident",
+   "home": "sección nueva",
+   "risk": "clasificación errónea",
+   "profiles": []
+  },
+  {
+   "title": "Exposición química, biológica, radiológica o nuclear",
+   "population": [
+    "adult",
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "\\bCBRN\\b|radiation (injur\\w+|exposure|syndrome)",
+   "home": "sección nueva",
+   "risk": "contaminación secundaria",
+   "profiles": []
+  },
+  {
+   "title": "BRUE",
+   "population": [
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "brief resolved unexplained|(?-i:\\bBRUE\\b)",
+   "home": "sección nueva",
+   "risk": "causa grave no reconocida",
+   "profiles": []
+  },
+  {
+   "title": "Convulsión febril",
+   "population": [
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "febrile (seizure|convulsion)s?",
+   "home": "`pediatric-status-epilepticus` o sección nueva",
+   "risk": "infección del SNC no reconocida",
+   "profiles": []
+  },
+  {
+   "title": "Enfermedad de Kawasaki",
+   "population": [
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "kawasaki",
+   "home": "`pediatric-fever-3-months-5-years`, ampliar",
+   "risk": "aneurisma coronario",
+   "profiles": []
+  },
+  {
+   "title": "Ictericia neonatal grave",
+   "population": [
+    "neonatal"
+   ],
+   "priority": "P2",
+   "search": "neonatal jaundice|hyperbilirubin\\w+|kernicterus",
+   "home": "sección nueva",
+   "risk": "encefalopatía bilirrubínica",
+   "profiles": []
+  },
+  {
+   "title": "Cojera infantil y cadera aguda",
+   "population": [
+    "pediatric"
+   ],
+   "priority": "P2",
+   "search": "slipped (capital|upper)|transient synovitis|irritable hip|limping child",
+   "home": "sección nueva",
+   "risk": "artritis séptica no reconocida",
+   "profiles": []
+  },
+  {
+   "title": "Vasculitis por IgA",
+   "population": [
+    "pediatric"
+   ],
+   "priority": "P3",
+   "search": "IgA vasculitis|henoch",
+   "home": "sección nueva",
+   "risk": "afectación renal e intestinal",
+   "profiles": []
+  }
+ ],
+ "procedure_families": {
+  "PROC-AIR": "hipoxemia",
+  "PROC-CV": "parada o ritmo no tratado",
+  "PROC-ENT": "sangrado o vía aérea",
+  "PROC-EYE": "pérdida visual",
+  "PROC-GI": "perforación o aspiración",
+  "PROC-GU": "lesión uretral o isquemia",
+  "PROC-NEURO": "herniación o infección",
+  "PROC-OBS": "muerte materna o fetal",
+  "PROC-ORTHO": "daño neurovascular",
+  "PROC-PED": "hipoxemia y tamaño o dosis por peso",
+  "PROC-SP": "pérdida de extremidad o toxicidad",
+  "PROC-THX": "colapso cardiorrespiratorio",
+  "PROC-TRA": "exanguinación o lesión medular",
+  "PROC-US": "punción errónea",
+  "PROC-VASC": "punción arterial, infección o extravasación",
+  "PROC-WND": "toxicidad anestésica o lesión oculta"
+ },
+ "procedures_p1": [
+  "PROC-AIR-001",
+  "PROC-AIR-005",
+  "PROC-AIR-006",
+  "PROC-AIR-007",
+  "PROC-AIR-008",
+  "PROC-AIR-009",
+  "PROC-AIR-010",
+  "PROC-AIR-012",
+  "PROC-AIR-013",
+  "PROC-AIR-015",
+  "PROC-AIR-016",
+  "PROC-AIR-017",
+  "PROC-CV-001",
+  "PROC-CV-002",
+  "PROC-CV-003",
+  "PROC-CV-004",
+  "PROC-CV-006",
+  "PROC-CV-007",
+  "PROC-CV-009",
+  "PROC-CV-010",
+  "PROC-THX-001",
+  "PROC-THX-002",
+  "PROC-THX-003",
+  "PROC-THX-009",
+  "PROC-THX-010",
+  "PROC-TRA-001",
+  "PROC-TRA-002",
+  "PROC-TRA-003",
+  "PROC-TRA-004",
+  "PROC-OBS-001",
+  "PROC-OBS-003",
+  "PROC-OBS-004",
+  "PROC-OBS-005",
+  "PROC-OBS-007",
+  "PROC-OBS-008",
+  "PROC-OBS-009",
+  "PROC-PED-001",
+  "PROC-PED-002",
+  "PROC-PED-003",
+  "PROC-PED-004",
+  "PROC-PED-005",
+  "PROC-PED-010",
+  "PROC-PED-011",
+  "PROC-VASC-003",
+  "PROC-VASC-004",
+  "PROC-VASC-005",
+  "PROC-EYE-001",
+  "PROC-EYE-008",
+  "PROC-SP-004",
+  "PROC-SP-008",
+  "PROC-SP-009",
+  "PROC-SP-011",
+  "PROC-WND-019"
+ ],
+ "procedures_p3": [
+  "PROC-ENT-007",
+  "PROC-ENT-008",
+  "PROC-GI-005",
+  "PROC-GI-006",
+  "PROC-GI-007",
+  "PROC-EYE-003",
+  "PROC-EYE-005",
+  "PROC-ORTHO-012",
+  "PROC-ORTHO-013",
+  "PROC-ORTHO-014",
+  "PROC-ORTHO-015",
+  "PROC-ORTHO-016",
+  "PROC-ORTHO-017",
+  "PROC-ORTHO-018",
+  "PROC-ORTHO-023",
+  "PROC-WND-009",
+  "PROC-WND-010",
+  "PROC-WND-011",
+  "PROC-WND-012",
+  "PROC-WND-013",
+  "PROC-WND-014",
+  "PROC-WND-016",
+  "PROC-WND-018",
+  "PROC-WND-021",
+  "PROC-WND-022"
+ ],
+ "neonatal_procedures": [
+  "PROC-PED-011"
+ ],
+ "first_batch_decision": {
+  "id": "PLAN-INV-01",
+  "date": "2026-12-27",
+  "question": "¿Aceptas el orden propuesto de los diez primeros cuadros?",
+  "answer_literal": "Acepto el orden propuesto de los diez primeros cuadros",
+  "version": "commit 91c1d7c1b60e4bfb85f791c617bf091071c6ce0a; INVENTARIO_PLANES_20261227.md SHA-256 fe6e93cc7b5e2962be5ac38e450e9c86657e8817b0a41a0df65c912dfb46335d",
+  "scope": "orden de trabajo de la primera tanda de diez cuadros",
+  "not_covered": "contenido clínico, dosis o validación de ningún plan; prioridad propuesta del resto de filas; fusión; uso asistencial"
+ },
+ "first_batch_proposed": [
+  {
+   "what": "`acute-ischemic-stroke`: cotejar el plan con el canon actual",
+   "why": "el plan deja fuera la ventana extendida y del despertar; el canon se ha ampliado mucho desde que se acreditó"
+  },
+  {
+   "what": "`adult-arrhythmias`: actualizar bradicardia",
+   "why": "el plan excluía la atropina en trasplantados, pero no recogía la aminofilina ni la percusión precordial del canon; cotejado y aplicado el 27/12/2026 (BRA-01 a BRA-10), queda pendiente el bloque de taquiarritmias"
+  },
+  {
+   "what": "Hemorragia posparto, dentro de `obstetric-emergencies`",
+   "why": "solo hay fichas técnicas y un perfil candidato; muerte materna evitable"
+  },
+  {
+   "what": "`adult-cardiac-arrest` y `pediatric-cardiac-arrest`",
+   "why": "máxima urgencia; el adulto ya tiene plan de referencia en simulación"
+  },
+  {
+   "what": "`status-epilepticus` y `pediatric-status-epilepticus`",
+   "why": "tiempo-dependiente; canon con dosis y perfil candidato"
+  },
+  {
+   "what": "`potassium-emergencies`",
+   "why": "arritmia letal; ya tiene plan de referencia en simulación"
+  },
+  {
+   "what": "`anaphylaxis`: forma refractaria y pediatría",
+   "why": "el plan solo cubre la primera línea del adulto"
+  },
+  {
+   "what": "`acute-severe-asthma` y `copd-exacerbation`: rama de riesgo vital",
+   "why": "los planes excluyen el rescate y la ventilación"
+  },
+  {
+   "what": "`pediatric-sepsis` y `febrile-infant-0-90-days`",
+   "why": "ningún cuadro grave pediátrico tiene plan; solo hay planes ambulatorios en simulación"
+  },
+  {
+   "what": "Cuadros sin sección con perfil candidato: isquemia aguda de extremidad y Guillain-Barré o crisis miasténica",
+   "why": "ya hay investigación depositada; falta el canon"
+  }
+ ]
+}

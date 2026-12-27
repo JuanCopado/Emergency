@@ -73,7 +73,7 @@ describe('action eligibility across the eighteen adult plans',()=>{
   it.each([
     ['embolia-pulmonar',{branch:'intermediate',option:'enoxaparin'},{weight:''},'treatment:enoxaparin'],
     ['neumonia-grave',{branch:'severe',capConfirmed:true,resistance:'low',mrsa:'no',steroid:'include',steroidContra:'no'},{steroidContra:'yes'},'treatment:cap-hydrocortisone'],
-    ['bradicardia',{branch:'unstable',framework:'erc',advancedBlock:'no',atropineGiven:'0',secondary:'none'},{atropineGiven:'0.4'},'treatment:atropine'],
+    ['bradicardia',{branch:'unstable',framework:'erc',advancedBlock:'no',denervated:'no',asystoleRisk:'no',bradyCause:'unknown',atropineGiven:'0',secondary:'none'},{atropineGiven:'0.4'},'treatment:atropine'],
     ['ictus-isquemico',{branch:'ivt',option:'tenecteplase',imaging:'no-bleed',onsetMinutes:'120',dbp:'80',glucose:'100',glucoseUnit:'mgdl',nihss:'6',disabling:'yes',lyticClear:true},{weight:''},'decision:stroke-ivt'],
   ] as const)('enforces local prerequisites in %s without blocking the initial diagnostic circuit',(key,patch,negative,id)=>{
     const plan=(additional:Partial<FourContext>)=>verifiedFourPlan(key,{...emptyFourContext,...common,...patch,...additional});

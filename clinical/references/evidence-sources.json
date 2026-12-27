@@ -393,25 +393,6 @@
       ]
     },
     {
-      "source_id": "src-287a5bbd",
-      "title": "AHA/ASA acute ischemic stroke guideline",
-      "organization": "AHA/ASA",
-      "source_type": "guideline",
-      "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke",
-      "persistent_id": null,
-      "version": "AHA/ASA 2026",
-      "publication_date": null,
-      "last_verified": "2026-12-23",
-      "language": null,
-      "jurisdiction": null,
-      "license_status": "unknown",
-      "provenance": "legacy_evidence_registry",
-      "compound_identity": false,
-      "modules": [
-        "acute-ischemic-stroke"
-      ]
-    },
-    {
       "source_id": "src-2bcce0aa",
       "title": "ATS noninvasive respiratory support guideline; ERS/ATS NIV guideline; BTS/ICS acute hypercapnic respiratory failure guideline; NHS GGC NIV protocol in COPD",
       "organization": "ERS",
@@ -2584,6 +2565,25 @@
       "compound_identity": true,
       "modules": [
         "acute-abdomen"
+      ]
+    },
+    {
+      "source_id": "src-d3f734dc",
+      "title": "AHA/ASA acute ischemic stroke guideline",
+      "organization": "AHA/ASA",
+      "source_type": "guideline",
+      "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke",
+      "persistent_id": null,
+      "version": "AHA/ASA 2026; ESO blood pressure in acute stroke, 2025 update (Eur Stroke J 2026;11(5):aakag004)",
+      "publication_date": null,
+      "last_verified": "2026-12-23",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "acute-ischemic-stroke"
       ]
     },
     {
@@ -5039,7 +5039,7 @@
     ],
     "acute-ischemic-stroke": [
       {
-        "source_id": "src-287a5bbd",
+        "source_id": "src-d3f734dc",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

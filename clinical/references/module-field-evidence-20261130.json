@@ -6,12 +6,12 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2243,
-  "cited": 687,
-  "pending_fields": 1556,
+  "dose_statements": 2249,
+  "cited": 690,
+  "pending_fields": 1559,
   "by_support": {
-   "all_cited_in_bullet": 8,
-   "module_primary_source_only": 99,
+   "all_cited_in_bullet": 7,
+   "module_primary_source_only": 100,
    "no_dose_statements": 25,
    "no_module_text": 1
   }
@@ -123,9 +123,9 @@
    "module_id": "acute-ischemic-stroke",
    "registry_primary_source": "AHA/ASA acute ischemic stroke guideline",
    "registry_status": "green",
-   "bullets": 83,
-   "dose_statements": 57,
-   "cited": 14,
+   "bullets": 90,
+   "dose_statements": 61,
+   "cited": 16,
    "pending_evidence_fields": [
     "*Europe (ESO–ESMINT 2019 MT; ESO 2021 IVT) — prehospital triage and physiological care:* **Prehospital scales & transfer model (ESO–ESMINT 2019 MT, PICOs 4–5, pp. 10–11, 24):** cannot make an evidence-based recommendatio",
     "*Europe (ESO–ESMINT 2019 MT; ESO 2021 IVT; ESO–ESMINT 2024 BAO) — brain, vascular and advanced imaging:* **Emergency imaging (ESO–ESMINT 2019 MT, PICO 4 Expert opinion, ungraded, p. 10):** suspected stroke regardless of ",
@@ -169,7 +169,9 @@
     "*Aspirin, post-IVT timing and contraindicated combinations (§4.8 Recs 1–11, 16–18):* give aspirin within `48 hours` of onset (Rec 1, COR 1, LOE A; supportive text p. e380 cites IST `300 mg daily` and CAST `160 mg/day` tr",
     "*Dual antiplatelet therapy (DAPT; noncardioembolic, no prior IVT; §4.8 Recs 12–15, Fig 4, pp. e378–e379):* **Clopidogrel (with load) + aspirin within `24 hours` for `21 days`** then SAPT in minor AIS (`NIHSS ≤3`) or high",
     "*DAPT trial dosing schedules (Table 9, p. e380; ungraded study table; no route column printed in Table 9; prints `ABCD ≥4`/`ABCD ≥6` without superscript `2` and footnote `CHANGE 2`):* **CHANCE** `clopidogrel 300 mg load ",
-    "*Europe (ESO 2021 IVT; ESO–ESMINT 2024 BAO):* **Post-IVT (ESO 2021 IVT, PICO 7.1, pp. 20, 46):** recommend **no antithrombotic drugs within `24 h` of IVT** as adjunct (`Strong ↓↓`, `Low ⊕⊕`). **BAO complicated EVT withou"
+    "*Europe (ESO 2021 IVT; ESO–ESMINT 2024 BAO):* **Post-IVT (ESO 2021 IVT, PICO 7.1, pp. 20, 46):** recommend **no antithrombotic drugs within `24 h` of IVT** as adjunct (`Strong ↓↓`, `Low ⊕⊕`). **BAO complicated EVT withou",
+    "*Supratentorial surgery (§6.3):* decreased level of consciousness attributed to swelling is a reasonable trigger for selection for hemicraniectomy (Rec 1, COR 2a, LOE B-NR). Unilateral MCA infarction with deterioration w",
+    "*Cerebellar surgery (§6.4):* obstructive hydrocephalus: ventriculostomy is recommended; craniectomy may or may not also be needed, by infarct size, neurological condition, brainstem compression and response to medical ca"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -284,11 +286,13 @@
    "module_id": "adult-arrhythmias",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 5,
-   "cited": 5,
-   "pending_evidence_fields": [],
-   "field_support": "all_cited_in_bullet"
+   "bullets": 20,
+   "dose_statements": 7,
+   "cited": 6,
+   "pending_evidence_fields": [
+    "**Spanish product information for the bradycardia pathway (BRA-05 to BRA-08; AEMPS/CIMA, single reader, 27/12/2026; Spanish profile only, not extrapolated to other countries):** **Atropina Aguettant 0.1 mg/mL** (reg. 815"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "adult-cardiac-arrest",

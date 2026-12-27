@@ -3,7 +3,7 @@ import {emptyFourContext,verifiedFourPlan,metalyseStrokeBand,type FourContext,ty
 const patient=(patch:Partial<FourContext>={}):FourContext=>({...emptyFourContext,caseText:'CASO SINTÉTICO',weight:'70',crcl:'80',sbp:'120',spo2:'96',allergy:'none',scope:'standard',respiratoryRisk:'no',contextReviewed:true,preparationVerified:true,bleeding:'no',recentAnticoagulant:'no',hit:'no',riskReviewed:true,...patch});
 const pe=(patch:Partial<FourContext>={})=>verifiedFourPlan('embolia-pulmonar',patient({branch:'intermediate',option:'enoxaparin',...patch}));
 const cap=(patch:Partial<FourContext>={})=>verifiedFourPlan('neumonia-grave',patient({branch:'severe',capConfirmed:true,resistance:'low',mrsa:'no',steroid:'include',steroidContra:'no',...patch}));
-const brady=(patch:Partial<FourContext>={})=>verifiedFourPlan('bradicardia',patient({branch:'unstable',framework:'erc',advancedBlock:'no',atropineGiven:'0',secondary:'none',...patch}));
+const brady=(patch:Partial<FourContext>={})=>verifiedFourPlan('bradicardia',patient({branch:'unstable',framework:'erc',advancedBlock:'no',denervated:'no',asystoleRisk:'no',bradyCause:'unknown',atropineGiven:'0',secondary:'none',...patch}));
 const stroke=(patch:Partial<FourContext>={})=>verifiedFourPlan('ictus-isquemico',patient({branch:'ivt',option:'tenecteplase',imaging:'no-bleed',onsetMinutes:'120',dbp:'80',glucose:'100',glucoseUnit:'mgdl',nihss:'6',disabling:'yes',lyticClear:true,...patch}));
 describe('four complete initial proposals, source-specific and case-gated',()=>{
  it('retains shared candidate gates and requires a reviewed actual scenario',()=>{
@@ -75,7 +75,9 @@ describe('four complete initial proposals, source-specific and case-gated',()=>{
   expect(brady({branch:'stable',secondary:'adrenaline'}).lines).toEqual([]);
   expect(brady({secondary:'dopamine'}).missing.join(' ')).toContain('marco seleccionado');
   expect(brady({secondary:'isoprenaline',ischaemia:'yes'}).missing.join(' ')).toContain('isquemia');
-  expect(brady({secondary:'isoprenaline',ischaemia:'no',weight:'100'}).lines.find(l=>l.id==='isoprenaline')?.dose).toContain('FIJOS');
+  const iso=brady({secondary:'isoprenaline',ischaemia:'no',weight:'100'}).lines.find(l=>l.id==='isoprenaline');
+  expect(iso?.dose).toContain('dosis fija');expect(iso?.dose).not.toContain('nunca por kg');
+  expect(iso?.administration).toContain('0,01 microgramos/kg/min');expect(iso?.condition).toContain('NO administrar junto con adrenalina');
   const d=brady({framework:'aha',secondary:'dopamine'}).lines.find(l=>l.id==='dopamine');expect(d?.timing).toContain('350–1400 microgramos/min');
  });
  it.each([[59.9,15],[60,17.5],[69.9,17.5],[70,20],[79.9,20],[80,22.5],[89.9,22.5],[90,25],[150,25]])('binds EMA25mg stroke bands at weight%s',(weight,dose)=>{expect(metalyseStrokeBand(weight)).toBe(dose);});

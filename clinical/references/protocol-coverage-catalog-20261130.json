@@ -524,7 +524,8 @@
    ],
    "reachable_by_tests": [],
    "drugs_named": [
-    "dopamine"
+    "dopamine",
+    "epinephrine"
    ],
    "discharge_template_in_repo": false,
    "protocol_gap": false

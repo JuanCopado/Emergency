@@ -62,7 +62,7 @@ describe('TEP en shock · hemorragia mayor activa · anticoagulación reciente �
  });
 });
 
-const brady=(patch:Partial<FourContext>={})=>verifiedFourPlan('bradicardia',{...base,branch:'unstable',framework:'erc',advancedBlock:'no',atropineGiven:'0',secondary:'none',option:'',sbp:'75',...patch});
+const brady=(patch:Partial<FourContext>={})=>verifiedFourPlan('bradicardia',{...base,branch:'unstable',framework:'erc',advancedBlock:'no',denervated:'no',asystoleRisk:'no',bradyCause:'unknown',atropineGiven:'0',secondary:'none',option:'',sbp:'75',...patch});
 describe('Bradicardia sintomática',()=>{
  it('inestable sin bloqueo avanzado: atropina APLICABLE con la dosis del marco',()=>{
   const a=item(brady(),'atropine')!;expect(applicability(a)).toBe('APLICABLE');
@@ -80,7 +80,7 @@ describe('Bradicardia sintomática',()=>{
  });
  it('bloqueo avanzado sin aclarar: atropina no aparece como aplicable',()=>{
   const p=brady({advancedBlock:''});const a=item(p,'atropine');
-  expect(a).toBeUndefined();expect(p.missing.join(' ')).toContain('Aclarar bloqueo AV de alto grado');
+  expect(a).toBeUndefined();expect(p.missing.join(' ')).toContain('Aclarar si hay bloqueo AV de alto grado');
  });
  it('marco sin elegir con bloqueo avanzado: no se fabrica una dosis de referencia',()=>{
   expect(item(brady({advancedBlock:'yes',framework:''}),'atropine')).toBeUndefined();
