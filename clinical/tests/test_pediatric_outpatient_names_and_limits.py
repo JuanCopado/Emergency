@@ -29,9 +29,10 @@ class NamesInThreeLanguages(unittest.TestCase):
     def test_same_allergy_blocks_in_every_language(self):
         cases = {
             AMOX: ('penicillin', 'penicilina', 'Alergia a la PENICILINA', 'amoxicilina', 'Augmentine', 'Clavamox',
-                   'betalactámicos', 'anafilaxia a cefalexina'),
+                   'betalactámicos', 'β-lactámicos', 'penicilínicos', 'amoxicilinas', 'AINE y amoxicilina',
+                   'anafilaxia a cefalexina', {'class': 'penicilínicos'}),
             IBU: ('ibuprofeno', 'aspirin', 'aspirina', 'ácido acetilsalicílico', 'AINE', 'AINEs', 'naproxeno',
-                  'anti-inflamatórios'),
+                  'anti-inflamatórios', 'Neobrufen; penicilina', {'class': 'antiinflamatorio no esteroideo'}),
             PARA: ('paracetamol', 'acetaminophen', 'acetaminofén', 'Ben-u-ron', 'Panadol'),
         }
         for regimen, names in cases.items():
@@ -41,10 +42,16 @@ class NamesInThreeLanguages(unittest.TestCase):
 
     def test_severe_words_raise_the_cross_class_alert(self):
         self.assertIn('ALLERGY_BETA_LACTAM', codes(CEFA, 'ALERT', allergies=['penicilina']))
-        for name in ('anafilaxia a penicilina', 'shock anafiláctico por penicilina',
+        for name in ('anafilaxia a penicilina', 'shock anafiláctico por penicilina', 'DRESS por penicilina',
+                     'edema de glotis por penicilina', {'substance': 'penicilina', 'phenotype': 'inmediata'},
                      {'substance': 'penicilina', 'severity': 'grave'}):
             with self.subTest(name=name):
                 self.assertIn('ALLERGY_BETA_LACTAM', codes(CEFA, 'STOP', allergies=[name]))
+
+    def test_non_immediate_reaction_keeps_its_alert(self):
+        for phenotype in ('non_immediate', 'no inmediata'):
+            self.assertNotIn('ALLERGY_BETA_LACTAM',
+                             codes(CEFA, 'STOP', allergies=[{'substance': 'penicillin', 'phenotype': phenotype}]))
 
     def test_unrelated_allergy_does_not_block(self):
         self.assertFalse(evaluate(PARA, child(allergies=['ibuprofeno', 'penicilina']))['blocked'])
@@ -54,6 +61,18 @@ class NamesInThreeLanguages(unittest.TestCase):
         self.assertIn('ALLERGY_NOT_RECOGNISED', codes(AMOX, 'ALERT', allergies=['marca inventada']))
         self.assertIn('MEDICATION_NOT_RECOGNISED', codes(AMOX, 'CAUTION', active_medications=['marca inventada']))
         self.assertNotIn('ALLERGY_NOT_RECOGNISED', codes(AMOX, allergies=['ibuprofeno']))
+        for item in ('ibuprofeno y marca inventada', 'marca inventada; ibuprofeno', {'class': 'otra'},
+                     {'substance': 'marca inventada', 'class': 'antibiótico'}):
+            with self.subTest(item=item):
+                self.assertIn('ALLERGY_NOT_RECOGNISED', codes(AMOX, 'ALERT', allergies=[item]))
+        for text in ('NKDA', 'Sin alergias conocidas', 'nenhuma'):
+            self.assertNotIn('ALLERGY_NOT_RECOGNISED', codes(AMOX, allergies=[text]), text)
+        for text in ('drops', 'Apiretal y marca inventada'):
+            self.assertIn('MEDICATION_NOT_RECOGNISED', codes(AMOX, 'CAUTION', active_medications=[text]), text)
+
+    def test_metamizole_allergy_is_reviewed_before_ibuprofen(self):
+        for name in ('metamizol', 'Nolotil', 'dipirona'):
+            self.assertIn('ALLERGY_RELATED_MEDICINE', codes(IBU, 'ALERT', allergies=[name]), name)
 
     def test_duplicates_and_interactions(self):
         for name in ('acetaminofén', 'Panadol', 'paracetamol 500 mg'):
@@ -78,10 +97,10 @@ class TypingErrorLimits(unittest.TestCase):
         self.assertNotIn('IDEAL_ABOVE_ACTUAL_WEIGHT', codes(PARA, ideal_weight_kg=11))
 
     def test_weight_must_fit_age(self):
-        for age, weight in ((3, 21), (12, 3.9), (59, 61), (60, 7.9), (143, 151), (144, 14.9)):
+        for age, weight in ((3, 21), (12, 3.9), (59, 61), (60, 5.9), (143, 151), (144, 11.9)):
             with self.subTest(age=age, weight=weight):
                 self.assertIn('WEIGHT_AGE_IMPLAUSIBLE', codes(AMOX, 'STOP', age_months=age, actual_weight_kg=weight))
-        for age, weight in ((3, 20), (12, 4), (59, 60), (60, 8), (143, 150), (144, 15), (216, 180)):
+        for age, weight in ((3, 20), (12, 4), (59, 60), (60, 6), (143, 150), (144, 12), (216, 180)):
             with self.subTest(age=age, weight=weight):
                 self.assertFalse({'WEIGHT_AGE_IMPLAUSIBLE', 'AGE_IMPLAUSIBLE'} &
                                  codes(AMOX, age_months=age, actual_weight_kg=weight, ideal_weight_kg=weight))

@@ -111,7 +111,11 @@
     "bencimidazol": "benzimidazoles",
     "bencimidazoles": "benzimidazoles",
     "benzimidazol": "benzimidazoles",
-    "benzimidazois": "benzimidazoles"
+    "benzimidazois": "benzimidazoles",
+    "penicilinico": "penicillins",
+    "penicilinicos": "penicillins",
+    "antiinflamatorio_no_esteroideo": "nsaids",
+    "anti_inflamatorio_nao_esteroide": "nsaids"
   },
   "interactions": [
     {
@@ -624,7 +628,9 @@
       "ben u ron",
       "panadol",
       "tylenol",
-      "calpol"
+      "calpol",
+      "dolocatil",
+      "febrectal"
     ],
     "ibuprofen": [
       "ibuprofeno",
@@ -634,7 +640,8 @@
       "brufen",
       "nurofen",
       "advil",
-      "motrin"
+      "motrin",
+      "neobrufen"
     ],
     "aspirin": [
       "aspirina",
@@ -712,7 +719,8 @@
       "bencilpenicilina",
       "benzilpenicilina",
       "penicillin g",
-      "penicilina g"
+      "penicilina g",
+      "benzetacil"
     ],
     "ampicillin": [
       "ampicilina"
@@ -762,16 +770,19 @@
     "ertapenem": [],
     "azithromycin": [
       "azitromicina",
-      "zithromax"
+      "zithromax",
+      "zitromax"
     ],
     "clarithromycin": [
-      "claritromicina"
+      "claritromicina",
+      "klacid"
     ],
     "erythromycin": [
       "eritromicina"
     ],
     "clindamycin": [
-      "clindamicina"
+      "clindamicina",
+      "dalacin"
     ],
     "lincomycin": [
       "lincomicina"
@@ -879,7 +890,8 @@
       "metilprednisolona"
     ],
     "dexamethasone": [
-      "dexametasona"
+      "dexametasona",
+      "fortecortin"
     ],
     "hydrocortisone": [
       "hidrocortisona"
@@ -910,7 +922,8 @@
       "epinefrina"
     ],
     "cetirizine": [
-      "cetirizina"
+      "cetirizina",
+      "zyrtec"
     ],
     "loratadine": [
       "loratadina"
@@ -1103,6 +1116,13 @@
     ],
     "magaldrate": [
       "magaldrato"
+    ],
+    "oral rehydration solution": [
+      "suero de rehidratacion oral",
+      "suero oral",
+      "solucion de rehidratacion oral",
+      "solucao de reidratacao oral",
+      "sais de reidratacao oral"
     ]
   },
   "allergen_classes": {
@@ -1177,7 +1197,11 @@
     "grave",
     "severe",
     "severa",
-    "severo"
+    "severo",
+    "edema de glotis",
+    "laringoespasmo",
+    "laryngospasm",
+    "glottic edema"
   ],
   "plausibility_limits": {
     "note": "Project limits to stop typing errors; not growth percentiles and not printed in a source.",
@@ -1195,11 +1219,11 @@
       },
       {
         "below_months": 144,
-        "min_kg": 8,
+        "min_kg": 6,
         "max_kg": 150
       },
       {
-        "min_kg": 15,
+        "min_kg": 12,
         "max_kg": 180
       }
     ],
@@ -1208,5 +1232,41 @@
       300
     ],
     "max_ml_per_dose": 50
-  }
+  },
+  "related_allergens": {
+    "ibuprofen": [
+      "metamizole",
+      "phenazone"
+    ],
+    "phenazone 40 mg g lidocaine 10 mg g ear drops": [
+      "metamizole"
+    ]
+  },
+  "severe_reaction_words": [
+    "sjs",
+    "ten",
+    "dress",
+    "agep",
+    "scar",
+    "inmediata",
+    "imediata",
+    "immediate"
+  ],
+  "no_allergy_statements": [
+    "nkda",
+    "nka",
+    "no",
+    "none",
+    "no known allergies",
+    "no known drug allergies",
+    "ninguna",
+    "ninguna conocida",
+    "sin alergias",
+    "sin alergias conocidas",
+    "no alergias conocidas",
+    "no refiere alergias",
+    "nenhuma",
+    "sem alergias",
+    "sem alergias conhecidas"
+  ]
 }

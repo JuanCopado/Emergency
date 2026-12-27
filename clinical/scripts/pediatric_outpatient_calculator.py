@@ -504,8 +504,8 @@ def calculate(regimen_id, patient, product=None, selected_dose_per_kg=None, sele
     if selected_duration_days is not None and float(selected_duration_days) != int(selected_duration_days):
         raise ValueError("selected_duration_days must be a whole number of days")
     if (entry["drug"] == "ibuprofen" and patient.get("age_months") is not None and patient["age_months"] < 6
-            and selected_duration_days is not None and selected_duration_days > 1):
-        raise ValueError("ibuprofen under 6 months: this regimen's product note allows at most 24 h")
+            and selected_duration_days != 1):
+        raise ValueError("ibuprofen under 6 months: this regimen's product note allows at most 24 h; select 1 day")
     safety=preflight(regimen_id,patient,active_medications=active_medications,product=product,registry=registry)
     if safety["blocked"]:
         raise MedicationSafetyStop(safety)

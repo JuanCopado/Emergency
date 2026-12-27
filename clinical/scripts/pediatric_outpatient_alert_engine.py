@@ -20,11 +20,16 @@ def _load(path):
 
 def _norm(value):
     """Lower-case words without accents, so «clavulánico» and «clavulanico» are the same name."""
-    folded=unicodedata.normalize("NFKD",str(value)).encode("ascii","ignore").decode("ascii")
+    folded=unicodedata.normalize("NFKD",str(value).replace("β","beta ").replace("Β","beta ")).encode("ascii","ignore").decode("ascii")
     return re.sub(r"[^a-z0-9]+"," ",folded.lower()).strip()
 
 def _has_words(text, term):
-    return f" {term} " in f" {text} "
+    """Whole words only; a final plural s is the same name."""
+    return f" {term} " in f" {text} " or f" {term}s " in f" {text} "
+
+def _fragments(value):
+    """Separate names written together: «penicilina y marca X», «A; B», «A/B»."""
+    return [part for part in map(_norm,re.split(r"[,;/+\n]|\s(?:y|e|and)\s",str(value))) if part]
 
 def _recognised(text, rules):
     """Medicines named in free text (Spanish, Portuguese or English), as registry names."""
@@ -37,22 +42,36 @@ def _ingredients(names):
             (("amoxicillin","clavulanate") if name=="amoxicillin clavulanate" else
              ("trimethoprim","sulfamethoxazole") if name=="trimethoprim sulfamethoxazole" else (name,))}
 
+def _written(item):
+    """The name exactly as entered, before normalising separators."""
+    if isinstance(item,dict):
+        return item.get("substance") or item.get("drug") or item.get("name") or item.get("active_ingredient") or ""
+    return item
+
 def _recorded_allergy(item, rules):
     """Ingredients, drug classes and severity stated by one allergy entry."""
     a=_allergy_parts(item)
-    names=_recognised(a["substance"],rules)
     aliases=rules.get("class_aliases",{})
-    classes={cls for cls,members in rules.get("allergen_classes",{}).items() if names & set(members)}
-    classes|={aliases[term] for term in aliases if _has_words(a["substance"],term.replace("_"," "))}
-    if a["class"]:
-        classes.add(aliases.get(a["class"],a["class"]))
+    members=rules.get("allergen_classes",{})
+
+    def read(text):
+        names=_recognised(text,rules)
+        classes={cls for cls,drugs in members.items() if names & set(drugs)}
+        return names,classes | {aliases[term] for term in aliases if _has_words(text,term.replace("_"," "))}
+
+    written=" ".join((a["substance"],a["class"].replace("_"," "))).strip()
+    names,classes=read(written)
     if classes & {"penicillins","cephalosporins"}:
         classes.discard("beta_lactam")
+    none_known=not a["class"] and a["substance"] in rules.get("no_allergy_statements",[])
+    unread=not none_known and (not (names or classes) or
+                               any(not any(read(part)) for part in _fragments(_written(item))))
     words=" ".join((a["substance"],a["severity"],a["phenotype"])).replace("_"," ")
     severe=(a["severity"] in {"severe","anaphylaxis","life_threatening"} or
             a["phenotype"] in {"immediate_severe","anaphylaxis","scar","sjs","ten","dress","agep"} or
-            any(term in words for term in rules.get("severe_reaction_terms",[])))
-    return a,_ingredients(names),classes,severe
+            any(term in words for term in rules.get("severe_reaction_terms",[])) or
+            any(re.search(rf"(?<!no )(?<!non )(?<!not )(?<!nao )\b{term}\b",words) for term in rules.get("severe_reaction_words",[])))
+    return a,_ingredients(names),classes,severe,unread
 
 def _med_name(item):
     if isinstance(item,str): return _norm(item)
@@ -201,7 +220,7 @@ def _allergy_alerts(patient, drug, classes, rules, alerts):
     }
     prescribed=_ingredients(_recognised(drug,rules))
     for raw in allergies:
-        a,ingredients,recorded,severe=_recorded_allergy(raw,rules)
+        a,ingredients,recorded,severe,unread=_recorded_allergy(raw,rules)
         if a["substance"] and (a["substance"]==drug_norm or a["substance"] in drug_norm or drug_norm in a["substance"]
                                or prescribed & ingredients):
             alerts.append(_alert("STOP","ALLERGY_EXACT",
@@ -236,7 +255,11 @@ def _allergy_alerts(patient, drug, classes, rules, alerts):
               "Avoid cefalexin in immediate/severe allergy; use alternate beta-lactam only for non-immediate non-severe reactions after review.",
               "https://www.rch.org.au/clinicalguide/guideline_index/Antibiotic_prescribing_in_children_with_reported_penicillin_or_cephalosporin_allergy/",
               {"allergy":raw}))
-        if not ingredients and not recorded:
+        if ingredients & set(rules.get("related_allergens",{}).get(drug_norm,[])) and not prescribed & ingredients:
+            alerts.append(_alert("ALERT","ALLERGY_RELATED_MEDICINE",
+              f"Recorded allergy is to a medicine related to {drug}.",
+              "Clarify the reaction and tolerance before prescribing.",details={"allergy":raw}))
+        if unread:
             alerts.append(_alert("ALERT","ALLERGY_NOT_RECOGNISED",
               "A recorded allergy was not matched to any known medicine or class, so it has not been checked.",
               "Check it by hand against this medicine and its excipients before prescribing.",
@@ -256,10 +279,12 @@ def _active_classes(active, active_names, rules):
 
 
 def _unrecognised_medicines(active, registry, rules, alerts):
-    known=[_norm(entry["drug"]) for entry in registry["entries"]]
+    known={_norm(entry["drug"]) for entry in registry["entries"]}
     for item in active:
         name=_med_name(item)
-        if name and not _med_classes(item) and not _recognised(name,rules) and not any(name in drug or drug in name for drug in known):
+        if name in known or _med_classes(item):
+            continue
+        if any(not _recognised(part,rules) and part not in known for part in _fragments(item.get("name") or _written(item) if isinstance(item,dict) else item)):
             alerts.append(_alert("CAUTION","MEDICATION_NOT_RECOGNISED",
               "A current medicine was not recognised, so duplicates and interactions were not checked for it.",
               "Check it by hand before prescribing.",details={"active_medication":name}))
@@ -394,7 +419,7 @@ def _plausibility_alerts(e, patient, rules, alerts):
     if e.get("weight_basis")=="ideal" and None not in (actual,ideal) and ideal > actual:
         alerts.append(_alert("STOP","IDEAL_ABOVE_ACTUAL_WEIGHT",
           "Ideal weight is above the actual weight, which would raise the dose.",
-          "Check both weights; if the child is underweight, get specialist or pharmacy advice."))
+          "Check both weights. If the child really is below ideal weight, do not dose on the higher figure; the prescriber decides the dosing weight."))
     if _norm(e["drug"])=="ibuprofen" and age is not None and age < 6 and actual is not None and actual <= 5:
         alerts.append(_alert("STOP","IBUPROFEN_UNDER_6_MONTHS_WEIGHT",
           "Under 6 months this regimen's product note requires more than 5 kg.","Choose another option.",e["additional_source_urls"][-1]))
