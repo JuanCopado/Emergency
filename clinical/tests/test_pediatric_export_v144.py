@@ -89,7 +89,7 @@ class PediatricExportTests(unittest.TestCase):
         last_result = calculate_request(body)['result']
         # Keep the entered weight in the accepted domain. Synthetic external
         # concentrations exercise the rounding guard independently of that gate.
-        body['patient']['ideal_weight_kg'] = 1
+        body['patient'].update(age_months=6, actual_weight_kg=1, ideal_weight_kg=1)
         body['product']['external_concentration_verified'] = True
         for concentration in (1500, 5000, 1e300):
             body['product']['concentration_mg_per_ml'] = concentration
