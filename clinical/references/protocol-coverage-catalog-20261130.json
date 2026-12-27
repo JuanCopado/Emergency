@@ -2216,12 +2216,16 @@
    ],
    "calculators_named": {
     "scales": [
-     "heart"
+     "heart",
+     "shock-index"
     ],
-    "formulas": []
+    "formulas": [
+     "shock-index-formula"
+    ]
    },
    "reachable_by_fast": [
-    "heart"
+    "heart",
+    "shock-index-formula"
    ],
    "reachable_by_tests": [],
    "drugs_named": [],

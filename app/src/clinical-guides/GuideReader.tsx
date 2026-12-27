@@ -3,6 +3,7 @@ import {isGuideKey} from './guidePlanKeys';
 import {GuidePlanLink} from './GuidePlanLink';
 import {ReversalPriority} from './ReversalPriority';
 import {PediatricPriorities} from './PediatricPriorities';
+import {PostpartumHaemorrhage} from './PostpartumHaemorrhage';
 import commonReview from './commonReview.json';
 import evidenceLinks from './evidenceLinks.json';
 import {Empiric,EmpiricReview} from './Empiric';
@@ -112,6 +113,7 @@ export function GuideReader({guide,lang,hideEnergy=false,planReference=false,pri
         <ol className="guide-path">{steps?.map((s,i)=><li key={s}><span>0{i+1}</span><strong>{s}</strong></li>)}</ol>
         <p className="mt-3 text-sm text-slate-700">{pt?'Esquema de estudo. Consulte o texto integral para decisões, doses e alertas.':'Esquema de estudio. Consulta el texto íntegro para decisiones, dosis y alertas.'}</p>
       </section>}
+    {guide.id==='obstetric-emergencies'&&<PostpartumHaemorrhage lang={lang}/>}
     {precautions}
     {guide.id==='status-epilepticus' && <aside className="my-3 rounded-lg border-2 border-amber-600 p-3" data-testid="phenytoin-review">
       <strong>{pt?'Fenitoína IV em adultos · divergência de dose de carga':'Fenitoína IV en adultos · discrepancia en la dosis de carga'}</strong>

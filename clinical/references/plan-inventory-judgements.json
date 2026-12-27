@@ -791,6 +791,7 @@
    "search": "postpartum ha?emorrhage|hemorragia posparto",
    "home": "`obstetric-emergencies`",
    "risk": "exanguinación",
+   "state": "SOLO GUÍA · 27/12/2026, HPP-01 a HPP-13: algoritmo secuenciado en el canon y guía de consulta visible en la app, sin formulario ni propuesta individual",
    "profiles": [
     "tx-obstetric-emergencies-preeclampsia-eclampsia-pph"
    ]
@@ -1554,7 +1555,7 @@
   },
   {
    "what": "Hemorragia posparto, dentro de `obstetric-emergencies`",
-   "why": "solo hay fichas técnicas y un perfil candidato; muerte materna evitable"
+   "why": "solo había fichas técnicas y un perfil candidato; muerte materna evitable. Cotejado y aplicado el 27/12/2026 (HPP-01 a HPP-13): el canon recoge ya el algoritmo secuenciado completo y la app muestra su guía de consulta. Queda pendiente la propuesta individual con bloqueos focales, el perfil portugués y el segundo lector"
   },
   {
    "what": "`adult-cardiac-arrest` y `pediatric-cardiac-arrest`",

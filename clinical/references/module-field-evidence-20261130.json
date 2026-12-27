@@ -6,9 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2249,
-  "cited": 690,
-  "pending_fields": 1559,
+  "dose_statements": 2258,
+  "cited": 692,
+  "pending_fields": 1566,
   "by_support": {
    "all_cited_in_bullet": 7,
    "module_primary_source_only": 100,
@@ -1471,14 +1471,21 @@
    "module_id": "obstetric-emergencies",
    "registry_primary_source": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 4,
-   "cited": 0,
+   "bullets": 23,
+   "dose_statements": 13,
+   "cited": 2,
    "pending_evidence_fields": [
     "**Acute severe hypertension:** ACOG continues to define severe-range BP as **SBP >=160 mm Hg and/or DBP >=110 mm Hg**. If persistent (about **15 min**), treat urgently; established guidance targets treatment within 30--6",
     "First-line emergency options remain pregnancy-specific: IV labetalol **20 mg over 2 min**, then 40 mg after 10 min and 80 mg after another 10 min if still severe. This sequence totals 140 mg; if still severe, reassess an",
     "**Eclampsia/seizure prophylaxis:** magnesium sulfate is first-line. A common IV regimen supported by major obstetric guidance is **4--6 g IV loading over ~20--30 min**, followed by **1--2 g/h** maintenance; local protoco",
-    "Monitor respiration, deep-tendon reflexes, urine output and renal function during magnesium therapy. With clinically significant magnesium toxicity/respiratory depression, stop magnesium, support ventilation and give **c"
+    "Monitor respiration, deep-tendon reflexes, urine output and renal function during magnesium therapy. With clinically significant magnesium toxicity/respiratory depression, stop magnesium, support ventilation and give **c",
+    "**Postpartum haemorrhage, diagnosis | WHO/FIGO/ICM consolidated guidelines 2025, recommendations 21-23 (22 NEW) and RCOG Green-top 52, 2nd edition 2017:** start first-response treatment when objectively measured blood lo",
+    "**Atony, sequential pharmacological and mechanical measures | RCOG Green-top 52, 2017, section 5.6, evidence level 4:** institute in turn, until bleeding stops: (1) rub up the fundus; (2) empty the bladder; (3) **oxytoci",
+    "**Oxytocin, Spanish product information | AEMPS/CIMA, Syntocinon 10 IU/mL (39393) and Oxitocina Grindeks 10 IU/mL (83282), sections 4.1 and 4.2, consulted 2026-12-27:** both are indicated for the prevention and treatment",
+    "**Ergometrine and methylergometrine | AEMPS/CIMA, Methergin 0.2 mg/mL (25658), sections 4.1 and 4.2, consulted 2026-12-27:** indicated for atony and haemorrhage of the third stage and the puerperium. Uterine atony: **0.2",
+    "**Misoprostol in Spain | AEMPS/CIMA, Misoone 400 micrograms (77146), Cytotec 200 micrograms (58403), Angusta 25 micrograms (85394) and Misofar vaginal, section 4.1, consulted 2026-12-27:** no marketed presentation is ind",
+    "**Monitoring and destination | RCOG Green-top 52, 2017, sections 5.2 and 5.4, and WHO/FIGO/ICM 2025, recommendations 44-45:** minor haemorrhage (500-1000 mL without clinical shock): one 14-gauge IV cannula, urgent 20 mL ",
+    "Postpartum haemorrhage scope limits as reviewed on 2026-12-27: single reader; antenatal prevention (anaemia, iron, supplements, advance misoprostol distribution), conduct of the third stage, programme indicators and trai"
    ],
    "field_support": "module_primary_source_only"
   },
