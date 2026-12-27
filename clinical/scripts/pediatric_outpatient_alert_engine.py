@@ -56,10 +56,14 @@ def _written(item):
     return item
 
 def _other_script(value):
-    """Letters the dictionary cannot read (Chinese, Cyrillic, Arabic...), wherever they appear."""
-    return any(ch.isalpha() and ch not in "αβΒµμ" and
-               not unicodedata.name(ch,"").startswith(("LATIN","FEMININE","MASCULINE","FULLWIDTH LATIN"))
-               for ch in str(value))
+    """Letters the dictionary cannot read (Chinese, Cyrillic, Arabic...), in any field or list."""
+    if isinstance(value,dict):
+        return any(map(_other_script,value.values()))
+    if isinstance(value,(list,tuple,set)):
+        return any(map(_other_script,value))
+    return isinstance(value,str) and any(ch.isalpha() and ch not in "αβΒµμ" and
+               not unicodedata.name(ch,"").startswith(("LATIN","FEMININE","MASCULINE","FULLWIDTH LATIN","MODIFIER LETTER"))
+               for ch in value)
 
 def _describes_reaction(text, rules):
     """The fragment names a severe reaction, not a medicine."""
@@ -81,8 +85,7 @@ def _recorded_allergy(item, rules):
     names,classes=read(written)
     if classes & {"penicillins","cephalosporins"}:
         classes.discard("beta_lactam")
-    entered=[item] if not isinstance(item,dict) else [v for v in item.values() if isinstance(v,str)]
-    unreadable=any(_other_script(text) for text in entered)
+    unreadable=_other_script(item)
     none_known=not unreadable and not a["class"] and a["substance"] in rules.get("no_allergy_statements",[])
     unread=not none_known and (not (names or classes) or unreadable or
                                any(not any(read(part)) and not _describes_reaction(part,rules) for part in _fragments(_written(item))))
@@ -303,7 +306,7 @@ def _unrecognised_medicines(active, registry, rules, alerts):
     for item in active:
         name=_med_name(item)
         written=item.get("name") or _written(item) if isinstance(item,dict) else item
-        unreadable=_other_script(written)
+        unreadable=_other_script(item)
         if not unreadable and (name in known or name in rules.get("no_medication_statements",[]) or _med_classes(item)):
             continue
         if unreadable or any(not _recognised(part,rules) and part not in known for part in _fragments(written)):

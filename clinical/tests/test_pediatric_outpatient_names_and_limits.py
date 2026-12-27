@@ -93,6 +93,16 @@ class NamesInThreeLanguages(unittest.TestCase):
         for text in ('sin alergias', 'sem alergias', 'NKDA', 'no known allergies'):
             self.assertNotIn('ALLERGY_NOT_RECOGNISED', codes(IBU, allergies=[text]), text)
 
+    def test_unreadable_text_in_any_field_is_reported(self):
+        for item in ({'substance': 'paracetamol', 'note': '阿莫西林'}, {'name': 'paracetamol', 'class': '青霉素'},
+                     {'name': 'paracetamol', 'substance': 'ибупрофен'}, {'class': '阿莫西林'},
+                     {'name': 'paracetamol', 'class': ['阿莫西林']}, {'substance': 'sin alergias', 'note': ['阿莫西林']}):
+            with self.subTest(item=item):
+                self.assertIn('ALLERGY_NOT_RECOGNISED', codes(IBU, 'ALERT', allergies=[item]))
+                self.assertIn('MEDICATION_NOT_RECOGNISED', codes(IBU, 'CAUTION', active_medications=[item]))
+        for text in ('paracetamol ʳ', 'paracetamol'):
+            self.assertNotIn('MEDICATION_NOT_RECOGNISED', codes(IBU, active_medications=[text]), text)
+
     def test_invisible_and_direction_marks_do_not_hide_an_allergy(self):
         for text in ('ibu\u200bprofeno', '\u200fibuprofeno', '\u202eibuprofeno\u202c', 'ibu\u00adprofeno'):
             with self.subTest(text=ascii(text)):
