@@ -6,12 +6,12 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2239,
+  "dose_statements": 2240,
   "cited": 686,
-  "pending_fields": 1553,
+  "pending_fields": 1554,
   "by_support": {
-   "all_cited_in_bullet": 9,
-   "module_primary_source_only": 98,
+   "all_cited_in_bullet": 8,
+   "module_primary_source_only": 99,
    "no_dose_statements": 25,
    "no_module_text": 1
   }
@@ -1159,11 +1159,13 @@
    "module_id": "pediatric-outpatient-medications",
    "registry_primary_source": "Royal Children's Hospital pediatric acute pain/urticaria/gastroenteritis/asthma/antimicrobial guidance + GINA 2026 + NICE lower-UTI guidance + current SmPC/product labeling + Pediatric Pharmacy Association obesity dosing principles",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 1,
+   "bullets": 19,
+   "dose_statements": 2,
    "cited": 1,
-   "pending_evidence_fields": [],
-   "field_support": "all_cited_in_bullet"
+   "pending_evidence_fields": [
+    "**Límites contra errores de escritura, propios del proyecto y no impresos en ninguna fuente:** peso ideal no superior al real, peso acorde con la edad en márgenes muy amplios, hasta 216 meses de edad, concentración de 0."
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "pediatric-iv-fluid-therapy",
