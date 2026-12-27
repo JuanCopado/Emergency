@@ -1,8 +1,8 @@
 # Urapidil en emergencia hipertensiva y disección aórtica. Evidencia para decidir
 
-**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 26/12/2026. URA-01 a URA-05 aceptadas por el propietario. Las dos v5 están preparadas, sin activar, y esperan su aceptación como referencia.
+**CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.** 26/12/2026. URA-01 a URA-05 aceptadas por el propietario. Las dos v5 están aceptadas como referencia desde el 27/12/2026, sin activar.
 
-- Perfil: `tx-hypertensive-emergency-and-aortic-dissection-adult` v4 (Gemini), candidato vigente y sin activar. URA-05 añade `tx-ich-and-sah-adult` v4.
+- Perfil: `tx-hypertensive-emergency-and-aortic-dissection-adult` v4 (Gemini), candidato vigente al hacer la propuesta y sin activar. URA-05 añade `tx-ich-and-sah-adult` v4.
 - Alcance: solo el urapidil en España. Ninguna dosis cambia; este perfil no da ninguna de urapidil.
 
 ## Hallazgos
@@ -80,7 +80,9 @@ AEMPS CIMA, consultadas el 26/12/2026: ficha técnica y estado de [60241](https:
 
 ## Decisión del propietario
 
-Pregunta literal: «¿SÍ a URA-01 a URA-05 y preparo las dos v5 sin activar, en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 26/12/2026: «Si». No autoriza la fusión, el uso asistencial ni la aceptación de las v5.
+Pregunta literal: «¿SÍ a URA-01 a URA-05 y preparo las dos v5 sin activar, en una PR en borrador?». Respuesta literal del Dr. Juan Copado Ceballos, 26/12/2026: «Si». No autoriza la fusión ni el uso asistencial.
+
+Pregunta literal posterior: «¿Aceptas las dos v5 como referencia, sin activarlas?». Respuesta literal, 27/12/2026: «Acepto las dos v5». Antes de esa pregunta se le enumeraron los añadidos de Claude Code, salvo los casos de prueba del perfil de HIC y HSA, que solo constaban en la PR y en esta acta.
 
 | ID | Aplicado en |
 |---|---|
@@ -96,10 +98,9 @@ Pregunta literal: «¿SÍ a URA-01 a URA-05 y preparo las dos v5 sin activar, en
 - Los números CIMA 76741 y 85873 en la guarda que impide usar fichas españolas en Portugal.
 - En la pauta de HIC, «texto de v1, sin cambios» pasa a «dosis de v1, sin cambios».
 
-Registro: `claude-profile-revisions-20261226-urapidil.json`. Las dos v4 no cambian y siguen siendo los candidatos vigentes.
+Registro: `claude-profile-revisions-20261226-urapidil.json`. Las dos v5 son los candidatos vigentes; las dos v4 se conservan sin cambios.
 
 ## Qué sigue abierto
 
-- La aceptación o el rechazo de las dos v5.
 - Elgadil en los dos archivos de Gemini.
 - Un segundo lector que no sea Claude Code.

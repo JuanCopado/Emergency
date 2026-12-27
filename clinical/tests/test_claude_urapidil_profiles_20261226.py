@@ -1,4 +1,4 @@
-"""Claude Code revisions of 2026-12-26: urapidil in Spain, two v5 profiles (URA-01 to URA-05). Prepared, not activated; await the owner."""
+"""Claude Code revisions of 2026-12-26: urapidil in Spain, two v5 profiles (URA-01 to URA-05). Accepted as reference on 2026-12-27, not activated."""
 import hashlib
 import json
 import re
@@ -29,7 +29,7 @@ PAIRS = [(r, _load(r, "base_file"), _load(r, "file")) for r in (HTA, ICH)]
 
 
 class UrapidilProfilesV5(unittest.TestCase):
-    def test_v5_files_are_hash_pinned_review_only_and_not_yet_the_current_candidates(self):
+    def test_v5_files_are_hash_pinned_review_only_and_the_current_candidates(self):
         self.assertIs(MANIFEST["runtime_allowed"], False)
         for revision, _, current in PAIRS:
             directory = ROOT / "references" / revision["dir"]
@@ -38,7 +38,7 @@ class UrapidilProfilesV5(unittest.TestCase):
             self.assertEqual((directory / revision["file"]).stat().st_size, revision["bytes"])
             note = current["claude_code_revision"]
             self.assertIn("NOT a Gemini delivery", note["authored_by"])
-            self.assertEqual((note["owner_clinical_acceptance"], revision["owner_clinical_acceptance"]), ("PENDING",) * 2)
+            self.assertEqual((note["owner_clinical_acceptance"], revision["owner_clinical_acceptance"]), ("URA-01_TO_URA-05_V5_ACCEPTED_AS_REFERENCE_2026-12-27",) * 2)
             self.assertIs(note["runtime_allowed"], False)
             self.assertEqual((current["profile_version"], current["clinical_status"]), ("v5", "CLINICALLY_PENDING"))
             for flag in ("runtime_allowed_in_pr152", "automatic_discharge_allowed", "iv_to_home_promotion_allowed", "cross_country_smpc_extrapolation_allowed"):
@@ -46,7 +46,7 @@ class UrapidilProfilesV5(unittest.TestCase):
             self.assertEqual(readiness.detect_defects(current), [])
             batch = int(revision["dir"][-1])
             row = next(r for r in closure.p1_batches_report(batches=(batch,))["profiles"] if r["profile_id"] == revision["profile_id"])
-            self.assertEqual(row["file"], revision["base_file"])
+            self.assertEqual((row["file"], row["structural_problems"], row["material_blockers"]), (revision["file"], [], ["INDEPENDENT_HUMAN_CLINICAL_VALIDATION"]))
 
     def test_every_regimen_naming_urapidil_carries_the_label_text_and_no_dose_changes(self):
         for revision, base, current in PAIRS:
@@ -78,7 +78,7 @@ class UrapidilProfilesV5(unittest.TestCase):
             self.assertIn("no da la cifra", warning["expected"])
             self.assertEqual(current["required_inputs"][:-1], base["required_inputs"])
             changed = {k for k in current if current[k] != base.get(k)}
-            self.assertLessEqual(changed, {*NOTES, "profile_version", "pending_owner_medical_decisions", "primary_sources", "required_inputs", "treatment_and_pharmacological_preparation", "test_cases", "international_clinical_core", "national_pharmacological_and_regulatory_adapters"}, revision["file"])
+            self.assertLessEqual(changed, {*NOTES, "profile_version", "primary_sources", "required_inputs", "treatment_and_pharmacological_preparation", "test_cases", "international_clinical_core", "national_pharmacological_and_regulatory_adapters"}, revision["file"])
 
     def test_spain_lists_both_marketed_products_and_names_elgadil_only_as_revoked(self):
         for revision, _, current in PAIRS:

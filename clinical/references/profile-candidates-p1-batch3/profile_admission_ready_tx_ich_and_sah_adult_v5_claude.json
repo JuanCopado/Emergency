@@ -17,9 +17,7 @@
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
   "self_review_disclosure": "Revisión v5 de Claude Code sobre su v4, derivada del perfil v1 de Gemini (P1 Lote 3). Solo revisa el urapidil en España con las fichas CIMA 76741 y 85873: añade Urapidil Kalceks, la contraindicación y las precauciones. Lo demás es la v4, sin releer. Un solo lector. NO constituye validación clínica independiente humana.",
-  "pending_owner_medical_decisions": [
-    "Aceptar o rechazar esta v5 como referencia (URA-01 a URA-05 autorizaron prepararla, no la aprueban)."
-  ],
+  "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
@@ -553,7 +551,8 @@
     "base_file": "profile_admission_ready_tx_ich_and_sah_adult_v4_claude.json",
     "base_sha256": "eb831bc0d1f831047a194d440cc8f991dcf34768c9037507171f35241b997775",
     "decisions_applied": [
-      "URA-05: llevar URA-02 y URA-03 al perfil de HIC y HSA («Si» a «¿SÍ a URA-01 a URA-05…?», 26/12/2026)"
+      "URA-05: llevar URA-02 y URA-03 al perfil de HIC y HSA («Si» a «¿SÍ a URA-01 a URA-05…?», 26/12/2026)",
+      "v5 aceptada como referencia, sin activarla («Acepto las dos v5», 27/12/2026)"
     ],
     "evidence": [
       "AEMPS CIMA 76741 (texto de 03/2020) y 85873 (texto de 04/2022), secciones 4.2 a 4.5; estado de 60241, 76741 y 85873, consultados el 26/12/2026",
@@ -579,9 +578,11 @@
       "Siguen abiertos los puntos sin resolver de la v4 (nimodipino, NICE NG228, NCS, Portugal y Reino Unido)."
     ],
     "unchanged": "Todas las dosis; las dos posiciones de PA; nimodipino; reversión; adaptadores de Portugal y Reino Unido, salvo los números CIMA de la guarda portuguesa.",
-    "owner_clinical_acceptance": "PENDING",
+    "owner_clinical_acceptance": "URA-01_TO_URA-05_V5_ACCEPTED_AS_REFERENCE_2026-12-27",
     "owner_question_literal": "¿SÍ a URA-01 a URA-05 y preparo las dos v5 sin activar, en una PR en borrador?",
     "owner_response_literal": "Si",
+    "owner_acceptance_question_literal": "¿Aceptas las dos v5 como referencia, sin activarlas?",
+    "owner_acceptance_response_literal": "Acepto las dos v5",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false
   }

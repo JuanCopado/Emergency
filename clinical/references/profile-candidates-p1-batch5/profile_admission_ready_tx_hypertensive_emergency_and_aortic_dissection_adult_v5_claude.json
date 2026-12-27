@@ -17,9 +17,7 @@
   "governance_ref": "international_scientific_scope_governance_v1.json",
   "cross_country_smpc_extrapolation_allowed": false,
   "self_review_disclosure": "Revisión v5 de Claude Code sobre la v4 de Gemini (P1 Lote 5). Solo revisa el urapidil en España con las fichas CIMA 76741 y 85873: retira Elgadil, revocado, y añade Urapidil Kalceks, la contraindicación y las precauciones. Lo demás es la v4 de Gemini, sin releer. Un solo lector. NO constituye validación clínica independiente humana.",
-  "pending_owner_medical_decisions": [
-    "Aceptar o rechazar esta v5 como referencia (URA-01 a URA-05 autorizaron prepararla, no la aprueban)."
-  ],
+  "pending_owner_medical_decisions": [],
   "new_material_decisions_required": [],
   "canonical_calculators_and_scales_reused": [
     {
@@ -371,7 +369,8 @@
       "URA-01: retirar Elgadil, revocado («Si» a «¿SÍ a URA-01 a URA-05…?», 26/12/2026)",
       "URA-02: añadir Urapidil Kalceks (misma respuesta)",
       "URA-03: contraindicación y precauciones del urapidil (misma respuesta)",
-      "URA-04: preparar esta v5 sin activar (misma respuesta)"
+      "URA-04: preparar esta v5 sin activar (misma respuesta)",
+      "v5 aceptada como referencia, sin activarla («Acepto las dos v5», 27/12/2026)"
     ],
     "evidence": [
       "AEMPS CIMA 76741 (texto de 03/2020) y 85873 (texto de 04/2022), secciones 4.2 a 4.5; estado de 60241, 76741 y 85873, consultados el 26/12/2026",
@@ -399,9 +398,11 @@
       "CIMA, 26/12/2026: Brevibloc 10 mg/mL inyectable (72349) con problema de suministro, fin previsto 31/12/2026; de Cleviprex (76595) solo consta comercializado el vial de 50 mL. Comprobar con farmacia."
     ],
     "unchanged": "Todas las dosis; bloqueo beta antes del vasodilatador; objetivos de presión y frecuencia; adaptadores de Portugal y EE. UU., salvo los números CIMA de la guarda portuguesa.",
-    "owner_clinical_acceptance": "PENDING",
+    "owner_clinical_acceptance": "URA-01_TO_URA-05_V5_ACCEPTED_AS_REFERENCE_2026-12-27",
     "owner_question_literal": "¿SÍ a URA-01 a URA-05 y preparo las dos v5 sin activar, en una PR en borrador?",
     "owner_response_literal": "Si",
+    "owner_acceptance_question_literal": "¿Aceptas las dos v5 como referencia, sin activarlas?",
+    "owner_acceptance_response_literal": "Acepto las dos v5",
     "review_status": "Revisión técnica y de coherencia por Claude Code; no es validación clínica independiente humana.",
     "runtime_allowed": false
   }

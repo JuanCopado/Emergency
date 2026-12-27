@@ -1,13 +1,13 @@
 {
   "schema": "emergency.claude-code-profile-revisions.v1",
   "recorded_on": "2026-12-26",
-  "authority": "URA-01 to URA-05, «Si» to the literal question recorded in each revision, 2026-12-26: prepare two v5 profiles, not activated, keeping both v4. The v5 texts themselves await the owner.",
+  "authority": "URA-01 to URA-05, «Si» to the literal question recorded in each revision, 2026-12-26: prepare two v5 profiles, not activated, keeping both v4. Both v5 accepted as reference, not activated, «Acepto las dos v5», 2026-12-27.",
   "provenance": "Claude Code revisions; NOT Gemini deliveries; none is registered in any Gemini registry. Each keeps the file it was derived from (base_file/base_sha256) byte for byte.",
   "clinical_status": "CLINICALLY_PENDING",
   "release_status": "NO_GO_CLINICAL_RELEASE",
   "runtime_allowed": false,
   "review_status": "Technical and coherence review only; not independent human clinical validation.",
-  "current_candidate": "Both v4 files stay the current candidates in the batch 5 and batch 3 adjudication files until the owner accepts the v5 files.",
+  "current_candidate": "Both v5 files, in profile-adjudication-prep-p1-batch5-20261130.json and profile-adjudication-prep-p1-batch3-20261130.json; earlier versions kept as history.",
   "revisions": [
     {
       "profile_id": "tx-hypertensive-emergency-and-aortic-dissection-adult",
@@ -15,8 +15,8 @@
       "dir": "profile-candidates-p1-batch5",
       "file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v5_claude.json",
       "version": "v5",
-      "sha256": "43b81aa030a79dbfa6b2de0f5152f5dd19c7396d7d0231a4eecde0bbf0b016ee",
-      "bytes": 28341,
+      "sha256": "92daf875c8101fed8623d3d150736fe074f7002d6f58de799aa51d440a907e57",
+      "bytes": 28524,
       "base_file": "profile_admission_ready_tx_hypertensive_emergency_and_aortic_dissection_adult_v4.json",
       "base_sha256": "32bc43c07e6cfacbe9d68c98c2a10b2f675070f9068d03b7f60f3e4235b228e3",
       "recorded_on": "2026-12-26",
@@ -24,12 +24,15 @@
         "URA-01: retirar Elgadil, revocado («Si» a «¿SÍ a URA-01 a URA-05…?», 26/12/2026)",
         "URA-02: añadir Urapidil Kalceks (misma respuesta)",
         "URA-03: contraindicación y precauciones del urapidil (misma respuesta)",
-        "URA-04: preparar esta v5 sin activar (misma respuesta)"
+        "URA-04: preparar esta v5 sin activar (misma respuesta)",
+        "v5 aceptada como referencia, sin activarla («Acepto las dos v5», 27/12/2026)"
       ],
-      "owner_clinical_acceptance": "PENDING",
+      "owner_clinical_acceptance": "URA-01_TO_URA-05_V5_ACCEPTED_AS_REFERENCE_2026-12-27",
       "record": "clinical/qa/HTA_URAPIDIL_KALCEKS_ELGADIL_20261226.md",
       "owner_question_literal": "¿SÍ a URA-01 a URA-05 y preparo las dos v5 sin activar, en una PR en borrador?",
-      "owner_response_literal": "Si"
+      "owner_response_literal": "Si",
+      "owner_acceptance_question_literal": "¿Aceptas las dos v5 como referencia, sin activarlas?",
+      "owner_acceptance_response_literal": "Acepto las dos v5"
     },
     {
       "profile_id": "tx-ich-and-sah-adult",
@@ -37,18 +40,21 @@
       "dir": "profile-candidates-p1-batch3",
       "file": "profile_admission_ready_tx_ich_and_sah_adult_v5_claude.json",
       "version": "v5",
-      "sha256": "c65b1439ecf4d1326f4b27d98a3abf9b05cee4def89dd0e6e3ee69246408e2ea",
-      "bytes": 45144,
+      "sha256": "c625a06500578cab6c3a545a14b6da0e5974e742495cb89df9bec216259900b6",
+      "bytes": 45327,
       "base_file": "profile_admission_ready_tx_ich_and_sah_adult_v4_claude.json",
       "base_sha256": "eb831bc0d1f831047a194d440cc8f991dcf34768c9037507171f35241b997775",
       "recorded_on": "2026-12-26",
       "decisions_applied": [
-        "URA-05: llevar URA-02 y URA-03 al perfil de HIC y HSA («Si» a «¿SÍ a URA-01 a URA-05…?», 26/12/2026)"
+        "URA-05: llevar URA-02 y URA-03 al perfil de HIC y HSA («Si» a «¿SÍ a URA-01 a URA-05…?», 26/12/2026)",
+        "v5 aceptada como referencia, sin activarla («Acepto las dos v5», 27/12/2026)"
       ],
-      "owner_clinical_acceptance": "PENDING",
+      "owner_clinical_acceptance": "URA-01_TO_URA-05_V5_ACCEPTED_AS_REFERENCE_2026-12-27",
       "record": "clinical/qa/HTA_URAPIDIL_KALCEKS_ELGADIL_20261226.md",
       "owner_question_literal": "¿SÍ a URA-01 a URA-05 y preparo las dos v5 sin activar, en una PR en borrador?",
-      "owner_response_literal": "Si"
+      "owner_response_literal": "Si",
+      "owner_acceptance_question_literal": "¿Aceptas las dos v5 como referencia, sin activarlas?",
+      "owner_acceptance_response_literal": "Acepto las dos v5"
     }
   ]
 }
