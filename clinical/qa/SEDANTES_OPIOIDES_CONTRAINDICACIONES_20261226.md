@@ -13,7 +13,7 @@ Decisión del propietario, 26/12/2026, 19:20 (Bogotá): propuestas CS-0 a CS-7 a
 - CS-6, morfina: lista común; aparte, lo que añaden B. Braun (IMAO, 14 días) y Serra (IMAO, 10 días).
 - CS-7, hidromorfona: ficha británica de Palladone, con un aviso delante de que CIMA no recoge ninguna inyectable. Lo que añade EE. UU., como precaución.
 - 31 textos en 14 idiomas; las traducciones son borradores automáticos sin revisión médica (`machine_draft_unreviewed`).
-- Auditoría independiente (Gemini, 26/12/2026) sobre `1df9c427`: 13 de 14 errores de control detectados; el no detectado era de hindi. Corregido después: los excipientes en la morfina, y el íleo paralítico y el asma aguda sin monitorización en las precauciones de EE. UU. Nueva lectura de esos textos y de todo el hindi, pendiente.
+- Auditoría independiente (Gemini, 26/12/2026) sobre `1df9c427`: 13 de 14 errores de control detectados; el no detectado era de hindi. Corregido después: los excipientes en la morfina, y el íleo paralítico y el asma aguda sin monitorización en las precauciones de EE. UU. Segunda auditoría sobre `acd92738`, con esos textos y todo el hindi: 7 de 7 controles, favorable con salvedades menores.
 - No cambian dosis, preparaciones, concentraciones, fórmulas ni límites.
 
 Fuentes, leídas en su texto literal el 25/12/2026. CIMA (AEMPS), apartado 4.3, presentaciones comercializadas:
