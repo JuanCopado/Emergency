@@ -68,6 +68,8 @@ Ninguna dosis cambia.
 
 ## Pendiente
 
+**26/12/2026:** los puntos 1, 2 y 3 se resuelven en la segunda tanda, `PEDIATRIA_3Q_RCH_20261226.md`.
+
 1. Añadir a 3Q-HO08 la transfusión en el priapismo persistente (R19.5), si el propietario lo aprueba.
 2. Originales de RCH: masa mediastínica (sin contenido todavía en el canon), drepanocitosis de septiembre de 2026 con su diagrama, crisis suprarrenal y neutropenia febril. Irán en otra PR.
 3. Saturación en el síndrome torácico agudo: el canon conserva >96 % hasta leer el original de RCH.
