@@ -1,6 +1,6 @@
 {
   "source": "clinical/qa/pediatric-outpatient-medications.json",
-  "source_revision": "6532a58fb181d18ae430c3b2b7ffe06f66b5b0b5beab0c28bf188aaa34eb1980",
+  "source_revision": "f9f6ea901b1690ef94bb9aeed33a45ad108a81ec65ae8dbee268aebcfa5d9f8d",
   "status": "yellow_human_pediatric_pharmacy_review_required",
   "safety_rules": [
     "Select regimen by diagnosis; never copy a dose across indications.",
@@ -140,6 +140,16 @@
       "message": "Pregnancy changes NSAID benefit-risk and gestational-age restrictions apply.",
       "action": "Review gestational age and pregnancy-specific NSAID guidance before prescribing.",
       "source_url": "https://www.medicines.org.uk/emc/product/10524/smpc"
+    },
+    {
+      "id": "ondansetron-congenital-long-qt",
+      "drug": "ondansetron",
+      "field": "known_congenital_long_qt",
+      "equals": true,
+      "severity": "STOP",
+      "message": "Avoid ondansetron in congenital long QT syndrome.",
+      "action": "Do not use this regimen. Choose another strategy with specialist advice.",
+      "source_url": "https://www.medicines.org.uk/emc/product/5216/smpc"
     }
   ],
   "drugs": [
