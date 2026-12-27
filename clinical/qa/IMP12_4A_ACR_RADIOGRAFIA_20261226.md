@@ -4,6 +4,8 @@ CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
 Módulos: `musculoskeletal-xray` y `chest-xray`. Decisiones de alcance 4A-D1 (SÍ), D2 (NO) y D3 (SÍ) del propietario (25/12/2026, #209/8081125817) y sí a esta PR en borrador (26/12/2026, 17:51, Bogotá, #209/8105440004). **+2 líneas; ninguna línea existente cambia; no hay dosis ni factores técnicos.** Borrador: no es validación clínica.
 
+**Las dos líneas son un resumen con palabras propias, no una reproducción.** El ACR no autoriza la reproducción ni la modificación de sus parámetros de práctica por entidades que no presten servicios de radiología (aviso impreso en sus documentos y en su web). Por decisión del propietario (26/12/2026, 19:05, #209/8107053326) se reescribieron sin copiar la Tabla 1 ni las frases del ACR, citando la fuente y sin cambiar ningún dato clínico. La primera redacción, casi literal, no llegó a fusionarse.
+
 ## Qué se añade
 
 | Línea | Contenido | Por qué |
@@ -34,7 +36,8 @@ Lector 1: Claude, en imagen. Lector 2: Antigravity (`gemini-4-hydrogen-high`), e
 - Páginas 1 y 4 a 8 de cada parámetro, sin leer. Año de revisión y título completo, no leídos en imagen; la cabecera lo declara.
 - Sin líneas pediátricas separadas: solo lo que el ACR imprime sobre niños en esas páginas.
 - NICE NG38 y el manual del OIEA: otra tanda.
-- Sin traducciones. Registro de evidencia sin cambios. Licencia del ACR para software, sin aclarar.
+- Sin traducciones. Registro de evidencia sin cambios.
+- Derechos: el resumen con palabras propias reduce el riesgo, pero no es un dictamen jurídico; no se ha pedido permiso al ACR.
 
 ## Auditoría
 
@@ -47,4 +50,6 @@ Codex CLI, solo lectura, 26/12/2026, sobre `31a6bbbd` y las cuatro imágenes de 
 
 Límites señalados por el auditor que no cambian: título, año y paginación no comprobables con solo esas páginas; el ACR atribuye la modificación del examen de tórax al médico o al técnico cualificado, y la línea no lo dice; las notas son de Claude y van rotuladas.
 
-Sin fusión hasta sí expreso del propietario.
+**Reescritura con palabras propias (tras la auditoría anterior):** el texto auditado arriba ya no es el de la rama. Reauditoría del texto reescrito: pendiente.
+
+Sin fusión hasta reauditoría y nuevo sí expreso del propietario.

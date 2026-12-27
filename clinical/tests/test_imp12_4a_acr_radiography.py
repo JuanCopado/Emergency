@@ -1,6 +1,7 @@
 """IMP-12 4A, first batch: ACR practice parameters for radiography of the extremities and of the chest.
 
-Draft opened with the owner's yes of 26/12/2026 (issue #209, comment 8105440004). Fixes labels, limits and scope.
+Draft opened with the owner's yes of 26/12/2026 (issue #209, comment 8105440004) and rewritten in the project's own words by the owner's decision of the same day (comment 8107053326),
+because the ACR does not authorize reproduction of its practice parameters. Fixes labels, limits and scope.
 It is not clinical validation: CLINICALLY_PENDING.
 """
 import re
@@ -30,48 +31,66 @@ class AcrRadiographyLines(unittest.TestCase):
         for anchor in anchors:
             self.assertIn(anchor, text)
 
-    def test_minimum_views_by_region(self):
-        text = line(MSK, '**4A-EX01 |')
-        self.has(text, 'PDF p. 2-3; IMP12_250_ACR.pdf', 'revision year not read on these pages', 'in many instances expert opinion',
-                 'wrist, hand and fingers PA, oblique and lateral',
-                 'elbow, forearm, humerus, femur and tibia-fibula AP and lateral',
-                 'one of which should be AP or Grashey', 'clavicle AP and AP angulated',
-                 'hip AP of the affected hip or of the pelvis, and lateral',
-                 'cross-table lateral recommended for trauma patients', 'ankle AP, oblique (mortise) and lateral',
-                 'calcaneus lateral and axial', 'foot and toes AP, oblique and lateral')
+    def test_lines_are_a_summary_in_own_words_with_the_source_named(self):
+        for module, start in ((MSK, '**4A-EX01 |'), (CXR, '**4A-CX01 |')):
+            self.has(line(module, start), 'Source: ACR', "summarized in this project's own words, not a reproduction of the document",
+                     'revision year not read on these pages', "not a measure of this module's accuracy")
 
-    def test_views_are_expert_opinion_and_not_an_absolute_rule(self):
+    def test_sentences_of_the_acr_text_are_not_reproduced(self):
+        ex, cx = line(MSK, '**4A-EX01 |'), line(CXR, '**4A-CX01 |')
+        for verbatim in ('Table 1', 'Minimum Recommended Routine Views', 'is not an absolute dictum',
+                         'there is little or no scientific evidence in the literature',
+                         'Weight-bearing radiographs should be considered, if feasible',
+                         'generally are not indicated'):
+            self.assertNotIn(verbatim, ex)
+        for verbatim in ('A standard chest examination should include', 'made during full inspiration',
+                         'Expiration views have limited utility', 'expiration views have limited utility',
+                         'Routine preoperative chest x-rays are not appropriate', 'routine preoperative chest x-rays are not appropriate',
+                         'should not replace chest CT (computed tomography)'):
+            self.assertNotIn(verbatim, cx)
+
+    def test_view_sets_keep_the_clinical_data(self):
         text = line(MSK, '**4A-EX01 |')
-        self.has(text, 'little or no scientific evidence', 'opinions of the authors supported by expert opinion',
-                 'not an absolute dictum', 'additional views may be warranted',
-                 'radiologists and nonradiologist clinicians may rely on their knowledge and experience',
-                 "not a measure of this module's accuracy", 'say which are missing rather than reading the study as complete')
+        self.has(text, 'PDF p. 2-3; IMP12_250_ACR.pdf',
+                 'at least a frontal and a lateral projection for the upper arm, forearm, thigh and lower leg and for the elbow and knee',
+                 'three projections (frontal, oblique and lateral) for the wrist, hand, fingers, ankle, foot and toes',
+                 'at the ankle the oblique is the mortise view', 'one of them a frontal or Grashey view',
+                 'a frontal view and a second, angled frontal view', 'a frontal view of that hip or of the whole pelvis, together with a lateral',
+                 'the heel a lateral and an axial view', 'For an injured knee the lateral is preferably taken with a horizontal beam')
+
+    def test_view_sets_are_expert_opinion_and_a_guide(self):
+        text = line(MSK, '**4A-EX01 |')
+        self.has(text, 'in many instances expert opinion', 'often rest on expert opinion and not on scientific evidence',
+                 'a guide and not a fixed rule', 'more views can be justified',
+                 'radiologists and other clinicians can use their knowledge and experience to ask for fewer',
+                 'say which are missing rather than reading the study as complete')
 
     def test_children_and_weight_bearing(self):
         text = line(MSK, '**4A-EX01 |')
-        self.has(text, 'an oblique view of the tibia may be helpful', 'Weight-bearing radiographs should be considered, if feasible',
-                 'contralateral bone or joint generally are not indicated', 'when imaging a symptomatic bone or joint',
-                 'limited comparison views may be helpful to verify or exclude pathology after initial review of the symptomatic extremity in some children')
+        self.has(text, "An oblique view of the tibia can show a toddler's fracture that the frontal and lateral views miss",
+                 'films taken standing should be considered when the patient is able',
+                 'When a child has one symptomatic bone or joint, the opposite side is generally not filmed as a routine',
+                 'a limited comparison view can help to confirm or exclude a lesion in some children, once the first films have been reviewed')
 
-    def test_standard_chest_examination_and_coverage(self):
+    def test_usual_chest_study_and_what_a_complete_film_shows(self):
         text = line(CXR, '**4A-CX01 |')
-        self.has(text, 'PDF p. 2-3; IMP12_251_ACR.pdf', 'erect PA and left lateral projection made during full inspiration',
-                 'a single frontal view may be appropriate', 'a sitting AP view may be substituted for a PA view',
-                 'both lung apices and the costophrenic sulci', 'vertebral column centered between the clavicles',
+        self.has(text, 'PDF p. 2-3; IMP12_251_ACR.pdf', 'two films taken upright at full inspiration, a back-to-front frontal film and a left lateral',
+                 'One frontal film alone can be enough in some patients, for instance in pregnancy or in a child',
+                 'cannot stand or is at risk of falling can be filmed front-to-back while seated',
+                 'the top of both lungs and both costophrenic angles', 'the spine midway between the clavicles',
                  'state that the film is incomplete')
 
-    def test_pneumothorax_views_and_routine_films(self):
+    def test_pneumothorax_films_and_routine_films(self):
         text = line(CXR, '**4A-CX01 |')
-        self.has(text, 'Decubitus views can aid in detecting pneumothoraces',
-                 'expiration views have limited utility in the detection of pneumothorax',
-                 'should not replace chest CT as part of routine restaging',
-                 'not necessary in children to ensure resolution, such as in uncomplicated pneumonia',
-                 'routine preoperative chest x-rays are not appropriate',
-                 'who have not had clinical change or movement in their support devices')
+        self.has(text, 'Decubitus films help to show a pneumothorax and to tell free pleural fluid from loculated fluid',
+                 'a film in expiration adds little for detecting a pneumothorax',
+                 'does not accept the chest film as a substitute for chest CT in the routine restaging of a tumour',
+                 'unnecessary in children to confirm that an uncomplicated pneumonia has cleared', 'inappropriate before surgery',
+                 'daily films be limited in patients on life-support devices whose clinical state and devices have not changed')
 
     def test_acquisition_factors_and_figures_are_not_copied(self):
         for module, start in ((MSK, '**4A-EX01 |'), (CXR, '**4A-CX01 |')):
-            body = line(module, start).split(':**', 1)[1].replace('Table 1', '')
+            body = line(module, start).split(':**', 1)[1]
             self.assertIsNone(re.search(r'\d', body), start)
             for absent in ('msec', 'kVp', 'mGy', 'mAs'):
                 self.assertNotIn(absent, body)
