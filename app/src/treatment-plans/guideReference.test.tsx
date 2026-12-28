@@ -16,8 +16,10 @@ const clear={blocking:false,conflicts:[],needsReview:[]};
 // Explicit per key (audit m-4), never derived from the catalogue: the six earlier guides keep their drafts,
 // the four later guides (two shock, SAH, major trauma haemorrhage) have no translation file and stay pending
 // with the notice and the voluntary original.
-const expectedReason:Record<GuideKey,'draft'|'no_translation'>={
-  'potassium-emergencies':'draft','hypertensive-emergencies':'draft','cns-infection':'draft','upper-gi-bleeding':'draft',
+// 28/12/2026 (HK-01 a HK-13): el potasio pasa a borrador parcial porque sus dos líneas de perfil español
+// todavía no están traducidas; el motivo se declara, no se oculta.
+const expectedReason:Record<GuideKey,'draft'|'draft_partial'|'no_translation'>={
+  'potassium-emergencies':'draft_partial','hypertensive-emergencies':'draft','cns-infection':'draft','upper-gi-bleeding':'draft',
   'cardiac-tamponade-pericardial-emergency':'draft','tension-pneumothorax':'draft',
   'undifferentiated-shock':'no_translation','cardiogenic-shock':'no_translation',
   'headache-sah':'no_translation','trauma-major-hemorrhage':'no_translation',

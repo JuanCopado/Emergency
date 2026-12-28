@@ -41,11 +41,18 @@ export function ProtocolSteps({ population, lang, copy }: { population: Populati
 const ITEM_KEY: Record<string, keyof Copy> = { age: 'age', weight: 'weightItem', renal: 'renal', urine: 'urine', ecg: 'ecg', magnesium: 'magnesium', formulation: 'formulation', access: 'access', contraindications: 'contraindications' };
 
 /** Canonical blocks of one branch in the active language: source text, translation (draft or reviewed) or nothing. */
-function branchBlocks(guide: CanonicalGuide, lang: string, indices: number[], sourceLanguage?: string): { texts: string[]; draft: boolean } | undefined {
+function branchBlocks(guide: CanonicalGuide, lang: string, indices: number[], sourceLanguage?: string): { texts: string[]; draft: boolean; gaps: number } | undefined {
   const state = guideLanguageState(guide, lang, sourceLanguage);
-  if (state.reason === 'source_language') { const all = canonicalBlocks(guide.sectionBody); return { texts: indices.map((i) => all[i]!).filter(Boolean), draft: false }; }
-  if (!state.blocks || state.coverage === 'blocked' || !translationCatalog[guide.id]) return undefined;
-  return { texts: indices.map((i) => state.blocks![i]!).filter(Boolean), draft: state.reason === 'draft' };
+  if (state.reason === 'source_language') { const all = canonicalBlocks(guide.sectionBody); return { texts: indices.map((i) => all[i]!).filter(Boolean), draft: false, gaps: 0 }; }
+  if (state.coverage === 'blocked' || !translationCatalog[guide.id]) return undefined;
+  // 28/12/2026 (HK-01 a HK-13): con la traducción parcial, la rama muestra lo traducido y declara cuántos párrafos le faltan,
+  // sin rellenarlos con el inglés, que sigue leyéndose solo donde el aviso de cobertura de la guía lo ofrece.
+  if (state.coverage === 'partial' && state.partial) {
+    const picked = indices.map((i) => state.partial![i]).filter(Boolean);
+    return { texts: picked.flatMap((b) => b!.text ?? []), draft: true, gaps: picked.filter((b) => b!.text === null).length };
+  }
+  if (!state.blocks) return undefined;
+  return { texts: indices.map((i) => state.blocks![i]!).filter(Boolean), draft: state.reason === 'draft', gaps: 0 };
 }
 
 /** Issue #209 · K check: critical alert and complete algorithm without forms; interval optional; orders stay blocked (CLINICALLY_PENDING). */
@@ -127,6 +134,7 @@ export function PotassiumCheck({ guide, lang, sourceLanguage }: { guide: Canonic
           {blocks ? <>
             {blocks.draft && <p className="text-xs text-muted" data-testid="potassium-draft-tag">{copy.draftTag}</p>}
             <ol className="mt-1 space-y-2 text-sm leading-relaxed" data-testid="potassium-blocks">{blocks.texts.map((text, i) => <li key={i} className="border-s-2 border-sky-200 ps-3"><InlineSource text={text} /></li>)}</ol>
+            {blocks.gaps > 0 && <p className="mt-1 text-sm font-semibold text-amber-800" data-testid="potassium-blocks-gaps" data-gaps={blocks.gaps}>{copy.branchGaps.replace('{{missing}}', String(blocks.gaps))}</p>}
           </> : <p className="text-sm font-semibold" data-testid="potassium-blocks-pending">{copy.blocksPending}</p>}
         </>}
       </div>}

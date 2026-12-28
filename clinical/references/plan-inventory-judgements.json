@@ -1569,7 +1569,8 @@
   },
   {
    "what": "`potassium-emergencies`",
-   "why": "arritmia letal; ya tiene plan de referencia en simulación"
+   "why": "arritmia letal; ya tiene plan de referencia en simulación",
+   "state": "Cotejado y aplicado el 28/12/2026 (HK-01 a HK-14; registro y fichas AEMPS leídos ese día, trece fármacos) junto con `pediatric-electrolyte-emergencies`. Las dos secciones tenían solo el perfil español del calcio y ganan el de insulina, glucosa hipertónica, salbutamol, ciclosilicato, patirómero, resincalcio, bicarbonato, cloruro potásico, soluciones prediluidas, potasio oral y sulfato de magnesio, con cuatro hallazgos materiales: el concentrado español de cloruro potásico imprime una velocidad máxima inferior a la de urgencia del adulto y a la de críticos pediátricos; ni la insulina rápida ni el salbutamol nebulizado tienen indicación de hiperpotasemia en España, y el tope impreso del salbutamol es la mitad del extremo alto del canon; el patirómero imprime que no debe reemplazar el tratamiento de emergencia y el ciclosilicato está indicado solo en adultos, mientras el resincalcio es el único quelante con pauta pediátrica aguda; y la glucosa hipertónica se administra preferentemente por vía central, con la excepción periférica impresa solo para la hipoglucemia. El adulto pasa a tener guía secuenciada visible en español y portugués con siete tarjetas y sin formulario, frente al estado previo en que todo el contenido del potasio quedaba detrás del formulario de PotassiumCheck; el panel pediátrico se completa con desplazamiento, eliminación, reposición oral e intravenosa y magnesio. Pendiente: propuesta individual con bloqueos focales, perfil portugués (INFARMED), segundo lector y la traducción de las dos líneas nuevas de cada sección, declaradas como huecos en los trece idiomas"
   },
   {
    "what": "`anaphylaxis`: forma refractaria y pediatría",

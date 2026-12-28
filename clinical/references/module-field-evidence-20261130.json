@@ -6,9 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2268,
+  "dose_statements": 2272,
   "cited": 693,
-  "pending_fields": 1575,
+  "pending_fields": 1579,
   "by_support": {
    "all_cited_in_bullet": 7,
    "module_primary_source_only": 100,
@@ -420,15 +420,17 @@
    "module_id": "potassium-emergencies",
    "registry_primary_source": "UKKA Management of Hyperkalaemia July2026, recommendations16-17 and Appendix7",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 7,
+   "bullets": 10,
+   "dose_statements": 9,
    "cited": 2,
    "pending_evidence_fields": [
     "For hyperkalemic ECG toxicity outside cardiac arrest, give calcium gluconate 10% 30 mL IV over 10 minutes; in cardiac arrest/peri-arrest, give calcium chloride 10% 10 mL IV over 5 minutes. Reassess the ECG and repeat cal",
     "**Check the calcium salt; the UKKA dose is 6.8 mmol, not only a volume:** UKKA July 2026 (16.2a, 2C; Appendix 4A) equates 10 mL of calcium chloride 10% with 30 mL of calcium gluconate 10% because its chloride syringe con",
     "For severe hyperkalemia (K at least 6.5 mmol/L), use the UKKA July 2026 hospital algorithm: soluble insulin 10 units in glucose 25 g by IV infusion over 15--30 minutes; consider the same regimen for K 6.0--6.4 according ",
     "Add nebulized salbutamol 10--20 mg for moderate/severe hyperkalemia, but never use it as monotherapy. Remove potassium with dialysis when indicated; use sodium zirconium cyclosilicate in the emergency management of sever",
-    "For hypokalemia, identify symptoms, ECG change, magnesium deficiency, renal function and ongoing losses. Prefer oral replacement when safe. For IV potassium, use a ready-prepared solution when possible; a usual monitored"
+    "**Spanish product information, hyperkalaemia drugs other than calcium (HK-01 to HK-08; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only, it does not apply to Portugal or any other countr",
+    "For hypokalemia, identify symptoms, ECG change, magnesium deficiency, renal function and ongoing losses. Prefer oral replacement when safe. For IV potassium, use a ready-prepared solution when possible; a usual monitored",
+    "**Spanish product information, potassium and magnesium replacement (HK-09 to HK-13; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only, it does not apply to Portugal or any other country, "
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1208,15 +1210,17 @@
    "module_id": "pediatric-electrolyte-emergencies",
    "registry_primary_source": "RCH pediatric hyperkalaemia/hypokalaemia/hypomagnesaemia guidelines + NICE NG29 sodium emergencies + Calcium Gluconate 10% SmPC + RCH hypoglycaemia",
    "registry_status": "green",
-   "bullets": 17,
-   "dose_statements": 13,
+   "bullets": 19,
+   "dose_statements": 15,
    "cited": 0,
    "pending_evidence_fields": [
     "**Membrane stabilization in life-threatening hyperkalaemia/ECG change:** calcium gluconate 10% **0.68 mL/kg (0.15 mmol/kg), max 30 mL** IV/IO; or calcium chloride 10% **0.2 mL/kg (0.14 mmol/kg), max 10 mL**. Give over **",
     "**3L-EL04 | Cloruro de Calcio Braun 100 mg/mL, CIMA 49072, text revised June 2015, p. 7 | Spain product information; not an international standard | hyperkalaemia, children | sections 2, 4.2-4.5, printed p. 1-3 of 7 / PD",
     "**Shift potassium intracellularly:** severe hyperkalaemia: glucose 10% **5 mL/kg IV** (the RCH bolus specifies **if no hyponatraemia**) plus short-acting insulin **0.1 unit/kg IV, max 10 units**, given together; monitor ",
+    "**Spanish product information, paediatric hyperkalaemia (HK-01, HK-03, HK-07, HK-08; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only, it does not apply to Portugal or any other country,",
     "**Hypokalaemia:** oral/enteral replacement is preferred when safe. Acute oral KCl **1--2 mmol/kg/dose, max 20 mmol/dose**; recheck before repeating, with a usual ceiling **5 mmol/kg/day, max 50 mmol/day** in the cited pe",
     "**IV potassium is high-risk:** use an infusion pump and ECG monitoring when indicated. General ward: **0.2 mmol/kg/h for 3 h, max 10 mmol/h**. Critical care: **0.4 mmol/kg/h for 1--2 h, max 20 mmol/h**, usually requiring",
+    "**Spanish product information, paediatric potassium and magnesium replacement (HK-09, HK-11, HK-13; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only, it does not apply to Portugal or any",
     "**Hypomagnesaemia:** mild/asymptomatic -> oral/enteral magnesium where possible. RCH pediatric guidance: **0.1--0.2 mmol/kg PO three times daily**, increasing if needed/tolerated; severe symptomatic cases -> IV magnesium",
     "**Acute symptomatic hypocalcaemia (>28 days):** calcium gluconate 10% **0.3--0.6 mL/kg IV (0.07--0.13 mmol calcium/kg) over 5--10 min** with ECG monitoring. [Product-specific dose: hameln label, UK, eMC 6264; the label p",
     "**3L-EL02 | Suplecal Mini-Plasco, calcium gluconate 10%, B. Braun, CIMA 69465, text revised January 2019, p. 10 | Spain product information; not an international standard | hypocalcaemia, children | section 4.2, printed ",

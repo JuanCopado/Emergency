@@ -25,6 +25,16 @@ const IMP12_ES = ['hypertensive-emergencies','tension-pneumothorax','cardiac-tam
 const IMP12_3Q = 'pediatric-hematology-oncology-emergencies';
 const DRAFTED_GUIDES = [...P1, ...BATCH2, ...BATCH3, ...BATCH4, ...IMP12_ES, 'cns-infection', 'pancreatitis', IMP12_3Q];
 const guide = (id: string) => getCanonicalGuide(id) as CanonicalGuide;
+/**
+ * 28/12/2026 (HK-01 a HK-13): el canon del potasio gana dos líneas de perfil español que aún no están traducidas,
+ * de modo que los escenarios que necesitan un borrador alineado 1:1 con su catálogo parten del canon sin ellas.
+ * No se recorta ninguna comprobación: los huecos reales se verifican en la cobertura y en `src/test/hk-01-14.test.tsx`.
+ */
+const translatedOnly = (id: string): CanonicalGuide => {
+  const base = guide(id);
+  const kept = base.sectionBody.trim().split(/\n(?=- )/).filter((line) => !line.includes('Spanish product information'));
+  return { ...base, sectionBody: kept.join('\n') };
+};
 const DRAFTED = ['es', 'pt'];
 // Owner decision DEC-209-A (07/12/2026): further languages in phases, as unreviewed drafts. Phase 1: Simplified Chinese for the P1 batch.
 const PHASE1_ZH = P1;
@@ -56,9 +66,14 @@ const PARTIAL: Record<string, number> = {
   // 28/12/2026 (SE-01 a SE-11): la sección canónica gana tres líneas de perfil español de producto, de modo que
   // se declaran tres huecos más en todos los idiomas con borrador mientras no se traduzcan en los trece a la vez.
   'pediatric-status-epilepticus': 16, [IMP12_3Q]: 19,
+  // 28/12/2026 (HK-01 a HK-13): las dos secciones del potasio ganan dos líneas de perfil español de producto cada una,
+  // de modo que pasan de borrador completo a borrador con dos huecos declarados en su sitio en los trece idiomas,
+  // mientras no se traduzcan para todos a la vez (el catálogo exige un único conjunto de bloques).
+  'potassium-emergencies': 2, 'pediatric-electrolyte-emergencies': 2,
 };
 /** Guides whose untranslated lines carry no `3X-NN` identifier to list. */
-const GAPS_WITHOUT_ID = [IMP12_3Q];
+// 28/12/2026 (HK-01 a HK-13): las dos líneas nuevas del potasio son perfil español en prosa, sin identificador `3X-NN` que listar.
+const GAPS_WITHOUT_ID = [IMP12_3Q, ...PHASE2_K];
 const draftedFor = (id: string) => id === IMP12_3Q ? ALL_DRAFTS : IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
@@ -129,7 +144,7 @@ describe('issue #209 · treatment coverage in the active language', () => {
     ['unit g → mg', (t: string) => t.replace('glucosa 25 g en', 'glucosa 25 mg en'), 'blocked'],
     ['negation removed (semantic limit)', (t: string) => t.replace('no generalizar', 'generalizar'), 'pending'],
   ] as const)('ES potassium draft · %s', (_name, mutate, expected) => {
-    const base = guide('potassium-emergencies');
+    const base = translatedOnly('potassium-emergencies');
     const entry = translationCatalog['potassium-emergencies']!.locales.es!;
     const original = entry.blocks[3]!.text;
     const mutated = mutate(original);
@@ -200,7 +215,7 @@ describe('issue #209 · treatment coverage in the active language', () => {
 
   // Owner decision 23/12/2026 (#209/8018410592). Synthetic source changes over a fully drafted guide.
   describe('partial drafts', () => {
-    const base = guide('potassium-emergencies');
+    const base = translatedOnly('potassium-emergencies');
     const NEW = '- **NEW-01 | test:** synthetic block, 7 mg/kg IV.';
     const lines = base.sectionBody.trim().split(/\n(?=- )/);
     const body = (parts: string[]) => ({ ...base, sectionBody: parts.join('\n') });
@@ -460,7 +475,8 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   ])('%s · keeps soluble insulin and glucose in one infusion, distinct from appendix 4b', (code, infusion, appendix, ambiguous) => {
     view('potassium-emergencies', code);
     const box = screen.getByTestId('guide-locale-treatment');
-    expect(box.dataset.coverage).toBe('pending');
+    // 28/12/2026 (HK-01 a HK-13): el borrador pasa a parcial porque el canon gana dos líneas de perfil español sin traducir.
+    expect(box.dataset.coverage).toBe('partial');
     const text = box.textContent ?? '';
     expect(text).toContain(infusion);
     expect(text).not.toContain(ambiguous);
@@ -469,7 +485,8 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
 
   it.each(LANGUAGES.map((l) => l.code))('%s · the calcium-salt warning follows the calcium dose and authorizes no larger volume (CA-01)', (code) => {
     const blocks = code === 'en' ? canonicalBlocks(guide('potassium-emergencies').sectionBody) : translationCatalog['potassium-emergencies']!.locales[code]!.blocks.map((b) => b.text);
-    expect(blocks).toHaveLength(8);
+    // 28/12/2026 (HK-01 a HK-13): diez bloques en el canon y ocho traducidos; las dos líneas nuevas de perfil español son los huecos.
+    expect(blocks).toHaveLength(code === 'en' ? 10 : 8);
     expect(blocks[1]).toMatch(/10 mL/);
     const warning = blocks[2]!.replace(/(\d),(\d)/g, '$1.$2');
     for (const token of ['6.8 mmol', '4.565 mmol', '9.13 mEq', '2.25 mmol', 'CIMA 49072', 'CIMA 69465', '`calcium-magnesium-emergencies`']) expect(warning, token).toContain(token);
@@ -480,7 +497,7 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   it('Spanish shows the complete K treatment visibly, labelled as an unreviewed draft', () => {
     view('potassium-emergencies', 'es');
     const box = screen.getByTestId('guide-locale-treatment');
-    expect(box.dataset.coverage).toBe('pending');
+    expect(box.dataset.coverage).toBe('partial');
     expect(box.textContent).toContain('gluconato cálcico al 10 % 30 mL IV en 10 minutos');
     expect(box.textContent).toContain('Nunca administrar potasio IV en bolo');
     expect(screen.getByTestId('guide-locale-notice').textContent).toMatch(/borrador automático sin revisión médica/);
@@ -499,7 +516,7 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   it('Chinese shows the P1 draft labelled unreviewed and no English treatment until chosen (DEC-209-A phase 1)', () => {
     view('pediatric-electrolyte-emergencies', 'zh');
     const box = screen.getByTestId('guide-locale-treatment');
-    expect(box.dataset.coverage).toBe('pending');
+    expect(box.dataset.coverage).toBe('partial');
     expect(box.textContent).toContain('0.2 mmol/kg/h，持续 3 h，最大 10 mmol/h');
     expect(box.textContent).toContain('绝不可静脉推注钾');
     expect(document.body.textContent).not.toContain('IV potassium is high-risk');
@@ -509,7 +526,7 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   it('K 1,2 (DEC-209-A phase 2): every manifest language has both potassium guides as unreviewed drafts', () => {
     for (const id of PHASE2_K) {
       expect(Object.keys(translationCatalog[id]!.locales).sort()).toEqual(LANGUAGES.map((l) => l.code).filter((c) => c !== 'en').sort());
-      for (const l of LANGUAGES) expect(guideLanguageState(guide(id), l.code).coverage, `${id}/${l.code}`).toBe(l.code === 'en' ? 'complete' : 'pending');
+      for (const l of LANGUAGES) expect(guideLanguageState(guide(id), l.code).coverage, `${id}/${l.code}`).toBe(l.code === 'en' ? 'complete' : 'partial');
     }
   });
 
@@ -521,10 +538,13 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
   ] as const)('%s · %s draft is shown labelled unreviewed and without English treatment (DEC-209-A phase 2)', (code, id, needle, english) => {
     view(id, code);
     const box = screen.getByTestId('guide-locale-treatment');
-    expect(box.dataset.coverage).toBe('pending');
+    expect(box.dataset.coverage).toBe('partial');
     expect(box.textContent).toContain(needle);
     expect(document.body.textContent).not.toContain(english);
-    expect(screen.getByTestId('guide-locale-notice').textContent).toContain((copyTable as Record<string, { pendingDraft: string }>)[code]!.pendingDraft);
+    // 28/12/2026 (HK-01 a HK-13): el aviso es ahora el de traducción incompleta, con el recuento de huecos en el idioma activo.
+    const total = canonicalBlocks(guide(id).sectionBody).length;
+    expect(screen.getByTestId('guide-locale-notice').textContent).toContain(
+      (copyTable as Record<string, { partial: string }>)[code]!.partial.replace('{{missing}}', String(PARTIAL[id]!)).replace('{{total}}', String(total)).replace('{{language}}', 'English'));
   });
 
   it.each(Object.keys(PARTIAL).flatMap((id) => draftedFor(id).map((code) => [id, code] as const)))('%s · %s partial draft counts and marks every gap, and shows English only on request', (id, code) => {
@@ -552,7 +572,8 @@ describe('issue #209 · GuideReader in the browser DOM', () => {
     // No silent fallback: neither the panel nor the open page holds an untranslated block before the reader asks for it.
     const visible = document.body.cloneNode(true) as HTMLElement;
     visible.querySelectorAll('details').forEach((d) => d.remove());
-    const probe = gaps[0]!.slice(gaps[0]!.indexOf(':** ') + 4).slice(0, 50);
+    // Sin el marcado de negrita: el DOM imprime el texto, no los asteriscos (una línea puede empezar por **).
+    const probe = gaps[0]!.slice(gaps[0]!.indexOf(':** ') + 4).replace(/\*\*/g, '').slice(0, 50);
     expect(visible.textContent).not.toContain(probe);
     expect(screen.queryByTestId('guide-locale-untranslated')).toBeNull();
     const toggle = screen.getByTestId('guide-locale-show-untranslated');

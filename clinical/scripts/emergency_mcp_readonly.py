@@ -13,7 +13,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_COMMIT = "0dbb276d4872b54394d26e58e7670d8783590110"
 PINS = "tools/emergency-mcp/source-pins.json"
-PINS_SHA256 = "988797a333cdd5f2b9aec405b58a7dbf44e209173293d07bee9142917be4aca7"
+PINS_SHA256 = "f7e685bda2f290538e07a9d5829f43ee25e0e8c064da9a7572a70d03e1b070aa"
 INDEX = "clinical/references/module-index.md"
 REGISTRY = "clinical/references/evidence-registry.json"
 SOURCES = "clinical/references/evidence-sources.json"

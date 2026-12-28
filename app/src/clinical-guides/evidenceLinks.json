@@ -407,6 +407,78 @@
       "https://cima.aemps.es/cima/dochtml/ft/61371/FT_61371.htm",
       "KCl IV Meinsol 2 mEq/ml · España · AEMPS 61371 §§4.2–4.4. Reducir la dosis en alteración renal. Garantizar y monitorizar la diuresis.",
       "KCl IV Meinsol 2 mEq/ml · Espanha · AEMPS 61371 §§4.2–4.4. Reduzir a dose em caso de compromisso renal. Garantir e monitorizar a diurese."
+    ],
+    [
+      "dc9c18017c0370",
+      "https://cima.aemps.es/cima/dochtml/ft/02230003/FT_02230003.html",
+      "Ficha tecnica AEMPS · Actrapid 100 UI/ml",
+      "RCM AEMPS · Actrapid 100 UI/ml"
+    ],
+    [
+      "09fd60fa7ab63e",
+      "https://cima.aemps.es/cima/dochtml/ft/80664/FT_80664.html",
+      "Ficha tecnica AEMPS · Humulina Regular 100 UI/ml",
+      "RCM AEMPS · Humulina Regular 100 UI/ml"
+    ],
+    [
+      "fbbef980f31bc9",
+      "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+      "Ficha tecnica AEMPS · Ventolin 5 mg/ml nebulizador",
+      "RCM AEMPS · Ventolin 5 mg/ml nebulizador"
+    ],
+    [
+      "91e7c7a2f8cebe",
+      "https://cima.aemps.es/cima/dochtml/ft/1171173004/FT_1171173004.html",
+      "Ficha tecnica AEMPS · Lokelma 10 g",
+      "RCM AEMPS · Lokelma 10 g"
+    ],
+    [
+      "83702b888ad256",
+      "https://cima.aemps.es/cima/dochtml/ft/1171179004/FT_1171179004.html",
+      "Ficha tecnica AEMPS · Veltassa 16,8 g",
+      "RCM AEMPS · Veltassa 16,8 g"
+    ],
+    [
+      "da2905589b6697",
+      "https://cima.aemps.es/cima/dochtml/ft/46726/FT_46726.html",
+      "Ficha tecnica AEMPS · Resincalcio",
+      "RCM AEMPS · Resincalcio"
+    ],
+    [
+      "763e927643397f",
+      "https://cima.aemps.es/cima/dochtml/ft/67797/FT_67797.html",
+      "Ficha tecnica AEMPS · Glucosa Physan 20%",
+      "RCM AEMPS · Glucose Physan 20%"
+    ],
+    [
+      "42fe2041993b51",
+      "https://cima.aemps.es/cima/dochtml/ft/60324/FT_60324.html",
+      "Ficha tecnica AEMPS · Bicarbonato Sodico 1M Grifols",
+      "RCM AEMPS · Bicarbonato Sodico 1M Grifols"
+    ],
+    [
+      "2a6be3c31d485e",
+      "https://cima.aemps.es/cima/dochtml/ft/60354/FT_60354.html",
+      "Ficha tecnica AEMPS · Cloruro de Potasio Braun 2 mEq/ml",
+      "RCM AEMPS · Cloreto de Potassio Braun 2 mEq/ml"
+    ],
+    [
+      "108a2cc7aeee9d",
+      "https://cima.aemps.es/cima/dochtml/ft/60785/FT_60785.html",
+      "Ficha tecnica AEMPS · Potasio Grifols 0,02 mEq/ml",
+      "RCM AEMPS · Potassio Grifols 0,02 mEq/ml"
+    ],
+    [
+      "5ecb7a22e01d01",
+      "https://cima.aemps.es/cima/dochtml/ft/59805/FT_59805.html",
+      "Ficha tecnica AEMPS · Potasion 600 mg",
+      "RCM AEMPS · Potasion 600 mg"
+    ],
+    [
+      "6e94f6b7ef071c",
+      "https://cima.aemps.es/cima/dochtml/ft/78350/FT_78350.html",
+      "Ficha tecnica AEMPS · Sulfato de Magnesio Altan 150 mg/ml",
+      "RCM AEMPS · Sulfato de Magnesio Altan 150 mg/ml"
     ]
   ],
   "calcium-magnesium-emergencies": [
@@ -1549,6 +1621,42 @@
       "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
       "NICE NG29 §1.7 · Límite de ascenso del sodio tras resolverse los síntomas",
       "NICE NG29 §1.7 · Limite de subida do sódio após resolução dos sintomas"
+    ],
+    [
+      "dc9c18017c0370",
+      "https://cima.aemps.es/cima/dochtml/ft/02230003/FT_02230003.html",
+      "Ficha tecnica AEMPS · Actrapid 100 UI/ml",
+      "RCM AEMPS · Actrapid 100 UI/ml"
+    ],
+    [
+      "fbbef980f31bc9",
+      "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+      "Ficha tecnica AEMPS · Ventolin 5 mg/ml nebulizador",
+      "RCM AEMPS · Ventolin 5 mg/ml nebulizador"
+    ],
+    [
+      "da2905589b6697",
+      "https://cima.aemps.es/cima/dochtml/ft/46726/FT_46726.html",
+      "Ficha tecnica AEMPS · Resincalcio",
+      "RCM AEMPS · Resincalcio"
+    ],
+    [
+      "42fe2041993b51",
+      "https://cima.aemps.es/cima/dochtml/ft/60324/FT_60324.html",
+      "Ficha tecnica AEMPS · Bicarbonato Sodico 1M Grifols",
+      "RCM AEMPS · Bicarbonato Sodico 1M Grifols"
+    ],
+    [
+      "2a6be3c31d485e",
+      "https://cima.aemps.es/cima/dochtml/ft/60354/FT_60354.html",
+      "Ficha tecnica AEMPS · Cloruro de Potasio Braun 2 mEq/ml",
+      "RCM AEMPS · Cloreto de Potassio Braun 2 mEq/ml"
+    ],
+    [
+      "6e94f6b7ef071c",
+      "https://cima.aemps.es/cima/dochtml/ft/78350/FT_78350.html",
+      "Ficha tecnica AEMPS · Sulfato de Magnesio Altan 150 mg/ml",
+      "RCM AEMPS · Sulfato de Magnesio Altan 150 mg/ml"
     ]
   ],
   "pediatric-blood-transfusion-major-hemorrhage": [

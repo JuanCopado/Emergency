@@ -4,7 +4,7 @@ import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
 import i18n, { LANGUAGES } from '../i18n';
 import { getCanonicalGuide, type CanonicalGuide } from './canonical';
-import { canonicalBlocks, protectedTokens, translationCatalog } from './guideLanguage';
+import { blockHash, canonicalBlocks, protectedTokens, translationCatalog } from './guideLanguage';
 import { GuideReader } from './GuideReader';
 import copyTable from './potassiumCheckCopy.json';
 import protocol from './hypokalaemiaProtocol.json';
@@ -197,7 +197,11 @@ describe('issue #209 · K value check (logic)', () => {
   it('branch block indices point to the hypo/hyper paragraphs of each canonical module', () => {
     const adult = canonicalBlocks(guide('potassium-emergencies').sectionBody);
     const child = canonicalBlocks(guide('pediatric-electrolyte-emergencies').sectionBody);
-    expect(POTASSIUM_BLOCKS.adult.hypo.map((i) => adult[i])).toEqual([expect.stringMatching(/^For hypokalemia/)]);
+    // 28/12/2026 (HK-09 a HK-13): la rama de la reposición gana la línea de perfil español del potasio y el magnesio.
+    expect(POTASSIUM_BLOCKS.adult.hypo.map((i) => adult[i])).toEqual([
+      expect.stringMatching(/^For hypokalemia/),
+      expect.stringMatching(/^\*\*Spanish product information, potassium and magnesium replacement \(HK-09 to HK-13;/),
+    ]);
     // Owner decisions CA-01, POT-01 and POT-02 (24/12/2026): the calcium-salt warning and the trial line belong to the hyperkalaemia branch.
     expect(POTASSIUM_BLOCKS.adult.hyper.map((i) => adult[i])).toEqual([
       expect.stringMatching(/^For hyperkalemic ECG toxicity/),
@@ -206,9 +210,15 @@ describe('issue #209 · K value check (logic)', () => {
       expect.stringMatching(/^Add nebulized salbutamol .* use sodium zirconium cyclosilicate in the emergency management of severe hyperkalemia/),
       expect.stringMatching(/^\*\*Salbutamol added to insulin-glucose/),
       expect.stringMatching(/^\[UKKA 2026\].*For haemodialysis patients/),
+      // 28/12/2026 (HK-01 a HK-08): el perfil español de los fármacos de la hiperpotasemia distintos del calcio.
+      expect.stringMatching(/^\*\*Spanish product information, hyperkalaemia drugs other than calcium \(HK-01 to HK-08;/),
     ]);
     expect([...POTASSIUM_BLOCKS.adult.general, ...POTASSIUM_BLOCKS.adult.hyper, ...POTASSIUM_BLOCKS.adult.hypo]).toEqual(adult.map((_, i) => i));
-    expect(POTASSIUM_BLOCKS.pediatric.hypo.map((i) => child[i])).toEqual([expect.stringMatching(/^\*\*Hypokalaemia/), expect.stringMatching(/^\*\*IV potassium is high-risk/)]);
+    expect(POTASSIUM_BLOCKS.pediatric.hypo.map((i) => child[i])).toEqual([
+      expect.stringMatching(/^\*\*Hypokalaemia/),
+      expect.stringMatching(/^\*\*IV potassium is high-risk/),
+      expect.stringMatching(/^\*\*Spanish product information, paediatric potassium and magnesium replacement \(HK-09, HK-11, HK-13;/),
+    ]);
     expect(POTASSIUM_BLOCKS.pediatric.hyper.some((i) => /hypok/i.test(child[i]!))).toBe(false);
     // Owner decision 3L-D2 (24/12/2026): the Spanish calcium-chloride label belongs to the paediatric hyperkalaemia branch.
     expect(POTASSIUM_BLOCKS.pediatric.hyper.map((i) => child[i])).toEqual([
@@ -216,6 +226,7 @@ describe('issue #209 · K value check (logic)', () => {
       expect.stringMatching(/^\*\*Membrane stabilization/),
       expect.stringMatching(/^\*\*3L-EL04 .*0\.091 mmol\/kg, NOT the 0\.14 mmol\/kg above/),
       expect.stringMatching(/^\*\*Shift potassium intracellularly/),
+      expect.stringMatching(/^\*\*Spanish product information, paediatric hyperkalaemia \(HK-01, HK-03, HK-07, HK-08;/),
     ]);
   });
   it('copy exists for all 14 manifest languages with the same keys and protected tokens', () => {
@@ -234,7 +245,14 @@ describe('issue #209 · K value check in the guide DOM', () => {
   beforeEach(() => { localStorage.clear(); });
   const view = (id: string, lang: string) => render(<MemoryRouter><I18nextProvider i18n={i18n}><GuideReader guide={guide(id)} lang={lang} /></I18nextProvider></MemoryRouter>);
   const enter = (fields: Record<string, string>) => { for (const [id, value] of Object.entries(fields)) fireEvent.change(screen.getByTestId(`potassium-${id}`), { target: { value } }); };
-  const draftBlocks = (id: string, lang: string, idx: number[]) => idx.map((i) => translationCatalog[id]!.locales[lang]!.blocks[i]!.text);
+  // 28/12/2026 (HK-01 a HK-13): los índices de POTASSIUM_BLOCKS son del canon, que ya tiene dos bloques más que el catálogo,
+  // así que el texto traducido se busca por la huella del bloque y un hueco devuelve undefined en lugar de desplazar la lista.
+  const draftBlocks = (id: string, lang: string, idx: number[]) => {
+    const canon = canonicalBlocks(guide(id).sectionBody);
+    const byHash = new Map(translationCatalog[id]!.locales[lang]!.blocks.map((b) => [b.source, b.text]));
+    return idx.map((i) => byHash.get(blockHash(canon[i]!)));
+  };
+  const translated = (id: string, lang: string, idx: number[]) => draftBlocks(id, lang, idx).filter((t): t is string => !!t);
 
   it('only the two potassium guides show the check', () => {
     view('pediatric-shock', 'es');
@@ -255,9 +273,9 @@ describe('issue #209 · K value check in the guide DOM', () => {
     const items = within(within(result).getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent);
     expect(items).toHaveLength(2);
     expect(items[1]).toContain('10 mmol/h');
-    const expected = draftBlocks('potassium-emergencies', 'es', [0, 7]);
+    const expected = draftBlocks('potassium-emergencies', 'es', [0, ...POTASSIUM_BLOCKS.adult.hypo]);
     expect(items[1]!.replace(/\s+/g, ' ')).toBe(expected[1]!.replace(/\*\*|`/g, '').replace(/\s+/g, ' '));
-    for (const i of POTASSIUM_BLOCKS.adult.hyper) expect(result.textContent).not.toContain(translationCatalog['potassium-emergencies']!.locales.es!.blocks[i]!.text.slice(0, 40));
+    for (const text of translated('potassium-emergencies', 'es', POTASSIUM_BLOCKS.adult.hyper)) expect(result.textContent).not.toContain(text.slice(0, 40));
     expect(screen.getByTestId('potassium-no-order')).toHaveTextContent('No se calcula dosis');
   });
 
@@ -267,7 +285,9 @@ describe('issue #209 · K value check in the guide DOM', () => {
     enter({ value: '1.2', lower: '3.5', upper: '5.0' });
     expect(screen.getByTestId('potassium-result')).toHaveAttribute('data-kind', 'hypo');
     expect(screen.getByTestId('potassium-no-weight')).toBeInTheDocument();
-    expect(within(screen.getByTestId('potassium-blocks')).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(screen.getByTestId('potassium-blocks')).getAllByRole('listitem'))
+      .toHaveLength(translated('pediatric-electrolyte-emergencies', 'es', [...POTASSIUM_BLOCKS.pediatric.general, ...POTASSIUM_BLOCKS.pediatric.hypo]).length);
+    expect(screen.getByTestId('potassium-blocks-gaps')).toHaveAttribute('data-gaps', '1');
     enter({ weight: '18' });
     expect(screen.queryByTestId('potassium-no-weight')).toBeNull();
     expect(screen.queryByTestId('potassium-ukka')).toBeNull();
@@ -327,7 +347,7 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(result).toHaveAttribute('data-kind', 'hypo');
     expect(within(result).getByTestId('potassium-draft-tag')).toBeInTheDocument();
     const items = within(within(result).getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent ?? '');
-    expect(items).toHaveLength(POTASSIUM_BLOCKS.pediatric.general.length + POTASSIUM_BLOCKS.pediatric.hypo.length);
+    expect(items).toHaveLength(translated('pediatric-electrolyte-emergencies', 'zh', [...POTASSIUM_BLOCKS.pediatric.general, ...POTASSIUM_BLOCKS.pediatric.hypo]).length);
     expect(items.join(' ')).toContain('0.2 mmol/kg/h，持续 3 h，最大 10 mmol/h');
     expect(result.textContent).not.toContain('IV potassium is high-risk');
     expect(screen.getByTestId('potassium-order-blocked')).toBeInTheDocument();
@@ -344,8 +364,11 @@ describe('issue #209 · K value check in the guide DOM', () => {
     expect(within(result).getByTestId('potassium-draft-tag')).toHaveTextContent(table[code]!.draftTag!);
     const items = within(within(result).getByTestId('potassium-blocks')).getAllByRole('listitem').map((li) => li.textContent ?? '');
     const { general, hypo } = POTASSIUM_BLOCKS.adult;
-    expect(items).toHaveLength(general.length + hypo.length);
-    expect(items.at(-1)).toBe(translationCatalog['potassium-emergencies']!.locales[code]!.blocks[hypo[0]!]!.text);
+    const texts = translated('potassium-emergencies', code, [...general, ...hypo]);
+    expect(items).toHaveLength(texts.length);
+    expect(items.at(-1)).toBe(texts.at(-1));
+    // El párrafo de perfil español que falta en este idioma se declara, no se oculta.
+    expect(screen.getByTestId('potassium-blocks-gaps')).toHaveAttribute('data-gaps', String(general.length + hypo.length - texts.length));
     expect(protectedTokens(items.at(-1)!)).toBe(protectedTokens(canonicalBlocks(getCanonicalGuide('potassium-emergencies')!.sectionBody)[hypo[0]!]!));
     expect(screen.getByTestId('potassium-check').textContent).not.toContain('For hypokalemia');
     expect(screen.getByTestId('potassium-immediate')).toHaveTextContent(table[code]!.immediateTitle!);
@@ -365,14 +388,17 @@ describe('issue #209 · K value check in the guide DOM', () => {
   it('a draft whose numbers no longer match is withdrawn: K 1.2 paragraphs fall back to the pending notice, never to English', async () => {
     await act(async () => { await i18n.changeLanguage('ru'); });
     const entry = translationCatalog['potassium-emergencies']!.locales.ru!;
-    const original = entry.blocks[POTASSIUM_BLOCKS.adult.hypo[0]!]!.text;
+    // El bloque traducido del canónico hypo[0], localizado por su huella: el catálogo tiene dos bloques menos que el canon.
+    const hash = blockHash(canonicalBlocks(guide('potassium-emergencies').sectionBody)[POTASSIUM_BLOCKS.adult.hypo[0]!]!);
+    const block = entry.blocks.find((x) => x.source === hash)!;
+    const original = block.text;
     try {
-      entry.blocks[POTASSIUM_BLOCKS.adult.hypo[0]!]!.text = original.replace('10 mmol/h', '20 mmol/h');
+      block.text = original.replace('10 mmol/h', '20 mmol/h');
       view('potassium-emergencies', 'ru');
       enter({ value: '1.2', lower: '3.5', upper: '5.1' });
       expect(screen.getByTestId('potassium-blocks-pending')).toBeInTheDocument();
       expect(screen.getByTestId('potassium-check').textContent).not.toContain('For hypokalemia');
-    } finally { entry.blocks[POTASSIUM_BLOCKS.adult.hypo[0]!]!.text = original; }
+    } finally { block.text = original; }
   });
 
   const adultSteps = protocol.adult.map((st) => st.id), childSteps = protocol.pediatric.map((st) => st.id);
