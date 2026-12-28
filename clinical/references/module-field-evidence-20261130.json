@@ -6,9 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2258,
-  "cited": 692,
-  "pending_fields": 1566,
+  "dose_statements": 2263,
+  "cited": 693,
+  "pending_fields": 1570,
   "by_support": {
    "all_cited_in_bullet": 7,
    "module_primary_source_only": 100,
@@ -298,8 +298,8 @@
    "module_id": "adult-cardiac-arrest",
    "registry_primary_source": "ERC/RCUK adult advanced life support",
    "registry_status": "green",
-   "bullets": 89,
-   "dose_statements": 38,
+   "bullets": 91,
+   "dose_statements": 40,
    "cited": 10,
    "pending_evidence_fields": [
     "**BLS compression and ventilation, Europe:** EB, High-quality chest compressions, p. 4 and Rescue breaths, pp. 4–5 and 17, fig. 8j: 100–120/min, depth at least 5 cm and not more than 6 cm; use 30:2 if trained to provide ",
@@ -329,7 +329,9 @@
     "**Post-ROSC prognostication, United Kingdom:** UP pp. 8–10: multimodal assessment at ≥72 h with at least 2 predictors: bilateral absent pupillary/corneal reflexes at ≥72 h, bilaterally absent N20 at ≥24 h, highly maligna",
     "**Post-ROSC prognostic components, United States, always combined:** A11, Clinical Examination, p. S701 (PDF p. 29): bilaterally absent pupillary/corneal reflexes at least 72 h after arrest; Electrophysiology, p. S704 (P",
     "**TOR IHCA evidence versus adopted criteria, Europe:** E pp. 15–16 describes UN10 (unwitnessed, initially non-shockable, duration >10 min) and the studied Scandinavian rule (unwitnessed, unmonitored, initial asystole, du",
-    "**Termination warnings and ETCO2:** United States, A9, Termination of Resuscitation, recommendation table, p. S557 (PDF p. 20): in intubated adults, failure to exceed ETCO2 10 mmHg after 20 minutes of ALS may be one comp"
+    "**Termination warnings and ETCO2:** United States, A9, Termination of Resuscitation, recommendation table, p. S557 (PDF p. 20): in intubated adults, failure to exceed ETCO2 10 mmHg after 20 minutes of ALS may be one comp",
+    "**Spanish product information for the adult cardiac-arrest pathway, adrenaline (PCR-01 to PCR-05; AEMPS/CIMA register and SmPCs read 2026-12-27, single reader; Spanish profile only, not extrapolated to other countries):*",
+    "**Spanish product information for the adult cardiac-arrest pathway, antiarrhythmics, magnesium and calcium (PCR-06 to PCR-11; AEMPS/CIMA register and SmPCs read 2026-12-27, single reader; Spanish profile only, not extrap"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1368,9 +1370,9 @@
    "module_id": "pediatric-cardiac-arrest",
    "registry_primary_source": "ERC pediatric life support detailed guideline; RCUK pediatric life support basic/advanced; RCUK pediatric emergency algorithms/resources",
    "registry_status": "green",
-   "bullets": 48,
-   "dose_statements": 42,
-   "cited": 32,
+   "bullets": 51,
+   "dose_statements": 45,
+   "cited": 33,
    "pending_evidence_fields": [
     "**After the 3rd shock:** give adrenaline **10 micrograms/kg (max 1 mg)** plus amiodarone **5 mg/kg (max 300 mg)** IV/IO. **After the 5th shock:** give another adrenaline dose plus amiodarone **5 mg/kg (max 150 mg)**. Lid",
     "When starting pediatric BLS, use 5 initial rescue breaths and 15:2 compressions/ventilations for trained providers without an advanced airway (30:2 if not trained in paediatric BLS; 3G-CA02); once secured, continuous com",
@@ -1381,7 +1383,9 @@
     "**3G-CA32 | RCUK 2025 guideline | UK; arrest drugs | infants, children and adolescents in cardiac arrest (not birth resuscitation) | ungraded | printed p. not paginated / PDF p. 22-23; 3G_G05_RCUK_PLS_2025.pdf:** Adrenal",
     "**3G-CA33 | RCUK 2025 guideline | UK; defibrillation energy | infants and children in VF or pulseless VT | ungraded | printed p. not paginated / PDF p. 23-24; 3G_G05_RCUK_PLS_2025.pdf:** Shocks of 4 J/kg, not above the d",
     "**3G-CA34 | RCUK 2025 guideline | UK; temperature after ROSC | infants and children after ROSC | ungraded | printed p. not paginated / PDF p. 16, 44-45; 3G_G05_RCUK_PLS_2025.pdf:** Always treat hyperthermia or fever with",
-    "**3G-CA35 | RCUK 2025 guideline | UK; stacked shocks, monitored witnessed shockable rhythm | ECG-monitored child attached to a defibrillator, witnessed shockable rhythm | ungraded | printed p. not paginated / PDF p. 23, "
+    "**3G-CA35 | RCUK 2025 guideline | UK; stacked shocks, monitored witnessed shockable rhythm | ECG-monitored child attached to a defibrillator, witnessed shockable rhythm | ungraded | printed p. not paginated / PDF p. 23, ",
+    "**Spanish product information, amiodarone and lidocaine in paediatric arrest (PCR-06 to PCR-09; AEMPS/CIMA register and SmPCs read 2026-12-27, single reader; Spanish profile only; the guideline doses above are unchanged)",
+    "**Spanish product information, magnesium and calcium in paediatric arrest (PCR-10 and PCR-11; AEMPS/CIMA SmPCs read 2026-12-27, single reader; Spanish profile only; the guideline statements above are unchanged):** **Sulf"
    ],
    "field_support": "module_primary_source_only"
   },

@@ -1559,7 +1559,8 @@
   },
   {
    "what": "`adult-cardiac-arrest` y `pediatric-cardiac-arrest`",
-   "why": "máxima urgencia; el adulto ya tiene plan de referencia en simulación"
+   "why": "máxima urgencia; el adulto ya tiene plan de referencia en simulación",
+   "state": "Cotejado y aplicado el 28/12/2026 (PCR-01 a PCR-14; fichas AEMPS leídas el 27/12/2026). El canon de las dos secciones gana el perfil español de producto de adrenalina, amiodarona, lidocaína, magnesio y calcio, con sus discrepancias (la ampolla imprime cada 5 min; la amiodarona, 15 min entre inyecciones directas) y los avisos sobre las vías intracardíaca y traqueal. La parada pediátrica pasa a PLAN COMPLETO SIN FORMULARIO: guía secuenciada visible en español y portugués, trece tarjetas, sin rellenar nada. El flujo visible del adulto gana hipotermia, embarazo, tóxicos, reanimación extracorpórea y terminación. Pendiente: propuesta individual con bloqueos focales, perfil portugués (INFARMED), segundo lector y traducción de las entradas etiquetadas, que el catálogo solo admite si se hace en los trece idiomas a la vez"
   },
   {
    "what": "`status-epilepticus` y `pediatric-status-epilepticus`",
