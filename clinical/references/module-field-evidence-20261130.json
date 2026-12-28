@@ -6,9 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2243,
+  "dose_statements": 2244,
   "cited": 687,
-  "pending_fields": 1556,
+  "pending_fields": 1557,
   "by_support": {
    "all_cited_in_bullet": 8,
    "module_primary_source_only": 99,
@@ -483,11 +483,12 @@
    "module_id": "sedoanalgesia",
    "registry_primary_source": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 2,
+   "bullets": 9,
+   "dose_statements": 3,
    "cited": 1,
    "pending_evidence_fields": [
-    "Prepare naloxone and flumazenil but prioritize airway/ventilation. Titrate naloxone in 0.1--0.2 mg IV increments to ventilation; flumazenil 0.1--0.2 mg IV every minute to a maximum 1 mg is conditional and may precipitate"
+    "Prepare naloxone and flumazenil but prioritize airway/ventilation. Titrate naloxone in 0.1--0.2 mg IV increments to ventilation; flumazenil 0.1--0.2 mg IV every minute to a maximum 1 mg is conditional and may precipitate",
+    "**3X-RC03 | Source: The Royal College of Emergency Medicine, Procedural Sedation in the Emergency Department, Best Practice Guideline, August 2022 (United Kingdom); doses copied literally from the document | adult revers"
    ],
    "field_support": "module_primary_source_only"
   },
