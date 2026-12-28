@@ -1,0 +1,1 @@
+28/12/2026 · IMP-12 3V, primera tanda ([acta](../qa/IMP12_3V_EMBARAZO_TEMPRANO_NICE_20261228.md)): borrador clínicamente pendiente, dos líneas sobre valoración y manejo inicial del embarazo temprano según NICE NG126 del Reino Unido, sin dosis ni pautas farmacológicas; fuente portuguesa y criterios farmacológicos específicos diferidos. Requiere revisión clínica humana.
