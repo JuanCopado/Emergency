@@ -596,7 +596,8 @@ class ModularCoreTests(unittest.TestCase):
                           'permissive hypotension', 'urgent EVAR or open repair'):
             self.assertIn(invariant, aaa)
         for invariant in ('dedicated sedation clinician', 'continuous capnography',
-                          'ketamine 1 mg/kg', 'propofol 0.5--1 mg/kg'):
+                          'ketamine IV (give over 30-60secs), initial dose Adult: 1 mg/kg',
+                          'propofol IV, initial dose Adult: 0.5\u2013 1.0 mg/kg'):
             self.assertIn(invariant, sedation)
         for invariant in ('Plan A/B/C/D', 'first-pass success',
                           'rocuronium 1.2 mg/kg', 'continuous waveform capnography',
@@ -1114,7 +1115,7 @@ class ModularCoreTests(unittest.TestCase):
             self.assertIn(invariant, module)
         procedural = load(ROOT, 'sedoanalgesia')
         self.assertIn('icu-sedation-analgesia-infusions', procedural)
-        self.assertIn('ketamine 1 mg/kg IV over 30--60 seconds', ' '.join(procedural.split()))
+        self.assertIn('ketamine IV (give over 30-60secs), initial dose Adult: 1 mg/kg', ' '.join(procedural.split()))
 
 
     def test_v136_adult_resuscitation_2025_operational_details(self):
