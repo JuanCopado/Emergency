@@ -6,8 +6,8 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2272,
-  "cited": 693,
+  "dose_statements": 2274,
+  "cited": 695,
   "pending_fields": 1579,
   "by_support": {
    "all_cited_in_bullet": 7,
@@ -537,9 +537,9 @@
    "module_id": "anaphylaxis",
    "registry_primary_source": "RCUK full anaphylaxis 2021 and special circumstances 2025; NICE NG258 2026 observation/discharge",
    "registry_status": "green",
-   "bullets": 14,
-   "dose_statements": 6,
-   "cited": 4,
+   "bullets": 16,
+   "dose_statements": 8,
+   "cited": 6,
    "pending_evidence_fields": [
     "**Fluids:** give IV isotonic crystalloid early for shock and reassess. RCUK adult reference bolus **500--1000 mL**; children **10 mL/kg**, repeated according to response and overload risk.",
     "**Observation/discharge (NICE NG258, 2026):** consider **2 h** observation after airway swelling has resolved and breathing, BP and HR have normalized only with a prompt response within 5--10 min to one IM dose administe"

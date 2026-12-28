@@ -621,6 +621,60 @@
       "https://www.nice.org.uk/guidance/ng258/resources/anaphylaxis-assessment-and-referral-after-emergency-treatment-pdf-66144023784133#page=8",
       "NICE NG258 · Observación según riesgo · 2, 6 y 12 h",
       "NICE NG258 · Observação conforme o risco · 2, 6 e 12 h"
+    ],
+    [
+      "0875d9650dc393",
+      "https://cima.aemps.es/cima/dochtml/ft/68552/FT_68552.html",
+      "AEMPS/CIMA 68552 · Adrenalina B. Braun 1 mg/ml · indicación de shock anafiláctico; 0,3-0,5 mg IM o subcutánea, hasta 1 mg; repetición a 15-20 min; pediatría 0,01 mg/kg hasta 0,5 mg; efecto hipopotasémico",
+      "AEMPS/CIMA 68552 · Adrenalina B. Braun 1 mg/ml · indicação de choque anafilático; 0,3-0,5 mg IM ou subcutânea, até 1 mg; repetição aos 15-20 min; pediatria 0,01 mg/kg até 0,5 mg; efeito hipocalémico"
+    ],
+    [
+      "42b40e6670e6ae",
+      "https://cima.aemps.es/cima/dochtml/ft/67263/FT_67263.html",
+      "AEMPS/CIMA 67263 · Altellus 150 microgramos niños · 150 µg de 15 a 30 kg; no recomendado por debajo de 7,5 kg salvo amenaza vital; no puede administrar menos de 150 µg",
+      "AEMPS/CIMA 67263 · Altellus 150 microgramas crianças · 150 µg dos 15 aos 30 kg; não recomendado abaixo de 7,5 kg salvo ameaça de vida; não administra menos de 150 µg"
+    ],
+    [
+      "654a5ce30aa1e3",
+      "https://cima.aemps.es/cima/dochtml/ft/67264/FT_67264.html",
+      "AEMPS/CIMA 67264 · Altellus 300 microgramos adultos · 300 µg IM en el adulto y por encima de 30 kg; segunda inyección a los 5-15 min; dos dispositivos siempre encima",
+      "AEMPS/CIMA 67264 · Altellus 300 microgramas adultos · 300 µg IM no adulto e acima de 30 kg; segunda injeção aos 5-15 min; dois dispositivos sempre consigo"
+    ],
+    [
+      "3d0ed44707cb6d",
+      "https://cima.aemps.es/cima/dochtml/ft/73186/FT_73186.html",
+      "AEMPS/CIMA 73186 · Jext 150 microgramos · 150 µg de 15 a 30 kg; por debajo de 15 kg solo ante amenaza vital bajo supervisión médica; rango 0,005-0,01 mg/kg",
+      "AEMPS/CIMA 73186 · Jext 150 microgramas · 150 µg dos 15 aos 30 kg; abaixo de 15 kg só perante ameaça de vida sob supervisão médica; intervalo 0,005-0,01 mg/kg"
+    ],
+    [
+      "c7cb1d5260572b",
+      "https://cima.aemps.es/cima/dochtml/ft/73187/FT_73187.html",
+      "AEMPS/CIMA 73187 · Jext 300 microgramos · por encima de 30 kg; segunda inyección a los 5-15 min; recomendación impresa de dos autoinyectores",
+      "AEMPS/CIMA 73187 · Jext 300 microgramas · acima de 30 kg; segunda injeção aos 5-15 min; recomendação impressa de dois autoinjetores"
+    ],
+    [
+      "836be14bf42591",
+      "https://cima.aemps.es/cima/dochtml/ft/80149/FT_80149.html",
+      "AEMPS/CIMA 80149 · Emerade 500 microgramos · autorizado pero NO comercializado en España; el autoinyector más alto disponible es de 300 µg",
+      "AEMPS/CIMA 80149 · Emerade 500 microgramas · autorizado mas NÃO comercializado em Espanha; o autoinjetor mais alto disponível é de 300 µg"
+    ],
+    [
+      "b3cb7173aeeb32",
+      "https://cima.aemps.es/cima/dochtml/ft/40135/FT_40135.html",
+      "AEMPS/CIMA 40135 · Polaramine 5 mg/ml · indicado junto a la adrenalina y después de controlar las manifestaciones agudas; 5 mg IV o IM profunda, máx. 20 mg/día",
+      "AEMPS/CIMA 40135 · Polaramine 5 mg/ml · indicado em conjunto com a adrenalina e depois de controladas as manifestações agudas; 5 mg IV ou IM profunda, máx. 20 mg/dia"
+    ],
+    [
+      "6e88cd29339d92",
+      "https://cima.aemps.es/cima/dochtml/ft/52105/FT_52105.html",
+      "AEMPS/CIMA 52105 · Actocortina 373 mg · sí imprime shock anafiláctico y edema laríngeo; efecto clínico en 2-4 horas; pediatría no inferior a 25 mg diarios",
+      "AEMPS/CIMA 52105 · Actocortina 373 mg · imprime choque anafilático e edema da laringe; efeito clínico em 2-4 horas; pediatria não inferior a 25 mg diários"
+    ],
+    [
+      "1cc73c89489ed5",
+      "https://cima.aemps.es/cima/dochtml/ft/59327/FT_59327.html",
+      "AEMPS/CIMA 59327 · GlucaGen Hypokit 1 mg · sin indicación de anafilaxia: solo hipoglucemia grave y uso diagnóstico",
+      "AEMPS/CIMA 59327 · GlucaGen Hypokit 1 mg · sem indicação de anafilaxia: apenas hipoglicemia grave e uso diagnóstico"
     ]
   ],
   "toxicology": [

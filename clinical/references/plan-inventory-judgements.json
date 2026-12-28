@@ -1574,7 +1574,8 @@
   },
   {
    "what": "`anaphylaxis`: forma refractaria y pediatría",
-   "why": "el plan solo cubre la primera línea del adulto"
+   "why": "el plan solo cubre la primera línea del adulto",
+   "state": "Cotejado el 28/12/2026 (AN-01 a AN-14; registro y fichas AEMPS leídos ese día, nueve fármacos). El diagnóstico previo era inexacto en una parte: el canon ya tenía la forma refractaria aceptada en noviembre, las bandas pediátricas y la vía del lactante, y el flujo de la app ya era secuenciado y visible en español y portugués; lo que faltaba de verdad era todo el perfil español de producto, que la sección no tenía, y que la rama refractaria y la de observación no estuvieran plegadas dentro de elementos desplegables. Ambas cosas quedan resueltas. Hallazgos materiales: la ampolla sí recoge el tratamiento de emergencia del shock anafiláctico, pero su dosis adulta impresa empieza por debajo de la del canon y admite la vía subcutánea, y repite mucho más tarde; su pediatría va por peso frente a las bandas por edad; los autoinyectores se dosifican por peso, tienen un suelo impreso por debajo del cual no se recomiendan, no pueden administrar la dosis del lactante y el único de la potencia adulta del canon no está comercializado en España; el antihistamínico se indica expresamente después de controlar lo agudo; la hidrocortisona sí imprime la anafilaxia aunque la guía no la recomiende de rutina, y su propio texto sitúa el efecto clínico horas después; y el glucagón no tiene indicación de anafilaxia. Seis discrepancias conservadas, ninguna dosis cambiada. Pendiente: la propuesta individual refractaria y pediátrica con bloqueos focales, que es lo que el plan sigue sin cubrir, el perfil portugués (INFARMED), el segundo lector y la traducción de las dos líneas nuevas"
   },
   {
    "what": "`acute-severe-asthma` y `copd-exacerbation`: rama de riesgo vital",

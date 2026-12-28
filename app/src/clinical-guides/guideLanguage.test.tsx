@@ -70,10 +70,13 @@ const PARTIAL: Record<string, number> = {
   // de modo que pasan de borrador completo a borrador con dos huecos declarados en su sitio en los trece idiomas,
   // mientras no se traduzcan para todos a la vez (el catálogo exige un único conjunto de bloques).
   'potassium-emergencies': 2, 'pediatric-electrolyte-emergencies': 2,
+  // 28/12/2026 (AN-01 a AN-12): la anafilaxia gana dos líneas de perfil español, la de la adrenalina y sus dispositivos
+  // y la de los adyuvantes, declaradas como huecos en los trece idiomas con borrador mientras no se traduzcan.
+  anaphylaxis: 2,
 };
 /** Guides whose untranslated lines carry no `3X-NN` identifier to list. */
 // 28/12/2026 (HK-01 a HK-13): las dos líneas nuevas del potasio son perfil español en prosa, sin identificador `3X-NN` que listar.
-const GAPS_WITHOUT_ID = [IMP12_3Q, ...PHASE2_K];
+const GAPS_WITHOUT_ID = [IMP12_3Q, ...PHASE2_K, 'anaphylaxis'];
 const draftedFor = (id: string) => id === IMP12_3Q ? ALL_DRAFTS : IMP12_DRAFTS[id] ?? (IMP12_ES.includes(id) ? ['es'] : [...DRAFTED, ...([...PHASE1_ZH, ...BATCH2].includes(id) ? ['zh'] : []), ...(PHASE2.includes(id) ? PHASE2_LANGS : [])]);
 
 describe('issue #209 · treatment coverage in the active language', () => {
