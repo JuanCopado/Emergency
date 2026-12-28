@@ -483,7 +483,7 @@
    "module_id": "sedoanalgesia",
    "registry_primary_source": "ACEP multidiscipline Delphi consensus2026 parts1/2; RCEM2022 dose appendix",
    "registry_status": "green",
-   "bullets": 7,
+   "bullets": 8,
    "dose_statements": 2,
    "cited": 1,
    "pending_evidence_fields": [
@@ -1723,7 +1723,7 @@
    "module_id": "observation-discharge",
    "registry_primary_source": "ACEP emergency department observation services policy; JACEP Open observation units interim practice update and policy review; Joint Commission closed-loop communication of test results",
    "registry_status": "green",
-   "bullets": 7,
+   "bullets": 8,
    "dose_statements": 0,
    "cited": 0,
    "pending_evidence_fields": [],
