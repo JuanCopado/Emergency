@@ -1564,7 +1564,8 @@
   },
   {
    "what": "`status-epilepticus` y `pediatric-status-epilepticus`",
-   "why": "tiempo-dependiente; canon con dosis y perfil candidato"
+   "why": "tiempo-dependiente; canon con dosis y perfil candidato",
+   "state": "Cotejado y aplicado el 28/12/2026 (SE-01 a SE-14; registro y fichas AEMPS leídos ese día). El canon de las dos secciones gana el perfil español de producto de lorazepam, diazepam intravenoso y rectal, midazolam, fenitoína, levetiracetam, valproato, lacosamida y fenobarbital, con cuatro hallazgos materiales: la fosfenitoína no figura en el registro español, el levetiracetam intravenoso y el midazolam inyectable no tienen indicación de estado epiléptico, la carga de valproato del canon supera el máximo diario de la ficha y el fenobarbital no imprime carga alguna. El adulto pasa a tener guía secuenciada visible en español y portugués con nueve tarjetas y sin formulario; el panel pediátrico se completa hasta el límite de 40 minutos para la anestesia y las exclusiones. Pendiente: propuesta individual con bloqueos focales, perfil portugués (INFARMED), segundo lector, las dos discrepancias de ICS 2025 que siguen esperando decisión y la traducción de las entradas etiquetadas, que el catálogo solo admite en los trece idiomas a la vez"
   },
   {
    "what": "`potassium-emergencies`",

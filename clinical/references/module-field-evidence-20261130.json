@@ -6,9 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2263,
+  "dose_statements": 2268,
   "cited": 693,
-  "pending_fields": 1570,
+  "pending_fields": 1575,
   "by_support": {
    "all_cited_in_bullet": 7,
    "module_primary_source_only": 100,
@@ -1393,8 +1393,8 @@
    "module_id": "pediatric-status-epilepticus",
    "registry_primary_source": "HSE National Clinical Guideline pediatric status epilepticus; ERC pediatric life support detailed guideline; RCUK pediatric emergency algorithms/resources",
    "registry_status": "green",
-   "bullets": 26,
-   "dose_statements": 22,
+   "bullets": 29,
+   "dose_statements": 25,
    "cited": 9,
    "pending_evidence_fields": [
     "Convulsive status: generalized convulsion >=5 min or recurrent seizures without recovery. Time seizure; ABC, lateral position/suction, oxygen/continuous SpO2 and cardiorespiratory monitoring, bedside glucose, temperature",
@@ -1409,7 +1409,10 @@
     "**3P-SE05 | RCUK 2025 guideline | UK; status epilepticus, text recommendations, infusion times and anaesthesia deadline | children (no age limits printed on these pages) | ungraded | printed p. web page, not paginated / ",
     "**3P-SE10 | UK label Buccolam, SmPC revised 07/10/2024, web page read 25/12/2026 | UK; buccal midazolam oromucosal solution, this product | infants from 3 months, children, adolescents and adults with prolonged acute con",
     "**3P-SE11 | NICE NG217, 27 April 2022 (page updated 5 August 2026) | UK; convulsive status epilepticus, first line and second dose | children, young people and adults; no lower age limit printed on this page | ungraded |",
-    "**3P-SE13 | NICE NG217, 27 April 2022 (page updated 5 August 2026) | UK; repeated, cluster and prolonged seizures, and plan after the episode | children, young people and adults; no lower age limit printed on this page |"
+    "**3P-SE13 | NICE NG217, 27 April 2022 (page updated 5 August 2026) | UK; repeated, cluster and prolonged seizures, and plan after the episode | children, young people and adults; no lower age limit printed on this page |",
+    "**Spanish product information, benzodiazepines in paediatric status epilepticus (SE-01 to SE-07; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only, not extrapolated to other countries; th",
+    "**Spanish product information, non-intravenous benzodiazepine routes in children (SE-06 and SE-07; AEMPS/CIMA SmPCs read 2026-12-28, single reader; Spanish profile only; the guideline doses above are unchanged):** **Stes",
+    "**Spanish product information, second and third line in children (SE-08 to SE-11; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only; the HSE sequence and its maxima above are unchanged):*"
    ],
    "field_support": "module_primary_source_only"
   },
@@ -1748,15 +1751,17 @@
    "module_id": "status-epilepticus",
    "registry_primary_source": "NICE NG217 Aug2026; ACEP2024; AES2016; ESETT2019",
    "registry_status": "green",
-   "bullets": 14,
-   "dose_statements": 5,
+   "bullets": 16,
+   "dose_statements": 7,
    "cited": 0,
    "pending_evidence_fields": [
     "**First-line benzodiazepine — give a full effective dose promptly, not repeated small fractions.** If IV access and resuscitation facilities are available: lorazepam **0.1 mg/kg IV (max 4 mg)**, may repeat once if seizur",
     "levetiracetam **60 mg/kg IV, max 4,500 mg**;",
     "fosphenytoin **20 mg PE/kg IV, max 1,500 mg PE**;",
     "sodium valproate **40 mg/kg IV, max 3,000 mg**.",
-    "**Reviewed adult phenytoin alternative (owner acceptance reconfirmed 2026-11-16):** when selected instead of fosphenytoin for ongoing convulsive status after an adequate benzodiazepine, the initial loading reference is *"
+    "**Reviewed adult phenytoin alternative (owner acceptance reconfirmed 2026-11-16):** when selected instead of fosphenytoin for ongoing convulsive status after an adequate benzodiazepine, the initial loading reference is *",
+    "**Spanish product information, benzodiazepines for adult status epilepticus (SE-01 to SE-07; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only, not extrapolated to other countries; the gu",
+    "**Spanish product information, second-line drugs for adult status epilepticus (SE-08 to SE-11; AEMPS/CIMA register and SmPCs read 2026-12-28, single reader; Spanish profile only; the guideline doses and the accepted proj"
    ],
    "field_support": "module_primary_source_only"
   },

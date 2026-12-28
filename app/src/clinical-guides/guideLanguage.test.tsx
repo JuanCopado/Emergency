@@ -52,7 +52,10 @@ const PARTIAL: Record<string, number> = {
   // are reported as gaps in every drafted language until they are translated for all of them (the catalog keeps one block set).
   'pediatric-cardiac-arrest': 40, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
   'pediatric-major-trauma': 28, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 18, 'pediatric-burns': 25,
-  'pediatric-acute-asthma': 21, 'pediatric-status-epilepticus': 13, [IMP12_3Q]: 19,
+  'pediatric-acute-asthma': 21,
+  // 28/12/2026 (SE-01 a SE-11): la sección canónica gana tres líneas de perfil español de producto, de modo que
+  // se declaran tres huecos más en todos los idiomas con borrador mientras no se traduzcan en los trece a la vez.
+  'pediatric-status-epilepticus': 16, [IMP12_3Q]: 19,
 };
 /** Guides whose untranslated lines carry no `3X-NN` identifier to list. */
 const GAPS_WITHOUT_ID = [IMP12_3Q];
