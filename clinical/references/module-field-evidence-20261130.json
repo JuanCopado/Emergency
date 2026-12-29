@@ -6,9 +6,9 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2250,
+  "dose_statements": 2253,
   "cited": 687,
-  "pending_fields": 1563,
+  "pending_fields": 1566,
   "by_support": {
    "all_cited_in_bullet": 8,
    "module_primary_source_only": 99,
@@ -1468,8 +1468,8 @@
    "module_id": "obstetric-emergencies",
    "registry_primary_source": "ACOG PB2222020 and emergency algorithms; ACOG checklist reproduced2025; NICE NG133 comparison",
    "registry_status": "green",
-   "bullets": 15,
-   "dose_statements": 10,
+   "bullets": 18,
+   "dose_statements": 13,
    "cited": 0,
    "pending_evidence_fields": [
     "**Acute severe hypertension:** ACOG continues to define severe-range BP as **SBP >=160 mm Hg and/or DBP >=110 mm Hg**. If persistent (about **15 min**), treat urgently; established guidance targets treatment within 30--6",
@@ -1481,7 +1481,10 @@
     "**3V-NG03 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda",
     "**3V-NG04 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda",
     "**3V-NG05 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda",
-    "**3V-NG06 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda"
+    "**3V-NG06 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda",
+    "**3V-PT01 | Source: Direção-Geral da Saúde (Portugal), Norma 001/2023, Organização dos Cuidados de Saúde na Preconceção, Gravidez e Puerpério, 27/01/2023, updated 23/03/2026; summarized in this project's own words, not a",
+    "**3V-PT02 | Source: Direção-Geral da Saúde (Portugal), Norma 001/2023, Organização dos Cuidados de Saúde na Preconceção, Gravidez e Puerpério, 27/01/2023, updated 23/03/2026; summarized in this project's own words, not a",
+    "**3V-PT03 | Source: Direção-Geral da Saúde (Portugal), Norma 001/2023, Organização dos Cuidados de Saúde na Preconceção, Gravidez e Puerpério, 27/01/2023, updated 23/03/2026; summarized in this project's own words, not a"
    ],
    "field_support": "module_primary_source_only"
   },
