@@ -6,16 +6,17 @@
  "clinical_status": "CLINICALLY_PENDING",
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "totals": {
-  "modules": 134,
+  "modules": 135,
   "procedures": 8,
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
   "reachable_by_fast": 79,
-  "protocol_gaps": 36
+  "protocol_gaps": 37
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
+  "acute-limb-ischemia",
   "acute-liver-failure",
   "acute-respiratory-failure",
   "adult-cardiac-arrest",
@@ -288,6 +289,29 @@
    ],
    "discharge_template_in_repo": false,
    "protocol_gap": false
+  },
+  {
+   "module_id": "acute-limb-ischemia",
+   "source": "modules/cardiovascular.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
   },
   {
    "module_id": "acute-liver-failure",

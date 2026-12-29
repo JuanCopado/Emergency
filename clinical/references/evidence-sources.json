@@ -1077,6 +1077,25 @@
       ]
     },
     {
+      "source_id": "src-7090b3dd",
+      "title": "ACC/AHA multisociety lower-extremity PAD guideline 2024, Section 11 (acute limb ischemia); Spanish AEMPS product information for unfractionated heparin, alteplase, argatroban and bivalirudin",
+      "organization": null,
+      "source_type": "regulatory_product_info",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38743805/",
+      "persistent_id": null,
+      "version": "ACC/AHA multisociety lower-extremity PAD guideline 2024, Section 11 (acute limb ischemia); Spanish AEMPS product information for unfractionated heparin, alteplase, argatroban and bivalirudin",
+      "publication_date": null,
+      "last_verified": "2026-12-29",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": true,
+      "modules": [
+        "acute-limb-ischemia"
+      ]
+    },
+    {
       "source_id": "src-7910bed4",
       "title": "European Resuscitation Council 2025 Paediatric Life Support; Resuscitation Council UK 2025 Paediatric Life Support",
       "organization": "ERC",
@@ -5800,6 +5819,13 @@
     "device-complications": [
       {
         "source_id": "src-41027973",
+        "role": "canonical_registry_identity",
+        "claim_scope": "module-level"
+      }
+    ],
+    "acute-limb-ischemia": [
+      {
+        "source_id": "src-7090b3dd",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

@@ -639,6 +639,11 @@
     "Rechercher défaillance, déplacement ou infection",
     "Vérifier le besoin de prise en charge spécialisée"
   ],
+  "acute-limb-ischemia": [
+    "Classer la viabilité du membre au Doppler",
+    "Anticoaguler sauf contre-indication",
+    "Appeler la chirurgie vasculaire sans imagerie"
+  ],
   "ecg-pocus-integration": [
     "Vérifier le contexte et la chronologie",
     "Comparer ECG et échographie",

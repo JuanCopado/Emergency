@@ -3216,5 +3216,55 @@
       "Actualización miastenia 2020 · DOI",
       "Atualização miastenia 2020 · DOI"
     ]
+  ],
+  "acute-limb-ischemia": [
+    [
+      "7aee1e861df2d1",
+      "https://pubmed.ncbi.nlm.nih.gov/38743805/",
+      "Guía multisociedad ACC/AHA 2024 de enfermedad arterial periférica, sección 11 (PubMed)",
+      "Guia multissociedade ACC/AHA 2024 de doença arterial periférica, secção 11 (PubMed)"
+    ],
+    [
+      "6649fd0e87afb3",
+      "https://doi.org/10.1161/CIR.0000000000001251",
+      "Guía ACC/AHA 2024 de enfermedad arterial periférica (DOI)",
+      "Guia ACC/AHA 2024 de doença arterial periférica (DOI)"
+    ],
+    [
+      "bd357f15d9ad8a",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12782132/",
+      "Texto completo de la guía en PubMed Central (PMC12782132)",
+      "Texto completo da guia na PubMed Central (PMC12782132)"
+    ],
+    [
+      "8c261e9111c5ef",
+      "https://doi.org/10.1161/CIR.0000000000001329",
+      "Corrección publicada de la guía, 2025, no legible desde aquí (DOI)",
+      "Correção publicada da guia, 2025, não legível a partir daqui (DOI)"
+    ],
+    [
+      "6a02f450247095",
+      "https://cima.aemps.es/cima/dochtml/ft/58693/FT_58693.html",
+      "Heparina sódica ROVI 5000 UI/ml (58693)",
+      "Heparina sódica ROVI 5000 UI/ml (58693)"
+    ],
+    [
+      "e6d267a34ab794",
+      "https://cima.aemps.es/cima/dochtml/ft/59494/FT_59494.html",
+      "Actilyse, alteplasa (59494)",
+      "Actilyse, alteplase (59494)"
+    ],
+    [
+      "b5fbf6a21adcb4",
+      "https://cima.aemps.es/cima/dochtml/ft/74548/FT_74548.html",
+      "Arganova 100 mg/ml, argatrobán (74548)",
+      "Arganova 100 mg/ml, argatrobano (74548)"
+    ],
+    [
+      "5313053e4bb8ad",
+      "https://cima.aemps.es/cima/dochtml/ft/80912/FT_80912.html",
+      "Bivalirudina Sala 250 mg (80912)",
+      "Bivalirudina Sala 250 mg (80912)"
+    ]
   ]
 }

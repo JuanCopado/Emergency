@@ -4,14 +4,14 @@
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
-  "modules": 134,
-  "with_dose_statements": 108,
-  "dose_statements": 2283,
+  "modules": 135,
+  "with_dose_statements": 109,
+  "dose_statements": 2292,
   "cited": 701,
-  "pending_fields": 1582,
+  "pending_fields": 1591,
   "by_support": {
    "all_cited_in_bullet": 7,
-   "module_primary_source_only": 101,
+   "module_primary_source_only": 102,
    "no_dose_statements": 25,
    "no_module_text": 1
   }
@@ -2959,6 +2959,26 @@
     "**EHRA 2020 antibiotic reference by syndrome (F06 Table 9 p.19/516q; green heart/O,R, not COR/LOE):** superficial incisional infection: oral flucloxacillin 1 g every 6–8 h for 7–10 days, adjusted to culture; the table al",
     "**EHRA 2020 systemic/endocarditis branches (F06 Table 9 pp.19–20/516q–r; green/O,R):** systemic infection without lead/valve vegetation: vancomycin 30–60 mg/kg/d i.v. in 2–3 doses OR daptomycin 8–10 mg/kg od, plus third-",
     "**Reimplantation and unresolved boundaries:** EHRA 2020 (F06 Re-implantations p.20/516r; narrative NE) calls for reassessing the indication and individualizing timing until local/systemic signs resolve, with blood cultur"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "acute-limb-ischemia",
+   "registry_primary_source": "ACC/AHA multisociety lower-extremity PAD guideline 2024, Section 11 (acute limb ischemia); Spanish AEMPS product information for unfractionated heparin, alteplase, argatroban and bivalirudin",
+   "registry_status": "yellow",
+   "bullets": 27,
+   "dose_statements": 9,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "Loss of the arterial Doppler signal means the limb is threatened. Loss of both arterial and venous signals means the limb may be irreversibly damaged. Skeletal muscle tolerates ischaemia for roughly 4 to 6 hours, so the ",
+    "Catheter-directed thrombolysis is for occlusions of under 14 days, in native vessels or grafts, and it unmasks the culprit lesion, which is then treated by adjunctive surgical or endovascular means to make the result dur",
+    "**4C-ALI00 boundary (2026-12-29):** REFERENCE / NOT SELECTED; PARCIAL; CLINICALLY_PENDING; NO_GO_CLINICAL_RELEASE; runtime_allowed=false. G1 = 2024 ACC/AHA/AACVPR/APMA/ABC/SCAI/SVM/SVN/SVS/SIR/VESS lower-extremity periph",
+    "**4C-ALI02 emergency assessment (G1 §11.1):** emergency evaluation by a clinician with sufficient experience to assess viability and implement therapy is COR 1 / LOE C-EO, with transfer strongly considered where that exp",
+    "**4C-ALI04 thrombolysis window (G1 §11.2.1 supportive text, narrative):** four randomised trials and several meta-analyses showed similar limb salvage for catheter-based thrombolysis and open surgery, with higher bleedin",
+    "**4C-ALI07 Spanish heparin indication and regimen (P1 §4.1, §4.2):** the Spanish label carries treatment and prevention of peripheral arterial thromboembolism as an indication, so the anticoagulation branch of this flow ",
+    "**4C-ALI10 regional anaesthesia and excipient (P1 §4.3):** in patients receiving heparin at treatment rather than prophylactic doses the label contraindicates regional anaesthesia for scheduled surgery, which bears direc",
+    "**4C-ALI11 thrombolysis has no Spanish label cover (P2 §4.1; registry search):** alteplase is the only thrombolytic of its class marketed in Spain and its indications are myocardial infarction, acute massive pulmonary em",
+    "**4C-ALI12 direct thrombin inhibitor available for the heparin-induced thrombocytopenia branch (P3 §4.1, §4.2, §4.3; P4 §4.1):** argatroban is indicated in adults with type II heparin-induced thrombocytopenia requiring p"
    ],
    "field_support": "module_primary_source_only"
   },

@@ -51,6 +51,7 @@ each changes immediate decisions; do not load an entire category.
 - new spinal cord deficit, sensory level, malignant spinal cord compression, spinal epidural abscess or spinal epidural hematoma -> acute-spinal-cord-compression + medication-selection-safety; add anticoagulation-reversal, trauma-major-hemorrhage or empiric-antibiotics according to cause
 - urinary retention/dysfunction with saddle symptoms, bilateral radicular deficit or suspected cauda equina/conus compression -> cauda-equina-conus-emergency + acute-spinal-cord-compression; add medication-selection-safety only when a drug or infusion decision is requested
 - acute bilateral limb weakness with reduced reflexes, or rapidly worsening bulbar/respiratory weakness in known or suspected myasthenia gravis -> guillain-barre-and-myasthenic-crisis; add medication-selection-safety only when a drug or infusion decision is requested
+- acutely painful, cold, pale or numb limb with absent pulses, or sudden loss of limb sensation or power with a possible embolic or thrombotic source -> acute-limb-ischemia; add medication-selection-safety only when a drug or infusion decision is requested
 
 ## Respiratory
 - pediatric acute asthma, wheeze with established asthma, severe pediatric exacerbation or pediatric status asthmaticus -> pediatric-acute-asthma + pediatric-emergencies + pediatric-emergency-medications + oxygen-therapy-emergency; add acute-respiratory-failure + pediatric-airway-rsi when fatigue or ventilatory failure is present

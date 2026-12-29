@@ -220,6 +220,7 @@ bundle; `scripts/validate_modules.py` enforces that invariant.
 | infective-endocarditis | `modules/cardiovascular.md` |
 | dvt | `modules/cardiovascular.md` |
 | device-complications | `modules/cardiovascular.md` |
+| acute-limb-ischemia | `modules/cardiovascular.md` |
 | ecg-pocus-integration | `modules/disposition-crosscutting.md` |
 | pocus | `modules/disposition-crosscutting.md` |
 | clinical-scores-calculators | `modules/clinical-scores-calculators.md` |

@@ -528,6 +528,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci√
 | `infective-endocarditis` | `modules/cardiovascular.md` | green |
 | `dvt` | `modules/cardiovascular.md` | green |
 | `device-complications` | `modules/cardiovascular.md` | green |
+| `acute-limb-ischemia` | `modules/cardiovascular.md` | yellow |
 | `ecg-pocus-integration` | `modules/disposition-crosscutting.md` | green |
 | `pocus` | `modules/disposition-crosscutting.md` | green |
 | `clinical-scores-calculators` | `modules/clinical-scores-calculators.md` | green |

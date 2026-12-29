@@ -9,11 +9,11 @@ Punto 6 del contrato clínico global de `AGENTS.md`. Documento generado por `cli
 
 | Grupo | Total | PLAN COMPLETO | PENDIENTE | SOLO GUÍA | NO APLICA PLAN |
 |---|---|---|---|---|---|
-| Secciones canónicas | 133 | 2 | 25 | 87 | 19 |
+| Secciones canónicas | 134 | 2 | 25 | 88 | 19 |
 | Fichas de procedimiento | 196 | 0 | 0 | 196 | 0 |
-| Cuadros sin sección propia | 56 | 0 | 56 | 0 | 0 |
+| Cuadros sin sección propia | 54 | 0 | 54 | 0 | 0 |
 
-Prioridad propuesta: secciones sin plan completo, P1 86, P2 24, P3 2; procedimientos, P1 53, P2 118, P3 25; cuadros sin sección, P1 31, P2 23, P3 2.
+Prioridad propuesta: secciones sin plan completo, P1 87, P2 24, P3 2; procedimientos, P1 53, P2 118, P3 25; cuadros sin sección, P1 29, P2 23, P3 2.
 
 ## Cómo leerlo
 
@@ -79,6 +79,7 @@ Aparte, la app tiene 40 planes pediátricos ambulatorios por patología, solo en
 | P1 | `acute-coronary-syndrome` | Síndrome coronario agudo | cuadro clínico | adulto | PENDIENTE | green | retraso de la reperfusión y arritmia letal | plan de referencia en simulación, sin cierre; fuera de desarrollo solo hay un esquema breve, sin algoritmo | `cardiovascular.md` |
 | P1 | `acute-heart-failure` | Insuficiencia cardiaca aguda | cuadro clínico | adulto | PENDIENTE | green | fracaso respiratorio y shock | plan solo para edema agudo de pulmón; falta insuficiencia cardiaca sin edema y cotejo de la pauta con ESC 2026; fuera de desarrollo solo hay un esquema breve, sin algoritmo; sección sin cifras de dosis propias; sección breve | `cardiovascular.md` |
 | P1 | `acute-ischemic-stroke` | Ictus isquémico agudo | cuadro clínico | adulto | PENDIENTE | green | pérdida de la ventana de reperfusión y hemorragia | plan solo para trombólisis estándar, antiagregación, control tensional por fase y guía visible de trombectomía, complicaciones y edema; falta dosis en ventana extendida y del despertar, por decisión del propietario; técnica de trombectomía y segundo lector de lo añadido (ICT-01 a ICT-12); fuera de desarrollo solo hay un esquema breve, sin algoritmo; copia del canon desactualizada en `adultPlanSources.json`; la vista actual no la muestra | `neurologic.md` |
+| P1 | `acute-limb-ischemia` | Isquemia aguda de extremidad | cuadro clínico | adulto | SOLO GUÍA | yellow | pérdida de extremidad por retraso en revascularizar | fuera de desarrollo solo hay un esquema breve, sin algoritmo; evidencia en yellow | `cardiovascular.md` |
 | P1 | `acute-liver-failure` | Insuficiencia hepática aguda | cuadro clínico | adulto | SOLO GUÍA | green | edema cerebral y retraso de antídoto o traslado | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `renal-metabolic.md` |
 | P1 | `acute-mesenteric-ischemia` | Isquemia mesentérica aguda | cuadro clínico | adulto | SOLO GUÍA | green | necrosis intestinal | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `trauma-surgical.md` |
 | P1 | `acute-respiratory-failure` | Insuficiencia respiratoria aguda | cuadro clínico | adulto | SOLO GUÍA | green | hipoxemia y escalada tardía | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `infection-respiratory.md` |
@@ -225,7 +226,6 @@ Menciones: secciones o fichas donde aparece el término buscado, de más a menos
 | P1 | Hemofilia y otros trastornos hemorrágicos | adulto y pediatría | `medication-selection-safety`, `anticoagulation-reversal`, `toxicology`, `trauma-major-hemorrhage` | — | `hematology-oncology`, ampliar | hemorragia sin factor |
 | P1 | Hemorragia posparto | gestación | `obstetric-emergencies`, `PROC-OBS-005`, `PROC-OBS-009`, `oxygen-therapy-emergency` | `tx-obstetric-emergencies-preeclampsia-eclampsia-pph` | `obstetric-emergencies` | exanguinación |
 | P1 | Ingestión de cáusticos | adulto y pediatría | `ent-emergencies`, `non-coronary-chest-pain` | — | `toxicology`, ampliar | perforación y vía aérea |
-| P1 | Isquemia aguda de extremidad | adulto | `hematology-oncology` | `tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult` | sección nueva | pérdida de extremidad |
 | P1 | Lesión medular traumática | adulto | `acute-spinal-cord-compression`, `undifferentiated-shock`, `acute-ischemic-stroke` | `tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult` | `acute-spinal-cord-compression`, ampliar | hipoventilación y shock neurogénico |
 | P1 | Malaria grave | adulto y pediatría | `emergency-infectious-diseases` | — | `emergency-infectious-diseases` o sección nueva | retraso del tratamiento |
 | P1 | Neonato grave: cardiopatía ductal o error metabólico | neonato | `toxicology` | — | sección nueva | colapso por cierre ductal |
@@ -237,7 +237,6 @@ Menciones: secciones o fichas donde aparece el término buscado, de más a menos
 | P1 | Reanimación neonatal al nacer | neonato | `PROC-PED-011`, `PROC-OBS-001`, `arrhythmias-cardiac-arrest`, `pediatric-cardiac-arrest` y 5 más | — | sección nueva | hipoxia |
 | P1 | Sepsis materna y puerperal | gestación | `PROC-OBS-007`, `obstetric-emergencies` | — | `obstetric-emergencies` | muerte materna |
 | P1 | Shock tóxico | adulto y pediatría | `pediatric-burns` | — | `sepsis-shock` o `soft-tissue-infections` | control del foco tardío |
-| P1 | Síndrome de Guillain-Barré y crisis miasténica | adulto | `guillain-barre-and-myasthenic-crisis` | `tx-guillain-barre-syndrome-and-myasthenic-crisis-adult` | sección nueva | fracaso ventilatorio y fármacos que agravan |
 | P1 | Torsión ovárica del adulto | adulto | `pediatric-abdominal-surgical-emergencies`, `pediatric-emergencies` | — | `acute-abdomen`, ampliar | pérdida ovárica |
 | P1 | Transfusión: reacciones graves | adulto y pediatría | `pediatric-hematology-oncology-emergencies` | — | sección nueva | hemólisis y fracaso respiratorio |
 | P1 | Traumatismo en la embarazada | gestación | `PROC-OBS-008`, `alcohol-withdrawal`, `oxygen-therapy-emergency` | — | sección nueva | desprendimiento de placenta |

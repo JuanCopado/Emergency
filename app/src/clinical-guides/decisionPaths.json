@@ -2758,6 +2758,29 @@
     "days": 30,
     "pending": 0
   },
+  "acute-limb-ischemia": {
+    "es": [
+      "¿Extremidad dolorosa, fría o sin pulsos, con pérdida de sensibilidad o de fuerza?",
+      "Clasificar la viabilidad a pie de cama con Doppler continuo y anticoagular salvo contraindicación, sin esperar a la imagen.",
+      "Avisar a cirugía vascular de inmediato: la extremidad recuperable se revasculariza y la no viable no."
+    ],
+    "pt": [
+      "Membro doloroso, frio ou sem pulsos, com perda de sensibilidade ou de força?",
+      "Classificar a viabilidade à cabeceira com Doppler contínuo e anticoagular salvo contraindicação, sem esperar pela imagem.",
+      "Avisar a cirurgia vascular de imediato: o membro recuperável revasculariza-se e o não viável não."
+    ],
+    "scores": [],
+    "related": [
+      "acute-aortic-syndrome",
+      "dvt"
+    ],
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/38743805/",
+    "extra": null,
+    "access": "full_text",
+    "checked": "2026-12-29",
+    "days": 30,
+    "pending": 2
+  },
   "ecg-pocus-integration": {
     "es": [
       "¿ECG y ecografía dirigida son discordantes o técnicamente insuficientes?",

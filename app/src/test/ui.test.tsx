@@ -142,7 +142,9 @@ describe('Drug list & home', () => {
     expect(await screen.findByTestId('category-vasoactive')).toHaveTextContent('9 drugs');
     expect(screen.getByTestId('category-sedation')).toHaveTextContent('8 drugs');
     expect(screen.queryByText('Coming soon')).toBeNull();
-    expect(screen.getByTestId('reference-group-cardiovascular')).toHaveTextContent('18 guides');
+    // 29/12/2026 (ALI-01 a ALI-14): el grupo cardiovascular gana la isquemia aguda de extremidad, que no tenía
+    // sección canónica ni guía, de modo que pasa de 18 a 19 guías.
+    expect(screen.getByTestId('reference-group-cardiovascular')).toHaveTextContent('19 guides');
   });
 });
 

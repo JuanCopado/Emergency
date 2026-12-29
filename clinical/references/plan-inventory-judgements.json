@@ -666,6 +666,11 @@
    "cuadro",
    "P1",
    "estimulación fallida o descargas repetidas"
+  ],
+  "acute-limb-ischemia": [
+   "cuadro",
+   "P1",
+   "pérdida de extremidad por retraso en revascularizar"
   ]
  },
  "plans": {
@@ -856,32 +861,6 @@
    "home": "sección nueva",
    "risk": "colapso por cierre ductal",
    "profiles": []
-  },
-  {
-   "title": "Isquemia aguda de extremidad",
-   "population": [
-    "adult"
-   ],
-   "priority": "P1",
-   "search": "acute limb isch\\w+|isquemia aguda de (la )?extremidad",
-   "home": "sección nueva",
-   "risk": "pérdida de extremidad",
-   "profiles": [
-    "tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult"
-   ]
-  },
-  {
-   "title": "Síndrome de Guillain-Barré y crisis miasténica",
-   "population": [
-    "adult"
-   ],
-   "priority": "P1",
-   "search": "guillain|myasthenic crisis|crisis miasténica",
-   "home": "sección nueva",
-   "risk": "fracaso ventilatorio y fármacos que agravan",
-   "profiles": [
-    "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
-   ]
   },
   {
    "title": "Cirrosis descompensada, peritonitis bacteriana espontánea y encefalopatía",
@@ -1595,7 +1574,7 @@
   {
    "what": "Cuadros sin sección con perfil candidato: isquemia aguda de extremidad y Guillain-Barré o crisis miasténica",
    "why": "ya hay investigación depositada; falta el canon",
-   "state": "Mitad aplicada y mitad bloqueada el 29/12/2026 (GM-01 a GM-14). Guillain-Barré y crisis miasténica tienen ya sección canónica nueva con guía siempre visible en la app: la guía europea de 2023 solo pudo leerse en su resumen estructurado de PubMed, porque la red de esta sesión no alcanza al editor, y el consenso internacional de miastenia de 2016 y su actualización de 2020 en texto completo; se añadió el perfil español de producto de cuatro fichas leídas el 28/12/2026, con dos discrepancias materiales y un hueco. La isquemia aguda de extremidad sigue sin sección: su guía europea no tiene resumen en PubMed y el texto completo tampoco es accesible desde aquí, de modo que no hay fuente primaria con la que escribirla y no se usa el perfil candidato como evidencia. El perfil candidato de ninguno de los dos se promueve. Falta plan individual, perfil portugués, segundo lector y traducción de la sección nueva."
+   "state": "Aplicado por completo el 29/12/2026 (GM-01 a GM-14 y ALI-01 a ALI-14). Guillain-Barré y crisis miasténica quedó con sección canónica nueva y guía siempre visible en la app el 29/12/2026. La isquemia aguda de extremidad tiene ya sección canónica nueva y guía siempre visible: su guía europea sigue sin ser legible desde este entorno, porque no tiene resumen en PubMed y el editor responde con un reto antirrobots que no se sortea, de modo que el propietario aceptó el 29/12/2026 escribirla con la guía multisociedad americana de 2024 de enfermedad arterial periférica, cuya sección 11 sí se leyó en texto completo, reproduciendo sus clases y niveles y sin universalizarla; su corrección publicada de 2025 no es legible y queda declarada. El perfil español de producto aporta cuatro hallazgos: la etiqueta de la heparina sí cubre el tromboembolismo arterial periférico pero imprime su mantenimiento en perfusión sin unidad de tiempo, que no se completa; contraindica la heparina en la endocarditis bacteriana aguda, que es una de las causas embólicas que la propia guía manda buscar, y prohíbe la anestesia regional en cirugía programada a dosis de tratamiento; la alteplasa no tiene indicación arterial periférica y la urocinasa no está registrada, de modo que la trombólisis dirigida por catéter es fuera de ficha por el agente en España; y el inhibidor directo de trombina con indicación para la rama de trombocitopenia inducida por heparina es el argatrobán, no la bivalirudina. Ninguno de los perfiles candidatos se promueve. Falta plan individual con bloqueos focales, perfil portugués, segundo lector y traducción de las dos secciones nuevas."
   }
  ]
 }
