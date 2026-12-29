@@ -385,6 +385,15 @@
         "scope": "Reference renewal only; no canon, dose, plan, status or review-window change. Currency review by a single reader; guidelines already compared on 2026-12-13 or 2026-12-14 were not reread in full."
       }
     },
+    "guillain-barre-and-myasthenic-crisis": {
+      "priority": "high",
+      "primary_source": "EAN/PNS Guideline on diagnosis and treatment of Guillain-Barre syndrome and MGFA international consensus guidance for management of myasthenia gravis",
+      "primary_source_url": "https://pubmed.ncbi.nlm.nih.gov/37814551/",
+      "stored_version": "EAN/PNS 2023 (structured abstract only) with MGFA 2016 consensus and its 2020 update (full text)",
+      "last_checked": "2026-12-29",
+      "status": "yellow",
+      "note": "New section, one reviewer. The EAN/PNS 2023 guideline was read only as its PubMed structured abstract because the publisher host is unreachable from this environment, so no page or section reference supports its recommendations and its flow charts were not seen; the myasthenia consensus statements were read in full text through PubMed Central. Spanish immunoglobulin and cholinesterase-inhibitor labels were read on 2026-12-28 by a single reader. Acute limb ischaemia, inventoried with this topic, has no section because the ESVS guideline has no abstract in PubMed and its full text is unreachable here."
+    },
     "acute-coronary-syndrome": {
       "priority": "high",
       "primary_source": "ESC acute coronary syndromes guideline",

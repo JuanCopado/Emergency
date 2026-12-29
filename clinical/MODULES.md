@@ -483,6 +483,7 @@ El estado green/yellow corresponde al registro de evidencia, no a una declaraci√
 | `traumatic-intracranial-mass-effect` | `modules/neurologic.md` | green |
 | `acute-spinal-cord-compression` | `modules/neurologic.md` | green |
 | `cauda-equina-conus-emergency` | `modules/neurologic.md` | green |
+| `guillain-barre-and-myasthenic-crisis` | `modules/neurologic.md` | yellow |
 | `upper-gi-bleeding` | `modules/trauma-surgical.md` | green |
 | `lower-gi-bleeding` | `modules/trauma-surgical.md` | green |
 | `acute-mesenteric-ischemia` | `modules/trauma-surgical.md` | green |

@@ -175,6 +175,7 @@ bundle; `scripts/validate_modules.py` enforces that invariant.
 | traumatic-intracranial-mass-effect | `modules/neurologic.md` |
 | acute-spinal-cord-compression | `modules/neurologic.md` |
 | cauda-equina-conus-emergency | `modules/neurologic.md` |
+| guillain-barre-and-myasthenic-crisis | `modules/neurologic.md` |
 | upper-gi-bleeding | `modules/trauma-surgical.md` |
 | lower-gi-bleeding | `modules/trauma-surgical.md` |
 | acute-mesenteric-ischemia | `modules/trauma-surgical.md` |

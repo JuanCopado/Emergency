@@ -6,13 +6,13 @@
  "clinical_status": "CLINICALLY_PENDING",
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "totals": {
-  "modules": 133,
+  "modules": 134,
   "procedures": 8,
   "with_flow_projection": 3,
   "with_review_only_candidate_profile": 54,
   "reference_only": 59,
   "reachable_by_fast": 79,
-  "protocol_gaps": 35
+  "protocol_gaps": 36
  },
  "protocol_gap_module_ids": [
   "abdominal-aortic-aneurysm",
@@ -24,6 +24,7 @@
   "cauda-equina-conus-emergency",
   "delirium",
   "ent-emergencies:bell-palsy",
+  "guillain-barre-and-myasthenic-crisis",
   "high-flow-nasal-oxygen",
   "life-threatening-hemoptysis",
   "lower-gi-bleeding",
@@ -1714,6 +1715,29 @@
    "drugs_named": [],
    "discharge_template_in_repo": false,
    "protocol_gap": false
+  },
+  {
+   "module_id": "guillain-barre-and-myasthenic-crisis",
+   "source": "modules/neurologic.md",
+   "populations": [
+    "adult"
+   ],
+   "kind": "clinical",
+   "layers": {
+    "flow_projection": false,
+    "review_only_candidate_profile": false,
+    "reference_only": false
+   },
+   "candidate_profile_ids": [],
+   "calculators_named": {
+    "scales": [],
+    "formulas": []
+   },
+   "reachable_by_fast": [],
+   "reachable_by_tests": [],
+   "drugs_named": [],
+   "discharge_template_in_repo": false,
+   "protocol_gap": true
   },
   {
    "module_id": "headache-sah",

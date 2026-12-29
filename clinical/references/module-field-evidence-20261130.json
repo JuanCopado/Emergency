@@ -4,14 +4,14 @@
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
-  "modules": 133,
-  "with_dose_statements": 107,
-  "dose_statements": 2280,
+  "modules": 134,
+  "with_dose_statements": 108,
+  "dose_statements": 2283,
   "cited": 701,
-  "pending_fields": 1579,
+  "pending_fields": 1582,
   "by_support": {
    "all_cited_in_bullet": 7,
-   "module_primary_source_only": 100,
+   "module_primary_source_only": 101,
    "no_dose_statements": 25,
    "no_module_text": 1
   }
@@ -1912,6 +1912,20 @@
     "**2O-CE03 · MRI clock:** GIRFT/NHS England CES Pathway (March 2026), Imaging, printed p.9 / PDF p.9 (United Kingdom national pathway, not an international standard; consensus, no individual GRADE strength/quality): emerg",
     "**2O-CE06 · Surgical clocks:** GIRFT/NHS England CES Pathway (March 2026), Surgical timing, printed p.12 / PDF p.12 (United Kingdom national pathway, not an international standard; consensus, no individual GRADE strength",
     "**2O-CE20 · Postoperative trial without catheter:** GIRFT/NHS England, National Suspected CES Pathway (March 2026), printed pp.13–14 / PDF pp.13–14 (United Kingdom national pathway, not an international standard; consens"
+   ],
+   "field_support": "module_primary_source_only"
+  },
+  {
+   "module_id": "guillain-barre-and-myasthenic-crisis",
+   "registry_primary_source": "EAN/PNS Guideline on diagnosis and treatment of Guillain-Barre syndrome and MGFA international consensus guidance for management of myasthenia gravis",
+   "registry_status": "yellow",
+   "bullets": 26,
+   "dose_statements": 3,
+   "cited": 0,
+   "pending_evidence_fields": [
+    "**4B-GM01 · Guillain-Barre immunoglobulin regimen:** EAN/PNS Guideline on Guillain-Barre syndrome (2023), structured abstract (GRADE methodology; the abstract states a recommendation for this intervention without printin",
+    "**4B-GM13 · Spanish product information, immunoglobulin (4B-GM01, 4B-GM08 and 4B-GM09; AEMPS/CIMA, read 28/12/2026, one reviewer):** Privigen 100 mg/ml (registration 08446001) prints Guillain-Barre syndrome as an indicat",
+    "**4B-GM14 · Spanish product information, cholinesterase inhibitors (4B-GM10 and 4B-GM11; AEMPS/CIMA, read 28/12/2026, one reviewer):** Mestinon 60 mg tablets (registration 23524) is the only marketed pyridostigmine prese"
    ],
    "field_support": "module_primary_source_only"
   },

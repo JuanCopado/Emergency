@@ -9,11 +9,11 @@ Punto 6 del contrato clínico global de `AGENTS.md`. Documento generado por `cli
 
 | Grupo | Total | PLAN COMPLETO | PENDIENTE | SOLO GUÍA | NO APLICA PLAN |
 |---|---|---|---|---|---|
-| Secciones canónicas | 132 | 2 | 25 | 86 | 19 |
+| Secciones canónicas | 133 | 2 | 25 | 87 | 19 |
 | Fichas de procedimiento | 196 | 0 | 0 | 196 | 0 |
 | Cuadros sin sección propia | 56 | 0 | 56 | 0 | 0 |
 
-Prioridad propuesta: secciones sin plan completo, P1 85, P2 24, P3 2; procedimientos, P1 53, P2 118, P3 25; cuadros sin sección, P1 31, P2 23, P3 2.
+Prioridad propuesta: secciones sin plan completo, P1 86, P2 24, P3 2; procedimientos, P1 53, P2 118, P3 25; cuadros sin sección, P1 31, P2 23, P3 2.
 
 ## Cómo leerlo
 
@@ -33,7 +33,7 @@ Decisión `PLAN-INV-01` del propietario, 2026-12-27: «Acepto el orden propuesto
 |---|---|---|
 | 1 | `acute-ischemic-stroke`: cotejar el plan con el canon actual | el plan deja fuera la ventana extendida y del despertar; el canon se ha ampliado mucho desde que se acreditó |
 | 2 | `adult-arrhythmias`: actualizar bradicardia | el plan excluía la atropina en trasplantados, pero no recogía la aminofilina ni la percusión precordial del canon; cotejado y aplicado el 27/12/2026 (BRA-01 a BRA-10), queda pendiente el bloque de taquiarritmias |
-| 3 | Hemorragia posparto, dentro de `obstetric-emergencies` | solo hay fichas técnicas y un perfil candidato; muerte materna evitable |
+| 3 | Hemorragia posparto, dentro de `obstetric-emergencies` | solo había fichas técnicas y un perfil candidato; muerte materna evitable. Cotejado y aplicado el 27/12/2026 (HPP-01 a HPP-13): el canon recoge ya el algoritmo secuenciado completo y la app muestra su guía de consulta. Queda pendiente la propuesta individual con bloqueos focales, el perfil portugués y el segundo lector |
 | 4 | `adult-cardiac-arrest` y `pediatric-cardiac-arrest` | máxima urgencia; el adulto ya tiene plan de referencia en simulación |
 | 5 | `status-epilepticus` y `pediatric-status-epilepticus` | tiempo-dependiente; canon con dosis y perfil candidato |
 | 6 | `potassium-emergencies` | arritmia letal; ya tiene plan de referencia en simulación |
@@ -107,6 +107,7 @@ Aparte, la app tiene 40 planes pediátricos ambulatorios por patología, solo en
 | P1 | `ent-emergencies` | Urgencias de otorrinolaringología | cuadro clínico | adulto | SOLO GUÍA | green | obstrucción de vía aérea | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `disposition-crosscutting.md` |
 | P1 | `environmental-emergencies` | Urgencias ambientales | cuadro clínico | adulto | SOLO GUÍA | green | hipertermia o hipotermia extremas | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `disposition-crosscutting.md` |
 | P1 | `febrile-infant-0-90-days` | Lactante febril de 0 a 90 días | cuadro clínico | pediatría | SOLO GUÍA | green | infección bacteriana invasiva no reconocida | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `special-populations.md` |
+| P1 | `guillain-barre-and-myasthenic-crisis` | Guillain-Barré y crisis miasténica | cuadro clínico | adulto | SOLO GUÍA | yellow | fallo ventilatorio no detectado en debilidad neuromuscular aguda | fuera de desarrollo solo hay un esquema breve, sin algoritmo; evidencia en yellow | `neurologic.md` |
 | P1 | `headache-sah` | Cefalea y hemorragia subaracnoidea | cuadro clínico | adulto | PENDIENTE | green | resangrado e hidrocefalia | plan solo para migraña conocida; falta hemorragia subaracnoidea y cefalea secundaria; plan de referencia en simulación, sin cierre; fuera de desarrollo solo hay un esquema breve, sin algoritmo | `neurologic.md` |
 | P1 | `hematology-oncology` | Hematología y oncología | cuadro clínico | adulto | SOLO GUÍA | green | neutropenia febril y lisis tumoral | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `disposition-crosscutting.md` |
 | P1 | `hypertensive-emergencies` | Emergencias hipertensivas | cuadro clínico | adulto | PENDIENTE | green | isquemia por descenso excesivo; objetivo distinto por síndrome | plan de referencia en simulación, sin cierre; fuera de desarrollo solo hay un esquema breve, sin algoritmo; sección sin cifras de dosis propias; sección breve | `cardiovascular.md` |
@@ -183,7 +184,7 @@ Aparte, la app tiene 40 planes pediátricos ambulatorios por patología, solo en
 | P2 | `suicide-risk` | Riesgo de suicidio | cuadro clínico | adulto | SOLO GUÍA | green | alta insegura | fuera de desarrollo solo hay un esquema breve, sin algoritmo | `special-populations.md` |
 | P2 | `syncope-falls-frailty` | Síncope, caídas y fragilidad | cuadro clínico | adulto | SOLO GUÍA | green | causa cardiaca no reconocida | fuera de desarrollo solo hay un esquema breve, sin algoritmo; sección sin cifras de dosis propias | `special-populations.md` |
 | P3 | `acute-musculoskeletal-pain` | Dolor musculoesquelético agudo | cuadro clínico | adulto | PENDIENTE | green | bandera roja no reconocida | plan solo para lumbalgia aguda no específica; falta otros dolores agudos; fuera de desarrollo solo hay un esquema breve, sin algoritmo; sección sin cifras de dosis propias | `trauma-surgical.md` |
-| P3 | `pediatric-outpatient-medications` | Medicación ambulatoria pediátrica | tratamiento o técnica transversal | pediatría | PENDIENTE | green | error de dosis al alta | 40 planes ambulatorios por patología, en simulación, fuera de la acreditación C22; fuera de desarrollo solo hay un esquema breve, sin algoritmo; sección sin cifras de dosis propias | `special-populations.md` |
+| P3 | `pediatric-outpatient-medications` | Medicación ambulatoria pediátrica | tratamiento o técnica transversal | pediatría | PENDIENTE | green | error de dosis al alta | 40 planes ambulatorios por patología, en simulación, fuera de la acreditación C22; fuera de desarrollo solo hay un esquema breve, sin algoritmo | `special-populations.md` |
 | — | `blood-gas-image` | Imagen de gasometría | interpretación de imagen | adulto | NO APLICA PLAN | green | valor o unidad mal leídos | — | `image-modalities.md` |
 | — | `chest-xray` | Radiografía de tórax | interpretación de imagen | adulto | NO APLICA PLAN | green | neumotórax o malposición de dispositivo no reconocidos | — | `image-modalities.md` |
 | — | `clinical-image-interpretation` | Interpretación de imágenes clínicas | interpretación de imagen | adulto | NO APLICA PLAN | yellow | conclusión clínica a partir de una imagen aislada | evidencia en yellow | `clinical-images.md` |
@@ -222,7 +223,7 @@ Menciones: secciones o fichas donde aparece el término buscado, de más a menos
 | P1 | Epiglotitis e infección cervical profunda | adulto y pediatría | `ent-emergencies`, `croup` | — | `ent-emergencies`, ampliar | obstrucción de vía aérea |
 | P1 | Estimulantes y otras drogas recreativas | adulto | `iv-antihypertensive-selection`, `thyroid-storm`, `toxicology`, `adult-cardiac-arrest` y 2 más | — | `toxicology`, ampliar | hipertermia, isquemia y arritmia |
 | P1 | Hemofilia y otros trastornos hemorrágicos | adulto y pediatría | `medication-selection-safety`, `anticoagulation-reversal`, `toxicology`, `trauma-major-hemorrhage` | — | `hematology-oncology`, ampliar | hemorragia sin factor |
-| P1 | Hemorragia posparto | gestación | `PROC-OBS-005`, `PROC-OBS-009`, `oxygen-therapy-emergency` | `tx-obstetric-emergencies-preeclampsia-eclampsia-pph` | `obstetric-emergencies` | exanguinación |
+| P1 | Hemorragia posparto | gestación | `obstetric-emergencies`, `PROC-OBS-005`, `PROC-OBS-009`, `oxygen-therapy-emergency` | `tx-obstetric-emergencies-preeclampsia-eclampsia-pph` | `obstetric-emergencies` | exanguinación |
 | P1 | Ingestión de cáusticos | adulto y pediatría | `ent-emergencies`, `non-coronary-chest-pain` | — | `toxicology`, ampliar | perforación y vía aérea |
 | P1 | Isquemia aguda de extremidad | adulto | `hematology-oncology` | `tx-acute-limb-ischemia-and-acute-mesenteric-ischemia-adult` | sección nueva | pérdida de extremidad |
 | P1 | Lesión medular traumática | adulto | `acute-spinal-cord-compression`, `undifferentiated-shock`, `acute-ischemic-stroke` | `tx-open-fracture-compartment-syndrome-and-acute-spinal-cord-injury-adult` | `acute-spinal-cord-compression`, ampliar | hipoventilación y shock neurogénico |
@@ -234,9 +235,9 @@ Menciones: secciones o fichas donde aparece el término buscado, de más a menos
 | P1 | Púrpura fulminante y meningococemia del adulto | adulto | `dermatology-severe` | — | `sepsis-shock` o `cns-infection` | muerte en horas |
 | P1 | Púrpura trombótica trombocitopénica y otras microangiopatías | adulto | `aki-nephrology`, `iv-antihypertensive-selection` | — | `hematology-oncology` | retraso del recambio plasmático |
 | P1 | Reanimación neonatal al nacer | neonato | `PROC-PED-011`, `PROC-OBS-001`, `arrhythmias-cardiac-arrest`, `pediatric-cardiac-arrest` y 5 más | — | sección nueva | hipoxia |
-| P1 | Sepsis materna y puerperal | gestación | `PROC-OBS-007` | — | `obstetric-emergencies` | muerte materna |
+| P1 | Sepsis materna y puerperal | gestación | `PROC-OBS-007`, `obstetric-emergencies` | — | `obstetric-emergencies` | muerte materna |
 | P1 | Shock tóxico | adulto y pediatría | `pediatric-burns` | — | `sepsis-shock` o `soft-tissue-infections` | control del foco tardío |
-| P1 | Síndrome de Guillain-Barré y crisis miasténica | adulto | ninguna | `tx-guillain-barre-syndrome-and-myasthenic-crisis-adult` | sección nueva | fracaso ventilatorio y fármacos que agravan |
+| P1 | Síndrome de Guillain-Barré y crisis miasténica | adulto | `guillain-barre-and-myasthenic-crisis` | `tx-guillain-barre-syndrome-and-myasthenic-crisis-adult` | sección nueva | fracaso ventilatorio y fármacos que agravan |
 | P1 | Torsión ovárica del adulto | adulto | `pediatric-abdominal-surgical-emergencies`, `pediatric-emergencies` | — | `acute-abdomen`, ampliar | pérdida ovárica |
 | P1 | Transfusión: reacciones graves | adulto y pediatría | `pediatric-hematology-oncology-emergencies` | — | sección nueva | hemólisis y fracaso respiratorio |
 | P1 | Traumatismo en la embarazada | gestación | `PROC-OBS-008`, `alcohol-withdrawal`, `oxygen-therapy-emergency` | — | sección nueva | desprendimiento de placenta |
@@ -255,13 +256,13 @@ Menciones: secciones o fichas donde aparece el término buscado, de más a menos
 | P2 | Enfermedad inflamatoria pélvica | adulto | ninguna | — | `acute-abdomen` o sección nueva | absceso y sepsis |
 | P2 | Enfermedad por descompresión | adulto | `oxygen-therapy-emergency` | — | `environmental-emergencies`, ampliar | retraso de la cámara hiperbárica |
 | P2 | Exposición química, biológica, radiológica o nuclear | adulto y pediatría | ninguna | — | sección nueva | contaminación secundaria |
-| P2 | Ictericia neonatal grave | neonato | `pediatric-sepsis` | — | sección nueva | encefalopatía bilirrubínica |
+| P2 | Ictericia neonatal grave | neonato | `pediatric-sepsis`, `febrile-infant-0-90-days` | — | sección nueva | encefalopatía bilirrubínica |
 | P2 | Impactación alimentaria esofágica del adulto | adulto | `pediatric-foreign-body-emergencies` | — | `acute-abdomen` o sección nueva | perforación |
 | P2 | Incidente con múltiples víctimas | adulto y pediatría | ninguna | — | sección nueva | clasificación errónea |
 | P2 | Mal de altura | adulto | `environmental-emergencies` | — | `environmental-emergencies`, ampliar | edema cerebral o pulmonar |
 | P2 | Paciente en diálisis | adulto | `acute-abdomen`, `potassium-emergencies`, `toxicology` | — | `aki-nephrology`, ampliar | hiperpotasemia y sangrado del acceso |
 | P2 | Profilaxis postexposición a VIH y virus hepáticos | adulto y pediatría | `soft-tissue-infections` | — | sección nueva | pérdida de la ventana |
-| P2 | Retención urinaria aguda | adulto | `PROC-GU-001`, `PROC-GU-006`, `acute-spinal-cord-compression`, `cauda-equina-conus-emergency` y 1 más | `tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric` | `urologic-emergencies`, ampliar | fracaso renal y compresión medular no reconocida |
+| P2 | Retención urinaria aguda | adulto | `PROC-GU-001`, `PROC-GU-006`, `acute-spinal-cord-compression`, `cauda-equina-conus-emergency` y 2 más | `tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric` | `urologic-emergencies`, ampliar | fracaso renal y compresión medular no reconocida |
 | P2 | Tétanos, botulismo y rabia | adulto y pediatría | `toxicology`, `PROC-SP-005`, `skin-wound-image`, `soft-tissue-infections` y 5 más | — | `emergency-infectious-diseases`, ampliar | profilaxis omitida y fracaso respiratorio |
 | P2 | Violencia de pareja | adulto | ninguna | — | sección nueva | alta insegura |
 | P2 | Virus de alta consecuencia | adulto y pediatría | ninguna | — | `emergency-infectious-diseases`, ampliar | contagio del equipo |

@@ -621,6 +621,25 @@
       ]
     },
     {
+      "source_id": "src-3ba5c508",
+      "title": "EAN/PNS Guideline on diagnosis and treatment of Guillain-Barre syndrome and MGFA international consensus guidance for management of myasthenia gravis",
+      "organization": null,
+      "source_type": "consensus",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37814551/",
+      "persistent_id": null,
+      "version": "EAN/PNS 2023 (structured abstract only) with MGFA 2016 consensus and its 2020 update (full text)",
+      "publication_date": null,
+      "last_verified": "2026-12-29",
+      "language": null,
+      "jurisdiction": null,
+      "license_status": "unknown",
+      "provenance": "legacy_evidence_registry",
+      "compound_identity": false,
+      "modules": [
+        "guillain-barre-and-myasthenic-crisis"
+      ]
+    },
+    {
       "source_id": "src-3cec9c66",
       "title": "Australasian College of Dermatologists: Practice Guidelines for Teledermatology in Australia, 2025 Update",
       "organization": null,
@@ -5081,6 +5100,13 @@
     "cauda-equina-conus-emergency": [
       {
         "source_id": "src-b3e165ad",
+        "role": "canonical_registry_identity",
+        "claim_scope": "module-level"
+      }
+    ],
+    "guillain-barre-and-myasthenic-crisis": [
+      {
+        "source_id": "src-3ba5c508",
         "role": "canonical_registry_identity",
         "claim_scope": "module-level"
       }

@@ -7,21 +7,21 @@
  "release_status": "NO_GO_CLINICAL_RELEASE",
  "priority_status": "PROPOSED_PENDING_OWNER",
  "totals": {
-  "sections": 132,
+  "sections": 133,
   "section_states": {
    "NO APLICA PLAN": 19,
    "PENDIENTE": 25,
    "PLAN COMPLETO": 2,
-   "SOLO GUÍA": 86
+   "SOLO GUÍA": 87
   },
   "section_types": {
-   "cuadro": 96,
+   "cuadro": 97,
    "herramienta": 9,
    "imagen": 10,
    "transversal": 17
   },
   "open_section_priorities": {
-   "P1": 85,
+   "P1": 86,
    "P2": 24,
    "P3": 2
   },
@@ -210,35 +210,42 @@
   },
   {
    "what": "Hemorragia posparto, dentro de `obstetric-emergencies`",
-   "why": "solo hay fichas técnicas y un perfil candidato; muerte materna evitable"
+   "why": "solo había fichas técnicas y un perfil candidato; muerte materna evitable. Cotejado y aplicado el 27/12/2026 (HPP-01 a HPP-13): el canon recoge ya el algoritmo secuenciado completo y la app muestra su guía de consulta. Queda pendiente la propuesta individual con bloqueos focales, el perfil portugués y el segundo lector"
   },
   {
    "what": "`adult-cardiac-arrest` y `pediatric-cardiac-arrest`",
-   "why": "máxima urgencia; el adulto ya tiene plan de referencia en simulación"
+   "why": "máxima urgencia; el adulto ya tiene plan de referencia en simulación",
+   "state": "Cotejado y aplicado el 28/12/2026 (PCR-01 a PCR-14; fichas AEMPS leídas el 27/12/2026). El canon de las dos secciones gana el perfil español de producto de adrenalina, amiodarona, lidocaína, magnesio y calcio, con sus discrepancias (la ampolla imprime cada 5 min; la amiodarona, 15 min entre inyecciones directas) y los avisos sobre las vías intracardíaca y traqueal. La parada pediátrica pasa a PLAN COMPLETO SIN FORMULARIO: guía secuenciada visible en español y portugués, trece tarjetas, sin rellenar nada. El flujo visible del adulto gana hipotermia, embarazo, tóxicos, reanimación extracorpórea y terminación. Pendiente: propuesta individual con bloqueos focales, perfil portugués (INFARMED), segundo lector y traducción de las entradas etiquetadas, que el catálogo solo admite si se hace en los trece idiomas a la vez"
   },
   {
    "what": "`status-epilepticus` y `pediatric-status-epilepticus`",
-   "why": "tiempo-dependiente; canon con dosis y perfil candidato"
+   "why": "tiempo-dependiente; canon con dosis y perfil candidato",
+   "state": "Cotejado y aplicado el 28/12/2026 (SE-01 a SE-14; registro y fichas AEMPS leídos ese día). El canon de las dos secciones gana el perfil español de producto de lorazepam, diazepam intravenoso y rectal, midazolam, fenitoína, levetiracetam, valproato, lacosamida y fenobarbital, con cuatro hallazgos materiales: la fosfenitoína no figura en el registro español, el levetiracetam intravenoso y el midazolam inyectable no tienen indicación de estado epiléptico, la carga de valproato del canon supera el máximo diario de la ficha y el fenobarbital no imprime carga alguna. El adulto pasa a tener guía secuenciada visible en español y portugués con nueve tarjetas y sin formulario; el panel pediátrico se completa hasta el límite de 40 minutos para la anestesia y las exclusiones. Pendiente: propuesta individual con bloqueos focales, perfil portugués (INFARMED), segundo lector, las dos discrepancias de ICS 2025 que siguen esperando decisión y la traducción de las entradas etiquetadas, que el catálogo solo admite en los trece idiomas a la vez"
   },
   {
    "what": "`potassium-emergencies`",
-   "why": "arritmia letal; ya tiene plan de referencia en simulación"
+   "why": "arritmia letal; ya tiene plan de referencia en simulación",
+   "state": "Cotejado y aplicado el 28/12/2026 (HK-01 a HK-14; registro y fichas AEMPS leídos ese día, trece fármacos) junto con `pediatric-electrolyte-emergencies`. Las dos secciones tenían solo el perfil español del calcio y ganan el de insulina, glucosa hipertónica, salbutamol, ciclosilicato, patirómero, resincalcio, bicarbonato, cloruro potásico, soluciones prediluidas, potasio oral y sulfato de magnesio, con cuatro hallazgos materiales: el concentrado español de cloruro potásico imprime una velocidad máxima inferior a la de urgencia del adulto y a la de críticos pediátricos; ni la insulina rápida ni el salbutamol nebulizado tienen indicación de hiperpotasemia en España, y el tope impreso del salbutamol es la mitad del extremo alto del canon; el patirómero imprime que no debe reemplazar el tratamiento de emergencia y el ciclosilicato está indicado solo en adultos, mientras el resincalcio es el único quelante con pauta pediátrica aguda; y la glucosa hipertónica se administra preferentemente por vía central, con la excepción periférica impresa solo para la hipoglucemia. El adulto pasa a tener guía secuenciada visible en español y portugués con siete tarjetas y sin formulario, frente al estado previo en que todo el contenido del potasio quedaba detrás del formulario de PotassiumCheck; el panel pediátrico se completa con desplazamiento, eliminación, reposición oral e intravenosa y magnesio. Pendiente: propuesta individual con bloqueos focales, perfil portugués (INFARMED), segundo lector y la traducción de las dos líneas nuevas de cada sección, declaradas como huecos en los trece idiomas"
   },
   {
    "what": "`anaphylaxis`: forma refractaria y pediatría",
-   "why": "el plan solo cubre la primera línea del adulto"
+   "why": "el plan solo cubre la primera línea del adulto",
+   "state": "Cotejado el 28/12/2026 (AN-01 a AN-14; registro y fichas AEMPS leídos ese día, nueve fármacos). El diagnóstico previo era inexacto en una parte: el canon ya tenía la forma refractaria aceptada en noviembre, las bandas pediátricas y la vía del lactante, y el flujo de la app ya era secuenciado y visible en español y portugués; lo que faltaba de verdad era todo el perfil español de producto, que la sección no tenía, y que la rama refractaria y la de observación no estuvieran plegadas dentro de elementos desplegables. Ambas cosas quedan resueltas. Hallazgos materiales: la ampolla sí recoge el tratamiento de emergencia del shock anafiláctico, pero su dosis adulta impresa empieza por debajo de la del canon y admite la vía subcutánea, y repite mucho más tarde; su pediatría va por peso frente a las bandas por edad; los autoinyectores se dosifican por peso, tienen un suelo impreso por debajo del cual no se recomiendan, no pueden administrar la dosis del lactante y el único de la potencia adulta del canon no está comercializado en España; el antihistamínico se indica expresamente después de controlar lo agudo; la hidrocortisona sí imprime la anafilaxia aunque la guía no la recomiende de rutina, y su propio texto sitúa el efecto clínico horas después; y el glucagón no tiene indicación de anafilaxia. Seis discrepancias conservadas, ninguna dosis cambiada. Pendiente: la propuesta individual refractaria y pediátrica con bloqueos focales, que es lo que el plan sigue sin cubrir, el perfil portugués (INFARMED), el segundo lector y la traducción de las dos líneas nuevas"
   },
   {
    "what": "`acute-severe-asthma` y `copd-exacerbation`: rama de riesgo vital",
-   "why": "los planes excluyen el rescate y la ventilación"
+   "why": "los planes excluyen el rescate y la ventilación",
+   "state": "Cotejado y aplicado el 28/12/2026 (AE-01 a AE-14; registro y fichas AEMPS leídos ese día, nueve fármacos). El diagnóstico previo era exacto en lo esencial: fuera del modo de desarrollo las dos guías solo mostraban un esquema de tres pasos, sin algoritmo, y la sección no tenía ninguna referencia al registro español. El canon sí tenía ya la rama de riesgo vital, la ventilación y la monitorización. Ahora cada guía muestra un algoritmo secuenciado siempre visible, sin formulario ni pasos plegados, y el canon gana el perfil español en las dos secciones. Hallazgos materiales: el broncodilatador nebulizado y el anticolinérgico imprimen una frecuencia diaria muy inferior a la de los ciclos de la primera hora, que es una diferencia de frecuencia y no de dosis; el anticolinérgico nebulizado existe en dos envases monodosis, uno de ellos del doble de la cantidad que usa la guía, y está limitado a mayores de doce años; el corticoide inyectable imprime en el estado asmático una cantidad muy superior a la equivalencia oral de la guía, que no recomienda esas cantidades de rutina, y no imprime ninguna indicación de agudización de EPOC; el sulfato de magnesio no tiene indicación de asma en España, de modo que su uso aquí es fuera de ficha; la metilxantina intravenosa está autorizada y no comercializada, lo que coincide con la regla de no usarla; el gas medicinal imprime un objetivo de saturación que es un suelo sin techo y no sustituye a los intervalos de la guía; y el control inhalado de mantenimiento y a demanda imprime límites de inhalaciones que pertenecen al alta, no a los ciclos agudos. Cinco discrepancias y tres huecos conservados, ninguna dosis cambiada. Pendiente: la propuesta individual de riesgo vital y de ventilación con bloqueos focales, que es lo que los planes siguen sin cubrir, el perfil portugués (INFARMED), el segundo lector y la traducción de las tres líneas nuevas"
   },
   {
    "what": "`pediatric-sepsis` y `febrile-infant-0-90-days`",
-   "why": "ningún cuadro grave pediátrico tiene plan; solo hay planes ambulatorios en simulación"
+   "why": "ningún cuadro grave pediátrico tiene plan; solo hay planes ambulatorios en simulación",
+   "state": "Cotejado y aplicado el 28/12/2026 (PS-01 a PS-14; registro y fichas AEMPS leídos ese día, ocho fármacos). El canon ya tenía el reloj del antimicrobiano, los bolos reevaluados, los vasoactivos, el límite por recursos y las tres franjas de edad del lactante febril, y ya avisaba de que la etiqueta dispensada puede ser más estricta; ese aviso era genérico y pasa ahora a cifras concretas. Fuera del modo de desarrollo ninguna de las dos guías mostraba algoritmo: ahora cada una tiene el suyo, secuenciado y siempre visible. Hallazgos materiales: la cefalosporina de elección está contraindicada en el prematuro una semana más allá del criterio del canon, y también en el recién nacido a término con ictericia o con acidosis e hipoalbuminemia, que es justo el estado de un neonato séptico, lo que obliga a la alternativa neonatal y nunca a retrasar el tratamiento; esa alternativa tiene a su vez un techo diario por kilo que la pauta por intervalos puede superar, y un límite mucho menor en el prematuro; la cobertura frente a Listeria que el canon pide en el lactante no tiene ficha técnica publicada en el registro español y su único documento dosifica en miligramos fijos desde el año; de los dos vasoactivos de primera línea solo uno tiene pauta pediátrica impresa; la vasopresina que la guía ofrece añadir está expresamente no recomendada en niños y lactantes en su ficha; el cristaloide no imprime ninguna dosis de bolo de reanimación, solo mantenimiento; el antivírico sí imprime la pauta neonatal que el canon no daba; y el corticoide tiene un suelo pediátrico diario. Cuatro discrepancias y tres huecos conservados, ninguna dosis cambiada. Pendiente: el plan individual pediátrico con bloqueos focales, que ningún cuadro grave pediátrico tiene, el perfil portugués (INFARMED), el segundo lector y la traducción de las tres líneas nuevas"
   },
   {
    "what": "Cuadros sin sección con perfil candidato: isquemia aguda de extremidad y Guillain-Barré o crisis miasténica",
-   "why": "ya hay investigación depositada; falta el canon"
+   "why": "ya hay investigación depositada; falta el canon",
+   "state": "Mitad aplicada y mitad bloqueada el 29/12/2026 (GM-01 a GM-14). Guillain-Barré y crisis miasténica tienen ya sección canónica nueva con guía siempre visible en la app: la guía europea de 2023 solo pudo leerse en su resumen estructurado de PubMed, porque la red de esta sesión no alcanza al editor, y el consenso internacional de miastenia de 2016 y su actualización de 2020 en texto completo; se añadió el perfil español de producto de cuatro fichas leídas el 28/12/2026, con dos discrepancias materiales y un hueco. La isquemia aguda de extremidad sigue sin sección: su guía europea no tiene resumen en PubMed y el texto completo tampoco es accesible desde aquí, de modo que no hay fuente primaria con la que escribirla y no se usa el perfil candidato como evidencia. El perfil candidato de ninguno de los dos se promueve. Falta plan individual, perfil portugués, segundo lector y traducción de la sección nueva."
   }
  ],
  "sections": [
@@ -1378,12 +1385,11 @@
    "risk": "error de dosis al alta",
    "gaps": [
     "40 planes ambulatorios por patología, en simulación, fuera de la acreditación C22",
-    "fuera de desarrollo solo hay un esquema breve, sin algoritmo",
-    "sección sin cifras de dosis propias"
+    "fuera de desarrollo solo hay un esquema breve, sin algoritmo"
    ],
    "proposed_priority": "P3",
    "signals": {
-    "has_dose_figures": false,
+    "has_dose_figures": true,
     "three_step_path": true,
     "draft_translation": false,
     "simulation_plan": false,
@@ -2187,6 +2193,30 @@
    "signals": {
     "has_dose_figures": true,
     "three_step_path": true,
+    "draft_translation": false,
+    "simulation_plan": false,
+    "review_only_profiles": []
+   }
+  },
+  {
+   "id": "guillain-barre-and-myasthenic-crisis",
+   "title": "Guillain-Barré y crisis miasténica",
+   "source": "clinical/modules/neurologic.md",
+   "type": "cuadro",
+   "population": [
+    "adult"
+   ],
+   "evidence_status": "yellow",
+   "state": "SOLO GUÍA",
+   "risk": "fallo ventilatorio no detectado en debilidad neuromuscular aguda",
+   "gaps": [
+    "fuera de desarrollo solo hay un esquema breve, sin algoritmo",
+    "evidencia en yellow"
+   ],
+   "proposed_priority": "P1",
+   "signals": {
+    "has_dose_figures": true,
+    "three_step_path": false,
     "draft_translation": false,
     "simulation_plan": false,
     "review_only_profiles": []
@@ -6557,6 +6587,7 @@
    "state": "PENDIENTE",
    "search": "postpartum ha?emorrhage|hemorragia posparto",
    "mentions": [
+    "obstetric-emergencies",
     "PROC-OBS-005",
     "PROC-OBS-009",
     "oxygen-therapy-emergency"
@@ -6576,7 +6607,8 @@
    "state": "PENDIENTE",
    "search": "puerperal|maternal sepsis|postpartum sepsis",
    "mentions": [
-    "PROC-OBS-007"
+    "PROC-OBS-007",
+    "obstetric-emergencies"
    ],
    "review_only_profiles": [],
    "suggested_home": "`obstetric-emergencies`",
@@ -6679,7 +6711,9 @@
    ],
    "state": "PENDIENTE",
    "search": "guillain|myasthenic crisis|crisis miasténica",
-   "mentions": [],
+   "mentions": [
+    "guillain-barre-and-myasthenic-crisis"
+   ],
    "review_only_profiles": [
     "tx-guillain-barre-syndrome-and-myasthenic-crisis-adult"
    ],
@@ -7196,7 +7230,8 @@
     "PROC-GU-006",
     "acute-spinal-cord-compression",
     "cauda-equina-conus-emergency",
-    "delirium"
+    "delirium",
+    "guillain-barre-and-myasthenic-crisis"
    ],
    "review_only_profiles": [
     "tx-testicular-torsion-and-acute-urinary-retention-adult-pediatric"
@@ -7448,7 +7483,8 @@
    "state": "PENDIENTE",
    "search": "neonatal jaundice|hyperbilirubin\\w+|kernicterus",
    "mentions": [
-    "pediatric-sepsis"
+    "pediatric-sepsis",
+    "febrile-infant-0-90-days"
    ],
    "review_only_profiles": [],
    "suggested_home": "sección nueva",

@@ -1733,6 +1733,29 @@
     "days": 30,
     "pending": 2
   },
+  "guillain-barre-and-myasthenic-crisis": {
+    "es": [
+      "¿Debilidad bilateral con reflejos bajos o miastenia que empeora deprisa?",
+      "Vigilar ventilación y función bulbar de forma seriada; la desaturación llega tarde y no sirve como criterio de seguridad.",
+      "Inmunoglobulina o recambio plasmático según comorbilidad, acceso y disponibilidad; cautela con el corticoide y con subir el anticolinesterásico."
+    ],
+    "pt": [
+      "Fraqueza bilateral com reflexos baixos ou miastenia a piorar depressa?",
+      "Vigiar ventilação e função bulbar de forma seriada; a dessaturação chega tarde e não serve como critério de segurança.",
+      "Imunoglobulina ou permuta plasmática conforme comorbilidade, acesso e disponibilidade; cautela com o corticoide e com subir o anticolinesterásico."
+    ],
+    "scores": [],
+    "related": [
+      "acute-spinal-cord-compression",
+      "cauda-equina-conus-emergency"
+    ],
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/37814551/",
+    "extra": null,
+    "access": "abstract",
+    "checked": "2026-12-29",
+    "days": 30,
+    "pending": 2
+  },
   "upper-gi-bleeding": {
     "es": [
       "¿Hemorragia digestiva alta con choque o sangrado activo importante?",

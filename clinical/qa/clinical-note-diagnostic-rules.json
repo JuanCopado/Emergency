@@ -2669,6 +2669,90 @@
       ]
     },
     {
+      "id": "guillain-barre-and-myasthenic-crisis",
+      "diagnosis": "Síndrome de Guillain-Barré / crise miasténica",
+      "category": "neurologic",
+      "triggers": [
+        {
+          "type": "text_any",
+          "terms": [
+            "fraqueza bilateral dos membros",
+            "debilidad bilateral de miembros",
+            "tetraparesia aguda",
+            "arreflexia",
+            "hiporreflexia"
+          ],
+          "weight": 4,
+          "label": "fraqueza bilateral com reflexos diminuídos"
+        },
+        {
+          "type": "text_any",
+          "terms": [
+            "miastenia gravis",
+            "miastenia grave",
+            "crise miasténica",
+            "crisis miasténica",
+            "myasthenic crisis"
+          ],
+          "weight": 4,
+          "label": "miastenia conhecida ou suspeita"
+        },
+        {
+          "type": "text_any",
+          "terms": [
+            "fraqueza bulbar",
+            "disfagia de início rápido",
+            "disartria de início rápido",
+            "ptose e diplopia flutuantes"
+          ],
+          "weight": 3,
+          "label": "disfunção bulbar"
+        },
+        {
+          "type": "text_any",
+          "terms": [
+            "insuficiência respiratória neuromuscular",
+            "capacidade vital em queda",
+            "taquipneia com fala entrecortada"
+          ],
+          "weight": 3,
+          "label": "falência ventilatória neuromuscular"
+        }
+      ],
+      "missing_if_absent": [
+        "monitorização ventilatória e bulbar seriada",
+        "revisão de fármacos que bloqueiam a transmissão neuromuscular"
+      ],
+      "differential": [
+        "acute-ischemic-stroke",
+        "acute-spinal-cord-compression",
+        "cauda-equina-conus-emergency"
+      ],
+      "must_not_miss": [
+        "acute-spinal-cord-compression"
+      ],
+      "suggested_tests": [
+        {
+          "action": "Monitorização ventilatória e bulbar seriada; líquido cefalorraquidiano e estudo eletrodiagnóstico para apoiar o diagnóstico",
+          "priority": "immediate",
+          "rationale": "a falência ventilatória precede a dessaturação na fraqueza neuromuscular",
+          "source_modules": [
+            "guillain-barre-and-myasthenic-crisis"
+          ]
+        }
+      ],
+      "treatment": [
+        {
+          "action": "Ativar o módulo de Guillain-Barré/crise miasténica e contacto urgente com neurologia e cuidados intensivos",
+          "priority": "immediate",
+          "rationale": "imunoglobulina e permuta plasmática são alternativas tempo-dependentes e a via ventilatória pode falhar primeiro",
+          "source_modules": [
+            "guillain-barre-and-myasthenic-crisis"
+          ]
+        }
+      ]
+    },
+    {
       "id": "major-trauma",
       "source_modules": [
         "trauma-major-hemorrhage"
