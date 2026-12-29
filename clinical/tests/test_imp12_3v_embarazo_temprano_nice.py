@@ -11,7 +11,8 @@ class NiceEarlyPregnancy(unittest.TestCase):
         content = MODULE.read_text(encoding='utf-8')
         section = content.split('## obstetric-emergencies\n', 1)[1].split('\n## ', 1)[0]
         bullets = [x for x in section.splitlines() if x.startswith('- ')]
-        cls.lines = bullets[-2:]
+        cls.lines = [x for x in bullets if x.startswith('- **3V-NG01 |') or x.startswith('- **3V-NG02 |')]
+        assert len(cls.lines) == 2
 
     def test_headers_and_section_end(self):
         for line, id in zip(self.lines, ('3V-NG01', '3V-NG02')):
