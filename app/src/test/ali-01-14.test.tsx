@@ -78,6 +78,12 @@ describe('ALI-01 a ALI-14 · isquemia aguda de extremidad',()=>{
   it('ALI-08 · la rama de trombocitopenia distingue argatrobán de bivalirudina',()=>{
     const b=sec.slice(sec.indexOf('4C-ALI12'),sec.indexOf('4C-ALI13'));
     expect(b).toContain('2 micrograms/kg/min');
+    // 29/12/2026, segunda lectura: la ficha imprime además una velocidad inicial reducida para el
+    // crítico, la cirugía cardíaca y la hepatopatía moderada, y un máximo y una duración máxima.
+    expect(b).toContain('reduced initial rate of 0.5 micrograms/kg/min');
+    expect(b).toContain('critically ill patients');
+    expect(b).toContain('maximum recommended rate is 10 micrograms/kg/min');
+    expect(b).toContain('14 days');
     expect(b).toContain('does not cover this branch');
     expect(b).toContain('not interchangeable');
   });

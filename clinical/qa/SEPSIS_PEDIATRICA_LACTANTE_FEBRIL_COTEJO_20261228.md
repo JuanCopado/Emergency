@@ -33,7 +33,7 @@ Ocho fármacos, 28/12/2026, un solo lector. Siete fichas técnicas con HTTP 200 
 | PS-01 | Ceftriaxona contraindicada hasta las 41 semanas de edad posmenstrual: una semana más que el criterio de 40 |
 | PS-02 | Contraindicada también en el término ≤28 días ictérico, hipoalbuminémico o acidótico, por encefalopatía bilirrubínica |
 | PS-03 | Tope impreso de 50 mg/kg/día en el neonato de 0 a 14 días; los 80 mg/kg del canon caen dentro del rango de 15 días a 12 años |
-| PS-04 | Cefotaxima con techo de 150 mg/kg/día, frente a los 200 que da una pauta de 50 mg/kg cada 6 h |
+| PS-04 | Cefotaxima: el 150 mg/kg/día **no es techo absoluto**, la ficha sube a 200 en riesgo vital; el límite real es el del prematuro (corregido en segunda lectura, 29/12/2026) |
 | PS-05 | Cefotaxima no más de 50 mg/kg/día en el prematuro |
 | PS-06 | Ampicilina inyectable sin ficha técnica publicada; prospecto desde 1 año en miligramos fijos |
 | PS-07 | Noradrenalina con pauta pediátrica impresa de 0,1 a 1 µg/kg/min |
@@ -63,3 +63,7 @@ Tres huecos: ampicilina sin ficha publicada, Ringer lactato sin dosis de bolo y 
 ## Pendiente
 
 Plan individual pediátrico con bloqueos focales (ningún cuadro grave pediátrico lo tiene); perfil portugués (INFARMED); segundo lector; resolución de las cuatro discrepancias por el propietario.
+
+## Corrección de la segunda lectura · 29/12/2026
+
+Al releer la ficha de cefotaxima desde la fuente se comprobó que el párrafo que imprime de 50 a 100 mg/kg al día, hasta 150, **continúa diciendo que en casos individuales, sobre todo en situaciones con riesgo vital, puede ser preciso subir la dosis diaria a 200 mg/kg**. Esa es exactamente la cifra que alcanza una pauta de 50 mg/kg cada 6 horas, y la sepsis sospechada es una de esas situaciones, de modo que la discrepancia declarada aquí el 28/12/2026 **no se sostiene tal como se escribió**. Lo que la ficha sí limita de forma absoluta es el prematuro, a no más de 50 mg/kg al día por su función renal inmadura, y ese sí es el límite que el canon y la guía deben registrar. Corregido en el canon, en la guía de la app y en la prueba PS-04, que ahora fija ambas cosas.

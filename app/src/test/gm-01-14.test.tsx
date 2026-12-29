@@ -107,6 +107,19 @@ describe('GM-01 a GM-14 · Guillain-Barré y crisis miasténica',()=>{
     expect(gm13).toContain('0.01 ml/kg/min is 0.6 ml/kg/h');
     expect(gm13).toContain('factor of 60');
     expect(gm13).toContain('hyperprolinaemia type I or II');
+    // 29/12/2026, segunda lectura: la ficha de Flebogamma imprime además un máximo, que faltaba
+    // mientras el de Privigen sí estaba, y que no se completa a ojo desde la escala del otro producto.
+    expect(gm13).toContain('printed maximum of 0.08 ml/kg/min');
+    expect(gm13).toContain('limited to 0.04 ml/kg/min in patients who have had adverse reactions');
+  });
+
+  it('GM-12b · la pauta de piridostigmina citada se declara como la del adulto',()=>{
+    // 29/12/2026, segunda lectura: la ficha imprime una pauta pediátrica distinta y muy inferior,
+    // de modo que la sección de adultos no puede dejar la cifra colgando de «adults and children».
+    const gm14=sec.slice(sec.indexOf('4B-GM14'));
+    expect(gm14).toContain('The regimen quoted here is the adult one');
+    expect(gm14).toContain('different paediatric regimen');
+    expect(gm14).toContain('no adult dose is carried across to a child');
   });
 
   it('GM-12 · falta piridostigmina parenteral y la ficha choca con el consenso',()=>{

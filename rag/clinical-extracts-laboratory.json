@@ -32,7 +32,7 @@
       "path": "clinical/modules/cardiovascular.md",
       "source_class": "project_clinical_synthesis",
       "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
-      "sha256": "ceea814f182589c9b768f97ff86ad6c09042c7b4752d5afc428f70534a3d7df7",
+      "sha256": "b575fdb7304424bb114bc23f2b9f305055161d21973ebb4c4da1fa28b9b59deb",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [
@@ -63,7 +63,7 @@
       "path": "clinical/modules/renal-metabolic.md",
       "source_class": "project_clinical_synthesis",
       "version": "git:630c08219ed74953b650e0bd023214f01ca8d5cc",
-      "sha256": "0ddbf27c05bc0c245504a40173026a059b2bbbd0fe92f76c3034f9d17a3ecd8e",
+      "sha256": "a4f65c628473b24eabc2e07e3b747f5c37e6b98ba68bc5cfd1ac358c8d3802e9",
       "copy_state": "current",
       "valid_through": "2026-12-04",
       "spans": [

@@ -51,13 +51,17 @@ describe('PS-01 a PS-14 · sepsis pediátrica y lactante febril',()=>{
     expect(sepsis).toContain('so the 80 mg/kg above sits inside the label');
   });
 
-  it('PS-04 · la cefotaxima imprime un techo de 150 mg/kg al día',async()=>{
+  it('PS-04 · la cefotaxima imprime 150 mg/kg al día, y 200 en riesgo vital',async()=>{
     const {container}=await open('pediatric-sepsis');
     const text=container.querySelector('[data-ps-discrepancy="cefotaxime-ceiling"]')!.textContent!;
     expect(text).toContain('hasta 150');
-    expect(text).toContain('llega a 200 mg/kg al día');
+    expect(text).toContain('subir a 200 mg/kg al día');
+    expect(text).toContain('corrige la anterior');
+    expect(text).toContain('el límite que hay que registrar es el del prematuro');
     expect(sepsis).toContain('**50--100 mg/kg daily, up to 150 mg/kg, in divided doses**');
-    expect(sepsis).toContain('above the cefotaxime label\'s 150 mg/kg ceiling');
+    expect(sepsis).toContain('rising to 200 mg/kg daily in individual life-threatening cases');
+    expect(sepsis).toContain('the 150 mg/kg is not an absolute ceiling');
+    expect(sepsis).toContain('the preterm limit, not a 150 mg/kg ceiling, is the product boundary to record');
   });
 
   it('PS-05 · en el prematuro la cefotaxima no excede 50 mg/kg al día',async()=>{
@@ -114,7 +118,7 @@ describe('PS-01 a PS-14 · sepsis pediátrica y lactante febril',()=>{
     const text=step(container,'hsv').textContent!;
     expect(text).toContain('20 mg/kg por vía intravenosa cada 8 horas durante 21 días');
     expect(text).toContain('no una indicación nueva de empezar aciclovir');
-    expect(infant).toContain('**20 mg/kg intravenously every 8 hours for 21 days in disseminated and CNS disease**');
+    expect(infant).toContain('**20 mg/kg intravenously every 8 hours for 21 days in disseminated and CNS disease, or for 14 days in disease limited to skin and mucous membranes**');
   });
 
   it('PS-11 · la hidrocortisona tiene un suelo pediátrico de 25 mg diarios',async()=>{
