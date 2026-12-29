@@ -6,8 +6,8 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2274,
-  "cited": 695,
+  "dose_statements": 2277,
+  "cited": 698,
   "pending_fields": 1579,
   "by_support": {
    "all_cited_in_bullet": 7,
@@ -1610,9 +1610,9 @@
    "module_id": "acute-severe-asthma",
    "registry_primary_source": "GINA2026 Strategy, acute-care Box9-6 p186 and treatmentpp185-188",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 4,
-   "cited": 0,
+   "bullets": 11,
+   "dose_statements": 6,
+   "cited": 2,
    "pending_evidence_fields": [
     "Use the GINA 2026 acute-care severity branches (Box 9-6): for severe presentation, salbutamol 6--10 puffs of 100 micrograms by pMDI/spacer, one puff at a time, or 5 mg nebulized; for moderate presentation, 4--6 puffs or ",
     "Add ipratropium with the initial salbutamol cycles in moderate/severe presentations: GINA 2026 Box 9-6 uses 4 puffs of 20 micrograms via spacer or 0.25 mg nebulized, up to three cycles 20--30 minutes apart. Reassess rath",
@@ -1625,9 +1625,9 @@
    "module_id": "copd-exacerbation",
    "registry_primary_source": "GOLD 2027 v1.1 (20 Nov 2026), chapter 4",
    "registry_status": "green",
-   "bullets": 9,
-   "dose_statements": 4,
-   "cited": 0,
+   "bullets": 10,
+   "dose_statements": 5,
+   "cited": 1,
    "pending_evidence_fields": [
     "Start a short-acting beta2-agonist with or without a short-acting anticholinergic. GOLD 2027 advises against routine high SABA doses: one nebulized dose hourly for 2--3 doses, or 1--2 puffs by pMDI/spacer hourly for 2--3",
     "Give prednisone/prednisolone 40 mg PO once daily for 5 days; no taper is usually needed for this short course unless the patient is chronically steroid-dependent or at risk of adrenal suppression. If oral therapy is impo",

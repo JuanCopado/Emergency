@@ -2209,6 +2209,60 @@
       "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=189",
       "Magnesio IV en pacientes seleccionados con mala respuesta. Dosis única y duración. No valida el ejemplo de preparación.",
       "Magnésio IV em doentes selecionados com resposta insuficiente. Dose única e duração. Não valida o exemplo de preparação."
+    ],
+    [
+      "fbbef980f31bc9",
+      "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+      "Ficha AEMPS, Ventolin 5 mg/ml solución para inhalación por nebulizador (CIMA 55147). Broncoespasmo: 2,5-5 mg diluidos o 10 ml sin diluir; tratamiento intermitente hasta 4 veces al día.",
+      "RCM AEMPS, Ventolin 5 mg/ml solução para inalação por nebulizador (CIMA 55147). Broncospasmo: 2,5-5 mg diluídos ou 10 ml sem diluir; tratamento intermitente até 4 vezes ao dia."
+    ],
+    [
+      "8d4f443e72077e",
+      "https://cima.aemps.es/cima/dochtml/ft/61185/FT_61185.html",
+      "Ficha AEMPS, Atrovent Monodosis 250 mcg/2 ml (CIMA 61185). Broncoespasmo de la enfermedad pulmonar obstructiva crónica, mayores de 12 años.",
+      "RCM AEMPS, Atrovent Monodose 250 mcg/2 ml (CIMA 61185). Broncospasmo da doença pulmonar obstrutiva crónica, maiores de 12 anos."
+    ],
+    [
+      "db3b672ea2a85b",
+      "https://cima.aemps.es/cima/dochtml/ft/61184/FT_61184.html",
+      "Ficha AEMPS, Atrovent Monodosis 500 mcg/2 ml (CIMA 61184). Un envase 3-4 veces al día; más de 2 mg diarios solo bajo supervisión médica.",
+      "RCM AEMPS, Atrovent Monodose 500 mcg/2 ml (CIMA 61184). Uma embalagem 3-4 vezes ao dia; mais de 2 mg diários apenas sob supervisão médica."
+    ],
+    [
+      "92c3de43049a94",
+      "https://cima.aemps.es/cima/dochtml/ft/57819/FT_57819.html",
+      "Ficha AEMPS, Dacortin 30 mg comprimidos (CIMA 57819). Asma bronquial; dosis inicial del adulto 20-90 mg al día, niños 0,5-2 mg/kg al día.",
+      "RCM AEMPS, Dacortin 30 mg comprimidos (CIMA 57819). Asma brônquica; dose inicial do adulto 20-90 mg por dia, crianças 0,5-2 mg/kg por dia."
+    ],
+    [
+      "1705852e543874",
+      "https://cima.aemps.es/cima/dochtml/ft/34023/FT_34023.html",
+      "Ficha AEMPS, Urbason 40 mg polvo y disolvente para solución inyectable (CIMA 34023). Exacerbación aguda de asma 30-90 mg al día; status asthmaticus 250-500 mg.",
+      "RCM AEMPS, Urbason 40 mg pó e solvente para solução injetável (CIMA 34023). Exacerbação aguda de asma 30-90 mg por dia; status asthmaticus 250-500 mg."
+    ],
+    [
+      "6e94f6b7ef071c",
+      "https://cima.aemps.es/cima/dochtml/ft/78350/FT_78350.html",
+      "Ficha AEMPS, Sulfato de Magnesio Altan 150 mg/ml (CIMA 78350). Indicaciones: torsade de pointes, hipomagnesemia, hipopotasemia asociada, nutrición parenteral y eclampsia; ninguna de asma.",
+      "RCM AEMPS, Sulfato de Magnésio Altan 150 mg/ml (CIMA 78350). Indicações: torsade de pointes, hipomagnesemia, hipocaliemia associada, nutrição parentérica e eclampsia; nenhuma de asma."
+    ],
+    [
+      "4242a2b8a08710",
+      "https://cima.aemps.es/cima/dochtml/ft/1891/FT_1891.html",
+      "Ficha AEMPS, Eufilina Venosa 200 mg solución inyectable (CIMA 1891). Aminofilina intravenosa autorizada y no comercializada en España.",
+      "RCM AEMPS, Eufilina Venosa 200 mg solução injetável (CIMA 1891). Aminofilina intravenosa autorizada e não comercializada em Espanha."
+    ],
+    [
+      "a18db08c86c248",
+      "https://cima.aemps.es/cima/dochtml/ft/63958/FT_63958.html",
+      "Ficha AEMPS, Symbicort Turbuhaler 160/4,5 microgramos (CIMA 63958). Mantenimiento y a demanda: no más de 6 inhalaciones de una vez, habitualmente no más de 8 al día, hasta 12 por tiempo limitado.",
+      "RCM AEMPS, Symbicort Turbuhaler 160/4,5 microgramas (CIMA 63958). Manutenção e em SOS: não mais de 6 inalações de uma vez, habitualmente não mais de 8 por dia, até 12 por tempo limitado."
+    ],
+    [
+      "e0027fc78a5aa5",
+      "https://cima.aemps.es/cima/dochtml/ft/67166/FT_67166.html",
+      "Ficha AEMPS, Conoxia gas medicinal comprimido (CIMA 67166). Objetivo impreso: PaO2 mayor de 60 mmHg o saturación arterial de al menos el 90 %; 0,5-2 litros por minuto en insuficiencia respiratoria crónica.",
+      "RCM AEMPS, Conoxia gás medicinal comprimido (CIMA 67166). Objetivo impresso: PaO2 superior a 60 mmHg ou saturação arterial de pelo menos 90 %; 0,5-2 litros por minuto na insuficiência respiratória crónica."
     ]
   ],
   "copd-exacerbation": [
@@ -2235,6 +2289,48 @@
       "https://publications.ersnet.org/lookup/pmid/28860265",
       "ERS/ATS. Ventilación no invasiva binivel en acidosis respiratoria aguda por exacerbación de EPOC.",
       "ERS/ATS. Ventilação não invasiva binível na acidose respiratória aguda por exacerbação de DPOC."
+    ],
+    [
+      "fbbef980f31bc9",
+      "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+      "Ficha AEMPS, Ventolin 5 mg/ml solución para inhalación por nebulizador (CIMA 55147). Broncoespasmo: 2,5-5 mg diluidos o 10 ml sin diluir; tratamiento intermitente hasta 4 veces al día.",
+      "RCM AEMPS, Ventolin 5 mg/ml solução para inalação por nebulizador (CIMA 55147). Broncospasmo: 2,5-5 mg diluídos ou 10 ml sem diluir; tratamento intermitente até 4 vezes ao dia."
+    ],
+    [
+      "8d4f443e72077e",
+      "https://cima.aemps.es/cima/dochtml/ft/61185/FT_61185.html",
+      "Ficha AEMPS, Atrovent Monodosis 250 mcg/2 ml (CIMA 61185). Broncoespasmo de la enfermedad pulmonar obstructiva crónica, mayores de 12 años.",
+      "RCM AEMPS, Atrovent Monodose 250 mcg/2 ml (CIMA 61185). Broncospasmo da doença pulmonar obstrutiva crónica, maiores de 12 anos."
+    ],
+    [
+      "db3b672ea2a85b",
+      "https://cima.aemps.es/cima/dochtml/ft/61184/FT_61184.html",
+      "Ficha AEMPS, Atrovent Monodosis 500 mcg/2 ml (CIMA 61184). Un envase 3-4 veces al día; más de 2 mg diarios solo bajo supervisión médica.",
+      "RCM AEMPS, Atrovent Monodose 500 mcg/2 ml (CIMA 61184). Uma embalagem 3-4 vezes ao dia; mais de 2 mg diários apenas sob supervisão médica."
+    ],
+    [
+      "92c3de43049a94",
+      "https://cima.aemps.es/cima/dochtml/ft/57819/FT_57819.html",
+      "Ficha AEMPS, Dacortin 30 mg comprimidos (CIMA 57819). Asma bronquial; dosis inicial del adulto 20-90 mg al día, niños 0,5-2 mg/kg al día.",
+      "RCM AEMPS, Dacortin 30 mg comprimidos (CIMA 57819). Asma brônquica; dose inicial do adulto 20-90 mg por dia, crianças 0,5-2 mg/kg por dia."
+    ],
+    [
+      "1705852e543874",
+      "https://cima.aemps.es/cima/dochtml/ft/34023/FT_34023.html",
+      "Ficha AEMPS, Urbason 40 mg polvo y disolvente para solución inyectable (CIMA 34023). Exacerbación aguda de asma 30-90 mg al día; status asthmaticus 250-500 mg.",
+      "RCM AEMPS, Urbason 40 mg pó e solvente para solução injetável (CIMA 34023). Exacerbação aguda de asma 30-90 mg por dia; status asthmaticus 250-500 mg."
+    ],
+    [
+      "4242a2b8a08710",
+      "https://cima.aemps.es/cima/dochtml/ft/1891/FT_1891.html",
+      "Ficha AEMPS, Eufilina Venosa 200 mg solución inyectable (CIMA 1891). Aminofilina intravenosa autorizada y no comercializada en España.",
+      "RCM AEMPS, Eufilina Venosa 200 mg solução injetável (CIMA 1891). Aminofilina intravenosa autorizada e não comercializada em Espanha."
+    ],
+    [
+      "e0027fc78a5aa5",
+      "https://cima.aemps.es/cima/dochtml/ft/67166/FT_67166.html",
+      "Ficha AEMPS, Conoxia gas medicinal comprimido (CIMA 67166). Objetivo impreso: PaO2 mayor de 60 mmHg o saturación arterial de al menos el 90 %; 0,5-2 litros por minuto en insuficiencia respiratoria crónica.",
+      "RCM AEMPS, Conoxia gás medicinal comprimido (CIMA 67166). Objetivo impresso: PaO2 superior a 60 mmHg ou saturação arterial de pelo menos 90 %; 0,5-2 litros por minuto na insuficiência respiratória crónica."
     ]
   ],
   "life-threatening-hemoptysis": [

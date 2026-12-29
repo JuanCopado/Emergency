@@ -7,6 +7,7 @@ import {PostpartumHaemorrhage} from './PostpartumHaemorrhage';
 import {PediatricCardiacArrest} from './PediatricCardiacArrest';
 import {AdultStatusEpilepticus} from './AdultStatusEpilepticus';
 import {AdultPotassiumEmergencies} from './AdultPotassiumEmergencies';
+import {AdultAsthmaCopd} from './AdultAsthmaCopd';
 import commonReview from './commonReview.json';
 import evidenceLinks from './evidenceLinks.json';
 import {Empiric,EmpiricReview} from './Empiric';
@@ -120,6 +121,7 @@ export function GuideReader({guide,lang,hideEnergy=false,planReference=false,pri
     {guide.id==='pediatric-cardiac-arrest'&&<PediatricCardiacArrest lang={lang}/>}
     {guide.id==='status-epilepticus'&&<AdultStatusEpilepticus lang={lang}/>}
     {guide.id==='potassium-emergencies'&&<AdultPotassiumEmergencies lang={lang}/>}
+    <AdultAsthmaCopd guide={guide.id} lang={lang}/>
     {precautions}
     {guide.id==='status-epilepticus' && <aside className="my-3 rounded-lg border-2 border-amber-600 p-3" data-testid="phenytoin-review">
       <strong>{pt?'Fenitoína IV em adultos · divergência de dose de carga':'Fenitoína IV en adultos · discrepancia en la dosis de carga'}</strong>
