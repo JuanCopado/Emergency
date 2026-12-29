@@ -60,7 +60,11 @@ const IMP12_DRAFTS: Record<string, string[]> = {
 const PARTIAL: Record<string, number> = {
   // 28/12/2026 (PCR-01 a PCR-11): the canonical section gained three Spanish product-information lines, so three more blocks
   // are reported as gaps in every drafted language until they are translated for all of them (the catalog keeps one block set).
-  'pediatric-cardiac-arrest': 40, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18, 'pediatric-sepsis': 11,
+  'pediatric-cardiac-arrest': 40, 'pediatric-arrhythmias': 25, 'pediatric-shock': 18,
+  // 28/12/2026 (PS-01 a PS-11): la sepsis pediátrica gana dos líneas de perfil español de producto, la de los
+  // antimicrobianos y la del soporte hemodinámico, que se declaran como dos huecos más en todos los idiomas con
+  // borrador mientras no se traduzcan en los trece a la vez.
+  'pediatric-sepsis': 13,
   'pediatric-major-trauma': 28, 'pediatric-emergency-medications': 24, 'pediatric-toxicology': 18, 'pediatric-burns': 25,
   'pediatric-acute-asthma': 21,
   // 28/12/2026 (SE-01 a SE-11): la sección canónica gana tres líneas de perfil español de producto, de modo que

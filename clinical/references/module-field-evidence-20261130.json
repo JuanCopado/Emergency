@@ -6,8 +6,8 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2277,
-  "cited": 698,
+  "dose_statements": 2280,
+  "cited": 701,
   "pending_fields": 1579,
   "by_support": {
    "all_cited_in_bullet": 7,
@@ -826,9 +826,9 @@
    "module_id": "pediatric-sepsis",
    "registry_primary_source": "Surviving Sepsis Campaign pediatric 2026 + NICE NG254 2025",
    "registry_status": "green",
-   "bullets": 27,
-   "dose_statements": 19,
-   "cited": 8,
+   "bullets": 29,
+   "dose_statements": 21,
+   "cited": 10,
    "pending_evidence_fields": [
     "Community-acquired sepsis, age >=28 days and <16 years: NICE uses ceftriaxone **80 mg/kg IV once daily, max 4 g**. In infants <3 months add Listeria-active coverage (for example ampicillin/amoxicillin). For children <50 ",
     "Newborn <28 days with community-acquired sepsis: NICE permits ceftriaxone **50 mg/kg once daily** only when corrected gestational age is >40 weeks and the infant is not receiving IV calcium; otherwise use cefotaxime **50",
@@ -1253,9 +1253,9 @@
    "module_id": "febrile-infant-0-90-days",
    "registry_primary_source": "CPS well-appearing febrile infants≤90days",
    "registry_status": "green",
-   "bullets": 21,
-   "dose_statements": 18,
-   "cited": 2,
+   "bullets": 22,
+   "dose_statements": 19,
+   "cited": 3,
    "pending_evidence_fields": [
     "Scope: infant ≤90 days with documented rectal temperature ≥38.0 °C at home or in care, or temperature <36.0 °C/ill appearance. This pathway is for a previously healthy, term, well-appearing infant only; prematurity, sign",
     "Selected CPS 2026 pathway, 0–28 days: obtain blood count/differential, inflammatory markers, blood culture, urinalysis and urine culture in all febrile infants. Hospital observation is required even when a validated stra",
