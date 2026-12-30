@@ -104,6 +104,7 @@ for (const entry of entries) {
     bundle: entry.bundle,
     sourcePath: 'clinical/' + entry.bundle,
     status,
+    lastChecked: evidence[entry.id].last_checked,
     format: classifyFormat(entry.id),
     sharedPreamble,
     sectionBody,

@@ -10,7 +10,7 @@ import { pediatricDisplay } from '../pediatrics/resultDisplay';
 import { displayNumber } from '../lib/displayDecimal';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
 import PediatricExport from '../pediatrics/PediatricExport';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { useTranslation } from 'react-i18next';
@@ -222,8 +222,18 @@ function Flag({ field, title, values, change }: { field: string; title: string; 
     <span>{title}</span></label>;
 }
 
+function ReviewedIndividualExport(props: ComponentProps<typeof PediatricExport>) {
+  const ui = useClinicalUi();
+  const [confirmed, setConfirmed] = useState(false);
+  return <>
+    <label className="block"><input type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} /> {ui("Confirmo haber revisado el resultado completo, sus límites y advertencias")}</label>
+    {confirmed && <PediatricExport {...props} />}
+  </>;
+}
+
 function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; initialValues?: Record<string, string> }) {
   const ui = useClinicalUi();
+  const displayCountry = useDisplayCountry();
   const numeric = useNumericEntries(`pediatric:${original.id}`);
   const units:Record<string,string>={age_months:"months",actual_weight_kg:"kg",ideal_weight_kg:"kg",adjusted_weight_kg:"kg",egfr_mL_min:"mL/min",selected_dose_per_kg:"mg/kg",selected_duration_days:"days",selected_volume_ml:"mL",concentration:"mg/mL"};
   const read=(field:string)=>field==='actual_weight_kg'&&fromEpisode.has(field)&&episodeWeight!==null?episodeWeight:numeric.entry(field,values[field]??"",units[field]??"");
@@ -244,7 +254,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
   });
   const regimen = displayedRegimen(original, values.mrsa_profile);
   const [response, setResponse] = useState<Calculation>();
-  const [calculation, setCalculation] = useState<Fields>();
+  const [calculation, setCalculation] = useState<{body: Fields; revision: number}>();
   const [error, setError] = useState('');
   const { i18n } = useTranslation();
   const failure = errorCopy[i18n.resolvedLanguage as keyof typeof errorCopy] ?? errorCopy.en;
@@ -334,7 +344,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       }, Object.fromEntries(["selected_dose_per_kg","selected_duration_days","selected_volume_ml","concentration"].map(field=>[field,read(field)])));
       setBusy(true);
       const result = await calculatePediatric(body);
-      if (revision.current === requestedRevision) { setCalculation(body); setResponse(result); }
+      if (revision.current === requestedRevision) { setCalculation({body, revision: requestedRevision}); setResponse(result); }
     } catch (e) {
       if (revision.current === requestedRevision) setError(e instanceof Error ? e.message : ui("Error de cálculo"));
     } finally {
@@ -453,7 +463,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
         : <WeightSimulation kg={parsePatientWeight(read("actual_weight_kg"))!} concentration={concentrationValue??undefined} pt={pt}/>)}
       {!byWeight && !response.blocked && response.result && response.export_report && calculation && <details className="border-t border-border pt-3">
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Exportar o imprimir")}</summary>
-        <PediatricExport report={response.export_report} calculation={calculation} result={response.result} />
+        <ReviewedIndividualExport key={JSON.stringify([calculation.revision, i18n.language, displayCountry])} report={response.export_report} calculation={calculation.body} result={response.result} />
       </details>}
     </section>}
   </div>;

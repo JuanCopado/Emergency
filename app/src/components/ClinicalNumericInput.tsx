@@ -106,7 +106,7 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, retainS
             emit(INVALID_EDIT);
           }
         }}
-        aria-invalid={accepted===null} aria-describedby={accepted===null?`${id}-invalid`:undefined}
+        aria-invalid={accepted===null} aria-describedby={[props['aria-describedby'], accepted===null ? `${id}-invalid` : undefined].filter(Boolean).join(' ') || undefined}
         onChange={event => {
           const digits = event.target.value;
           setFraction(digits);

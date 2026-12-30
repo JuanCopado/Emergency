@@ -5,6 +5,7 @@ export type CanonicalGuide = {
   title: string;
   bundle: string;
   sourcePath: string;
+  lastChecked?: string;
   status: 'green' | 'yellow' | 'red';
   format: 'algorithm' | 'guide' | 'procedure';
   sharedPreamble: string;

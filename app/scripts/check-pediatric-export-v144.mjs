@@ -40,6 +40,11 @@ await withClinicalApp(async({page,base})=>{
     const calculated=await (await response).json();assert.equal(calculated.blocked,false);
     const report=calculated.export_report;
     await page.getByText('Exportar o imprimir',{exact:true}).click();
+    assert.equal(await page.locator('.pediatric-print-sheet').count(),0);
+    assert.equal(await page.getByRole('button',{name:'Exportar JSON',exact:true}).count(),0);
+    const review = page.getByRole('checkbox',{name:/Confirmo haber revisado el resultado completo/});
+    assert.equal(await review.isChecked(),false);
+    await review.check();
     await page.getByText('Ver contenido íntegro de la exportación',{exact:true}).click();
     const expected=report.sections.map(expectedSpanish);
     const visible=await page.getByTestId('pediatric-export-content').innerText();
@@ -86,4 +91,4 @@ print(json.dumps(pages))
   await page.getByRole('button',{name:'Comprobar y calcular'}).click();await page.getByRole('alert').filter({hasText:'no matching'}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Exportar JSON'}).count(),0);
 });
-writeFileSync(new URL('../../clinical/qa/V1.44_PEDIATRIC_EXPORT_BROWSER_RESULTS.json',import.meta.url),JSON.stringify({cases:results,boundary_40kg:'blocked',clinical_status:'CLINICALLY_PENDING'},null,2)+'\n');
+writeFileSync(process.env.PEDIATRIC_EXPORT_QA_OUTPUT || new URL('../../clinical/qa/V1.44_PEDIATRIC_EXPORT_BROWSER_RESULTS.json',import.meta.url),JSON.stringify({cases:results,boundary_40kg:'blocked',clinical_status:'CLINICALLY_PENDING'},null,2)+'\n');
