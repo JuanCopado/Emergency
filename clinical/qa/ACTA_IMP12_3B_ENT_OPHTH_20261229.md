@@ -35,3 +35,15 @@ Alcance de redacción del paquete. Véanse también las seis decisiones original
 Pautas farmacológicas y gases médicos, incluidos oxígeno y heliox, diferidos. No se han verificado los derechos de reproducción de estas fuentes. El control histórico de la entrega del 29/12 cubría ENT/ORB, sin control equivalente de NG98. La adenda mantiene la ambigüedad sintáctica heredada en EN02 y la validación clínica humana pendiente; los dictámenes documentales no equivalen a autorización clínica.
 
 Según el registro #209 cotejado directamente, el Dr. Juan Copado aceptó literalmente «Si» el 29/12/2026 a las 22:29 para abrir una PR en borrador (registro #209, comentario 8208669053); no autorizó fusión ni dosis.
+
+## V2.4 · PR #454
+
+El control del borrador inicial detectó 6/6 errores sembrados. La copia real requirió revisión. Se preservan los dictámenes intermedios fuera del canon. La redacción de [V2.4](https://github.com/JuanCopado/Emergency/issues/209#issuecomment-8209943721) revisa EN02, EN03, EN09, EN10, EN11, EN13, OR03 y OR04. Las otras nueve líneas permanecen intactas.
+
+Antigravity examinó 19 imágenes y encontró concordancia documental alta en las 17 líneas, 0 discrepancias críticas, 0 mayores y 10 observaciones menores. El control independiente de V2.4 detectó 6/6 errores. Esta ronda no cubrió NG98 pp. 3, 11, 14 y 16–23 ni los documentos externos. Persisten los límites clínicos, de derechos y de alcance señalados arriba. EN11 menciona requisitos de los métodos de extracción, sin describir la técnica.
+
+SHA-256 de las 17 líneas en orden EN y OR, UTF-8 con LF final: `af4ce266541a87c5a995b1083942e47b2e1dceba0d132a2e2e0ba14ab55252d8`.
+
+[Decisión literal del propietario](https://github.com/JuanCopado/Emergency/issues/209#issuecomment-8209967230):
+
+> Sí, apruebo la redacción V2.4 para actualizar el borrador de PR454. Verifica la CI del nuevo SHA y preséntame la decisión de fusión. Sin fusionar ni desplegar.

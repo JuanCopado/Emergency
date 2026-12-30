@@ -6,8 +6,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 MODULE = ROOT / "clinical/modules/disposition-crosscutting.md"
 EXPECTED = {
-    "ent-emergencies": ("EN", 13, "5c7f7b48cb9800f096ebd740aed536471832b820dd4f4df707d5caecaf281835"),
-    "ophthalmology-emergencies": ("OR", 4, "a189c67a7ff12bc1b87c3313a0cc89c54f481c10ef94cbd9a1f3771fa5bd8ba0"),
+    "ent-emergencies": ("EN", 13, "dca1c3ac2312ef5d3493413f0313e1002d7a8b9049d0ede63c723f37af9d4cca"),
+    "ophthalmology-emergencies": ("OR", 4, "da4b55c6e332289ea5dd0450a228928b08d63ae497c00c96aa4234e8f72de222"),
 }
 DOSE = re.compile(r"\d\s*(?:mg|g|mcg|µg|μg|ml|units|iu)\b|\d\s*/\s*kg\b", re.I)
 

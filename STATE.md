@@ -5,7 +5,7 @@ Registro de evidencia: 132 módulos, 130 GREEN / 2 YELLOW (`clinical-image-inter
 
 ## IMP-12 · canon por lotes
 
-- El lote IMP-12 3B de ORL y oftalmología queda preparado para PR en borrador, sin dosis y con estado CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
+- El lote IMP-12 3B de ORL y oftalmología incorpora la V2.4 en el borrador #454, sin dosis y con estado CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE.
 - **En el tronco:** 2A, 2B, 2C, 2D, 2E (#296), 2F (#290, #297), 2H (#291), 2K (#294), 2L oxigenoterapia (#295), 2N (#292), 2O compresión medular y cola de caballo (#298 y segunda tanda), 2P fallo hepático, abstinencia alcohólica y alteración de conciencia, primera tanda (#303).
 - **2I vasoactivos y antihipertensivos IV, 2J arritmias, parada y dispositivos:** canon fusionado (#312, `f8a5738f`); auditado en imagen y corregido (`clinical/qa/IMP12_2IJ_AUDITORIA_20261222.md`); las 16 correcciones, confirmadas en lectura independiente (4 rehechas y releídas); D1–D7 aplicadas (#333) y dos aclaraciones de milrinona y levosimendán (`clinical/qa/IMP12_2I_D1D7_20261222.md`); bloqueo de adrenalina 40 µg/mL retirado por decisión del propietario, en PR aparte (`clinical/qa/IMP12_2I_ADRENALINA_40_20261223.md`).
 - **2P (fallo hepático), 2Q y 2R, segunda tanda:** incorporada con esta entrega, tras auditoría. Siguen fuera las filas de un solo lector y las de hiperpotasemia (Lote 1, cerrado).
