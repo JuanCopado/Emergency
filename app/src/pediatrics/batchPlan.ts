@@ -1,3 +1,4 @@
+import { completeResult, validSafety } from './calculationGuard';
 import {clinicalNumber,type NumericEntry} from '../lib/clinicalNumber';
 import { parsePatientWeight } from '../lib/patientWeight';
 import { carePathway, pathwaySelectionError, sequentialPair } from './conditionPlans';
@@ -325,30 +326,7 @@ export function verifiedPresentation(row: RequestLine) {
   return { concentration, label };
 }
 
-const responseStates = new Set(['BLOCKED', 'REVIEW_REQUIRED', 'OK_WITH_CAUTIONS', 'OK']);
-const alertSeverities = new Set(['STOP', 'ALERT', 'CAUTION', 'INFO']);
-
-export function completeResult(result: Fields | undefined, regimen: Regimen) {
-  if (result?.regimen_id !== regimen.id || result.status !== 'calculated') return false;
-  if (regimen.dose_model === 'topical') return typeof result.instructions === 'string' && result.instructions.trim() !== '';
-  const positive = (value: unknown) => typeof value === 'number' && Number.isFinite(value) && value > 0;
-  const matchedBand = (band: unknown) => !!band && typeof band === 'object' && !Array.isArray(band) &&
-    Array.isArray(regimen.bands) && regimen.bands.some(candidate => candidate && typeof candidate === 'object' &&
-      !Array.isArray(candidate) && Object.keys(candidate).length === Object.keys(band).length &&
-      Object.entries(candidate).every(([key, value]) => JSON.stringify(value) === JSON.stringify((band as Fields)[key])));
-  if (regimen.dose_model === 'device') return matchedBand(result.device);
-  if (regimen.dose_model === 'sachet_schedule') return matchedBand(result.matched_band) &&
-    (positive(result.sachets_per_day) || (Array.isArray(result.sachet_schedule) && result.sachet_schedule.length > 0));
-  if (regimen.dose_model === 'fixed_volume_band') {
-    const volume = result.volume_per_dose;
-    return matchedBand(result.matched_band) && !!volume && typeof volume === 'object' && !Array.isArray(volume) && positive(volume.exact_ml);
-  }
-  if (regimen.dose_model === 'volume_ml_per_kg_course') return positive(result.total_rehydration_ml) &&
-    positive(result.administration_hours) && positive(result.target_ml_per_hour);
-  if (regimen.dose_model === 'fixed_schedule' || regimen.dose_model === 'schedule_by_day') return Array.isArray(result.schedule) && result.schedule.length > 0 && result.schedule.every(phase => phase &&
-      typeof phase === 'object' && !Array.isArray(phase) && positive(phase.dose_mg) && positive(phase.total_phase_doses));
-  return ['mg_per_kg_per_dose', 'fixed_dose', 'fixed_age_band', 'fixed_weight_band'].includes(String(regimen.dose_model)) && positive(result.dose_mg);
-}
+export { completeResult };
 
 async function timedCalculation(line: RequestLine, signal: AbortSignal, timeoutMs: number) {
   const controller = new AbortController();
@@ -379,11 +357,7 @@ export async function calculatePlan(lines: RequestLine[], signal: AbortSignal, t
   return Promise.all(lines.map(async line => {
     try {
       const response = await timedCalculation(line, signal, timeoutMs);
-      if (!response || typeof response.blocked !== 'boolean' ||
-          !responseStates.has(response.safety?.prescription_status) || !Array.isArray(response.safety?.alerts) ||
-          !response.safety.alerts.every(alert => alert && alertSeverities.has(alert.severity) &&
-            typeof alert.message === 'string' && typeof alert.action === 'string') ||
-          (!response.blocked && !completeResult(response.result, line.regimen)))
+      if (!response.blocked && !completeResult(response.result, line.regimen))
         throw new Error('Respuesta del cálculo incompleta o de otra pauta.');
       return { ...line, response };
     } catch (error) {
@@ -393,7 +367,8 @@ export async function calculatePlan(lines: RequestLine[], signal: AbortSignal, t
 }
 
 export function rowCalculated(row: PlanResult) {
-  return row.response?.blocked === false && row.response.safety.prescription_status !== 'BLOCKED' &&
+  return row.response?.blocked === false && validSafety(row.response.safety) &&
+    completeResult(row.response.result, row.regimen) && row.response.safety.prescription_status !== 'BLOCKED' &&
     !row.response.safety.alerts.some(alert => alert.severity === 'STOP');
 }
 
@@ -417,5 +392,5 @@ export function sameCalculations(first: PlanResult[], second: PlanResult[]) {
   const signature = (rows: PlanResult[]) => JSON.stringify(rows.map(row => ({
     id: row.regimen.id, result: row.response?.result, safety: row.response?.safety,
   })));
-  return planReviewable(second) && signature(first) === signature(second);
+  return planReviewable(first) && planReviewable(second) && signature(first) === signature(second);
 }

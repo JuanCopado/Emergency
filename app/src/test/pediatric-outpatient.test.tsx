@@ -123,7 +123,7 @@ it('picks a regimen in one tap, shows it in the selected language and restores t
 it('asks only age for the salbutamol discharge reliever and keeps the safety gates', async () => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer({ blocked: false,
     safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] },
-    result: { matched_band: { max_age_months: 71, device: '100 microgram/puff pMDI + spacer', puffs: 6 } } }));
+    result: { regimen_id: 'salbutamol-asthma-discharge-rch', status: 'calculated', device: { max_age_months: 71, device: '100 microgram/puff pMDI + spacer', puffs: 6 } } }));
   await mount('salbutamol-asthma-discharge-rch');
   expect(screen.getByLabelText('Edad (meses)')).toBeInTheDocument();
   expect(screen.queryByLabelText('Peso real (kg)')).not.toBeInTheDocument();
@@ -151,7 +151,7 @@ it('renders canonical dose, ideal weight, limits, administration and the unconfi
 it('submits stable IDs and explicit data to the canonical backend and shows computed course', async () => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer({ blocked: false,
     safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] },
-    result: { dose_mg: 525, volume_per_dose: { exact_ml: 21.875 }, total_doses: 8, estimated_total_course_ml: 175 } }));
+    result: { regimen_id: paracetamol, status: 'calculated', dose_mg: 525, volume_per_dose: { exact_ml: 21.875 }, total_doses: 8, estimated_total_course_ml: 175 } }));
   await mount(paracetamol);
   enter('Edad (meses)', '120'); enter('Peso real (kg)', '55'); enter('Peso ideal (kg)', '35');
   tick('home analgesia antipyresis appropriate');
@@ -220,7 +220,7 @@ it('discards an obsolete calculation after any patient edit', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Comprobar y calcular' }));
   await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
   enter('Peso ideal (kg)', '25');
-  await act(async () => finish(answer({ blocked: false, safety: { prescription_status: 'OK', alerts: [] }, result: { dose_mg: 525 } })));
+  await act(async () => finish(answer({ blocked: false, safety: { prescription_status: 'OK', alerts: [] }, result: { regimen_id: paracetamol, status: 'calculated', dose_mg: 525 } })));
   expect(screen.queryByRole('region', { name: 'Resultado pediátrico' })).not.toBeInTheDocument();
 });
 

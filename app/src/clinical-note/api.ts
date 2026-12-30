@@ -1,3 +1,4 @@
+import { verifiedExport } from '../lib/verifiedExport';
 import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticFlow, TestReportReference, TestCalculatorId, TestCalculationCandidate, ReviewedTestValues, ReviewedTestResult } from './types';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
@@ -108,11 +109,34 @@ export async function acceptClinicalUpload(
 // HC-EXPORT-SERVER (Work retest C1): the server attests the reviewed history text, its version/hash and the exact text
 // appended after it; export refuses any other text.
 export async function attestHistoryReview(body:{reviewed_text:string;version:string;hash:string;report:string}){
-  return postJson<{attestation:string}>('/api/clinical-note/history-review/attest',body);
+  const result=await postJson<unknown>('/api/clinical-note/history-review/attest',body);
+  // The server verifies the binding. Never use a malformed reply to enable export.
+  if(!reviewObject(result)||Object.keys(result).length!==1||
+     typeof result.attestation!=='string'||!/^[0-9a-f]{64}$/.test(result.attestation)){
+    throw new Error('Invalid backend response');
+  }
+  return {attestation:result.attestation};
+}
+
+function reviewObject(value:unknown):value is Record<string,unknown>{
+  return value!==null&&typeof value==='object'&&!Array.isArray(value);
+}
+
+function validFinding(value:unknown):value is {severity:string;code:string;message:string}{
+  return reviewObject(value)&&
+    (value.severity==='STOP'||value.severity==='ALERT'||value.severity==='CAUTION')&&
+    typeof value.code==='string'&&value.code.trim().length>0&&
+    typeof value.message==='string'&&value.message.trim().length>0;
 }
 
 export async function preflightClinicalNote(note:ClinicalNotePayload){
-  return postJson<{blocked:boolean;findings:{severity:string;code:string;message:string}[]}>('/api/clinical-note/preflight',{note});
+  const result=await postJson<unknown>('/api/clinical-note/preflight',{note});
+  if(!reviewObject(result)||Object.keys(result).length!==2||typeof result.blocked!=='boolean'||
+     !Array.isArray(result.findings)||!result.findings.every(validFinding)||
+     result.blocked!==result.findings.some(finding=>finding.severity==='STOP')){
+    throw new Error('Invalid backend response');
+  }
+  return {blocked:result.blocked,findings:result.findings};
 }
 
 export async function analyzeClinicalNote(note:ClinicalNotePayload){
@@ -152,13 +176,6 @@ export async function calculateReviewedTest(note:ClinicalNotePayload,candidate:T
     '/api/clinical-note/therapy/tests/calculate',{note,candidate,review});
 }
 
-function base64ToBlob(content:string,mime:string){
-  const binary=atob(content);
-  const bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
-  return new Blob([bytes],{type:mime});
-}
-
 export type DischargeTemplate={template_id:string;label:string;module_ids:string[];suggested:boolean;excluded_line_ids:string[];
   lines:{line_id:string;field:'instructions'|'follow_up'|'warning_signs';text:string;evidence_path:string}[]};
 export async function getDischargeTemplates(language:'es'|'en'|'pt'|'zh',moduleId:string|null){
@@ -170,8 +187,9 @@ export type PlanCourseTransfer = { field:keyof TherapeuticSections; source_text:
 export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full',planCourseTransfer?:PlanCourseTransfer){
   const body={note,format,...(document==='full'?{}:{document}),
     ...(planCourseTransfer&&(document==='full'||document==='professional')&&format!=='json'?{plan_course_transfer:planCourseTransfer}:{})};
-  const result=await postJson<{filename:string;mime_type:string;content_base64:string}>('/api/clinical-note/export',body);
-  return {filename:result.filename,blob:base64ToBlob(result.content_base64,result.mime_type)};
+  const raw=JSON.stringify(body);
+  const result=await postJson<unknown>('/api/clinical-note/export',body);
+  return verifiedExport(raw,result,format,document==='full'?'clinical-note':'clinical-note-'+document);
 }
 
 export function downloadBlob(filename:string,blob:Blob){

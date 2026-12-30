@@ -13,6 +13,9 @@ Safety properties:
 """
 
 import ssl
+import io
+import zipfile
+from xml.etree import ElementTree
 import html
 import argparse
 import base64
@@ -555,6 +558,28 @@ _PAYLOAD_ROUTES = {
 }
 
 
+def _check_generated_word(content):
+    # Only locally generated files. Validate the archive and the main document before binding it.
+    with zipfile.ZipFile(io.BytesIO(base64.b64decode(content, validate=True))) as archive:
+        if archive.testzip() is not None:
+            raise ValueError("invalid generated document")
+        root = ElementTree.fromstring(archive.read("word/document.xml"))
+        if root.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}body") is None:
+            raise ValueError("invalid generated document")
+
+
+def _bind_export(path, raw, status, body):
+    """Bind the exact HTTP request to its file without modifying the document."""
+    if status == HTTPStatus.OK and path in ("/api/clinical-note/export", "/api/pediatric-outpatient/export"):
+        if body["filename"].endswith(".docx"):
+            _check_generated_word(body["content_base64"])
+        digest = hashlib.sha256(raw)
+        digest.update(b"\0")
+        digest.update(body["content_base64"].encode("ascii"))
+        return {**body, "export_sha256": digest.hexdigest()}
+    return body
+
+
 def dispatch(path, payload):
     if not isinstance(payload, dict):
         raise ValueError("request payload must be an object")
@@ -752,7 +777,7 @@ class ClinicalNoteHandler(DeadlineRequestHandler):
             if not isinstance(payload, dict):
                 raise ValueError("request body must be a JSON object")
             status, body = dispatch(self.path, payload)
-            self._send(status, body)
+            self._send(status, _bind_export(self.path, raw, status, body))
         except RequestRejection as exc:
             self._send(exc.status, {"error": str(exc)})
         except (TimeoutError, ConnectionError):

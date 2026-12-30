@@ -261,7 +261,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
     revision.current += 1;
     setValues((old) => ({ ...old, ...(field==='concentration'||field==='mrsa_profile'?{product_verified:'',external_verified:''}:{}), [field]: value }));
     setFromEpisode((old) => { if (!old.has(field)) return old; const next = new Set(old); next.delete(field); return next; });
-    setResponse(undefined); setError(''); setBusy(false);
+    setResponse(undefined); setCalculation(undefined); setError(''); setBusy(false);
   };
   const bands = Array.isArray(regimen.bands) ? regimen.bands as Fields[] : [];
   const basis = regimen.weight_basis;
@@ -298,13 +298,13 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       for (const g of redFlags) if (checked) { if (next[g.field] !== 'yes') next[g.field] = 'no'; } else if (next[g.field] === 'no') delete next[g.field];
       return next;
     });
-    setResponse(undefined); setError(''); setBusy(false);
+    setResponse(undefined); setCalculation(undefined); setError(''); setBusy(false);
   };
   const noneKnown = (field: 'allergies' | 'active_medications') => values[`${field}_reviewed`] === 'yes' && !(values[field] || '').trim();
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     const requestedRevision = ++revision.current;
-    setResponse(undefined); setError('');
+    setResponse(undefined); setCalculation(undefined); setError('');
     try {
       const patient: Fields = {};
       for (const field of numericFields) if (values[field]?.trim()) {

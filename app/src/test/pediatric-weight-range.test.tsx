@@ -25,7 +25,7 @@ for (const field of ['Peso real (kg)', 'Peso ideal (kg)']) {
 
   it.each(['1', '18.25', '180'])(`passes ${field}=%s unchanged`, async (value) => {
     const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer({ blocked: false,
-      result: { dosing_weight_kg: Number(value) }, safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] } }));
+      result: { regimen_id: 'paracetamol-pain-fever-home', status: 'calculated', dose_mg: 1, dosing_weight_kg: Number(value) }, safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] } }));
     await mount();
     enter('Edad (meses)', '120'); enter('Peso real (kg)', '55'); enter('Peso ideal (kg)', '35');
     fireEvent.click(screen.getByLabelText('home analgesia antipyresis appropriate'));
@@ -51,7 +51,7 @@ it('keeps absent required weight absent and displays the backend STOP without a 
 
 it('does not invent or require weight for a non-weight regimen', async () => {
   const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer({ blocked: false,
-    result: { dose_mg: 400 }, safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] } }));
+    result: { regimen_id: 'albendazole-ascariasis-ge2y', status: 'calculated', dose_mg: 400 }, safety: { prescription_status: 'REVIEW_REQUIRED', alerts: [] } }));
   await mount('albendazole-ascariasis-ge2y');
   enter('Edad (meses)', '84'); submit();
   await screen.findByRole('region', { name: 'Resultado pediátrico' });

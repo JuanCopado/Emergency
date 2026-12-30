@@ -1,3 +1,4 @@
+import {syntheticExport,sampleSize} from './syntheticExport';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -168,7 +169,7 @@ describe('Synthetic note export and privacy contracts', () => {
       requests.push({ path, body: JSON.parse(String(init?.body)) as Record<string, unknown> });
       if (path.endsWith('/preflight')) return response({ blocked: false, findings: [] });
       expect(path).toMatch(/\/api\/clinical-note\/export$/);
-      return response({ filename: `synthetic.${format}`, mime_type: mime, content_base64: btoa('SYNTHETIC') });
+      return response(await syntheticExport(String(init?.body)));
     });
     const download = vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
     const user = userEvent.setup();
@@ -225,9 +226,9 @@ describe('Synthetic note export and privacy contracts', () => {
       clinician_validation: { reviewed: true, reviewer_role: 'treating_clinician' },
       privacy: { direct_identifiers_removed: true, export_allowed: true },
     });
-    expect(download.mock.calls[0]?.[0]).toBe(`synthetic.${format}`);
+    expect(download.mock.calls[0]?.[0]).toBe('clinical-note.'+format);
     expect(download.mock.calls[0]?.[1].type).toBe(mime);
-    expect(download.mock.calls[0]?.[1].size).toBe(9);
+    expect(download.mock.calls[0]?.[1].size).toBe(sampleSize(format));
     await user.click(screen.getByRole('button', { name: 'História' }));
     change('Motivo de consulta', 'Cenário sintético alterado');
     await user.click(screen.getByRole('button', { name: 'Exportar' }));
@@ -248,7 +249,7 @@ describe('Synthetic note export and privacy contracts', () => {
       requests.push({ path, body: JSON.parse(String(init?.body)) as Record<string, unknown> });
       if (path === '/api/clinical-note/preflight') return response({ blocked: false, findings: [] });
       expect(path).toBe('/api/clinical-note/export');
-      return response({ filename: `synthetic.${format}`, mime_type: mime, content_base64: btoa('SYNTHETIC') });
+      return response(await syntheticExport(String(init?.body)));
     });
     const download = vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
     const user = userEvent.setup();
@@ -279,7 +280,7 @@ describe('Synthetic note export and privacy contracts', () => {
       { path: '/api/clinical-note/preflight', body: { note } },
       { path: '/api/clinical-note/export', body: { note, format, document } },
     ]);
-    expect(download.mock.calls[0]?.[0]).toBe(`synthetic.${format}`);
+    expect(download.mock.calls[0]?.[0]).toBe('clinical-note-'+document+'.'+format);
     expect(download.mock.calls[0]?.[1].type).toBe(mime);
   });
 

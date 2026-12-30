@@ -412,16 +412,21 @@ function ClinicalNoteEditor(){
  // later edit changes the request and needs a new attestation, which is only requested in this same reviewed state.
  const hcAttestKey=hcReportCurrent&&hcReport&&!hcAddendumPending&&hcAddendumConflicts.length===0&&hcReconOpen===0
    ?JSON.stringify({reviewed_text:hcReport.text,version:hcReport.version,hash:hcReport.hash,report:discharge.report}):null;
- const [hcAttestation,setHcAttestation]=useState<{key:string;token:string}|null>(null);
+ // A → B → A still requires a fresh server reply, even for identical report text.
+ const hcRequest=useMemo(()=>hcAttestKey?{key:hcAttestKey}:null,[hcAttestKey]);
+ const [hcAttestation,setHcAttestation]=useState<{request:{key:string};token:string|null}|null>(null);
  useEffect(()=>{
-   if(!hcAttestKey) return;
+   if(!hcRequest) return;
    let current=true;
-   attestHistoryReview(JSON.parse(hcAttestKey)).then(result=>{
-     if(current&&active.current&&typeof result?.attestation==='string') setHcAttestation({key:hcAttestKey,token:result.attestation});
-   }).catch(()=>{});
+   attestHistoryReview(JSON.parse(hcRequest.key)).then(result=>{
+     if(current&&active.current) setHcAttestation({request:hcRequest,token:result.attestation});
+   }).catch(()=>{
+     if(current&&active.current) setHcAttestation({request:hcRequest,token:null});
+   });
    return()=>{current=false;};
- },[hcAttestKey]);
- const hcAttestationToken=hcAttestation&&hcAttestation.key===hcAttestKey?hcAttestation.token:null;
+ },[hcRequest]);
+ const currentAttestation=hcAttestation?.request===hcRequest?hcAttestation:null;
+ const hcAttestationToken=currentAttestation?.token??null;
  const baseExportBlocked=hcReconOpen>0||Boolean(hcReportStale)||Boolean(hcAddendumPending)||hcAddendumConflicts.length>0||numericStop||privacyStop||!privacyAck||!clinicianReviewed||pending>0||busy||assessmentLanguageChanged||Boolean(hcAttestKey&&!hcAttestationToken);
  const weightNumber=parsePatientWeight(noteEntry('therapyWeight',therapyWeight,'kg'));
  const therapyWeightInvalid=Boolean(therapyWeight.trim())&&(weightNumber===null||weightNumber<=0);
@@ -1321,6 +1326,7 @@ function ClinicalNoteEditor(){
 
    {numericStop&&<p role="alert" className="text-danger">{ui('{{label}}: introduce un número finito con punto decimal.', {label:ui('Idade')})}</p>}
    {privacyStop&&<div role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm font-semibold text-danger">{ui("STOP: possível identificador direto no texto. Remova-o antes de análise/exportação.")}</div>}
+   {currentAttestation?.token===null&&<div role="alert" data-testid="hc-attestation-error" className="rounded-xl border border-danger bg-surface p-4 text-sm text-danger">{ui("Exportação bloqueada pelo backend.")}</div>}
    {apiError&&<div ref={errorElement} tabIndex={-1} role="alert" className="rounded-xl border border-danger bg-surface p-4 text-sm text-danger">{apiError}</div>}
 
    <nav ref={tabsNav} className="overflow-x-auto" aria-label={ui("Secções da nota")}><div className="flex min-w-max gap-1 rounded-xl border border-border bg-surface p-1">

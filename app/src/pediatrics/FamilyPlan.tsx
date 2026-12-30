@@ -588,6 +588,8 @@ export default function FamilyPlan({ Summary, Details, translate }: {
       }
     } catch (error) {
       if (revision.current === token) {
+        setResult([]);
+        setPrepared(false);
         setApproved(false);
         setReview(false);
         setError(error instanceof Error ? error.message : ui('No se pudo calcular el plan.'));
