@@ -8,7 +8,7 @@ CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false
 
 ## Delimitación
 
-Rama de revisión basada en 5ba132d4. Los cambios de estado y las referencias comparten manifiesto, por lo que se presentan en una rama con dos commits. Sin alta de módulos ni modificación del registro clínico. El catálogo conserva 132 guías. Los únicos cambios de los siete registros de la proyección son adiciones a su cuerpo. No se han modificado dosis, fórmulas, reglas de ejecución ni traducciones. No implica que el visor pueda abrir referencias relativas en todas las plataformas.
+Rama de revisión basada en 5ba132d4. Los cambios de estado y las referencias comparten manifiesto, por lo que se presentan en una rama con commits separados. Sin alta de módulos ni modificación del registro clínico. El catálogo conserva 132 guías. Los únicos cambios de los siete registros de la proyección son adiciones a su cuerpo. No se han modificado dosis, fórmulas, reglas de ejecución ni traducciones. Los enlaces de 4A apuntan al anexo versionado en 54d022c9. El visor solo activa enlaces HTTPS. El acceso requiere conexión y permisos sobre el repositorio.
 
 - 13. [OIEA V2](../references/imp12-4a-equipment-qc.md) como referencia única de equipo enlazada desde las dos secciones de radiografía. Las 222 imágenes figuran en la segunda lectura, la primera fue focal y la auditoría utilizó 15. La discrepancia entre figuras 31 y 57 no se resuelve. Huella de la copia LF 0a42923816c047211dfca6581cc5584530dbc68525e858c6b1696c8835614f1e.
 - 16. 3Z D235 y D236, técnica de adquisición y revisión. Se mantiene la distinción entre estudio completo y capturas. El encabezamiento IV de D235 se comprobó aparte en la imagen de p. 2.
