@@ -205,7 +205,21 @@ it.each([
   const field = query('#pediatric-input [data-field="egfr_mL_min"]');
   expect(field).toHaveAccessibleName('Filtrado renal (mL/min)');
   fireEvent.change(field, { target: { value: '60' } });
+  const api = vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+    Response.json({ error: 'synthetic request capture' }, { status: 422 }));
+  async function checkPayload(included: boolean) {
+    api.mockClear();
+    await act(async () => { fireEvent.submit(query('#pediatric-input')); });
+    expect(api).toHaveBeenCalledTimes(1);
+    const body = String(api.mock.calls[0]?.[1]?.body);
+    expect(body.match(/"egfr_mL_min"\s*:/g) ?? []).toHaveLength(included ? 1 : 0);
+    const { patient } = JSON.parse(body);
+    if (included) expect(patient.egfr_mL_min).toMatchObject({ whole: '60', fraction: '', unit: 'mL/min' });
+    else expect(patient).not.toHaveProperty('egfr_mL_min');
+  }
+  await checkPayload(true);
   fireEvent.click(flag);
   expect(fields()).toHaveLength(required ? 1 : 0);
   if (required) expect(fields()[0]).toHaveValue('60');
+  await checkPayload(required);
 });
