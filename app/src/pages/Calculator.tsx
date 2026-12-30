@@ -15,7 +15,7 @@ import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { groupCautions, GROUPS_BEFORE_INPUTS, type GroupedCautions } from '../lib/cautionGroups';
-import { displayValue } from '../lib/displayDecimal';
+import { computedMagnitude, displayValue } from '../lib/displayDecimal';
 import { numericInputReason } from '../lib/inputReason';
 import { infusionLabel, prepLabel } from '../lib/prepLabel';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -50,6 +50,11 @@ function compatibleDoseUnits(drug: Drug, conc: Concentration): DoseUnit[] {
 function initialDose(drug: Drug): string {
   const v = drug.dosing.start?.min ?? drug.dosing.range?.min ?? drug.workedExamples[0]?.dose;
   return v !== undefined && v !== null ? String(v) : '';
+}
+
+// Never present a positive result as zero. Do not change the pump rounding or arithmetic.
+function positiveDisplay(value: number, formatted: string, locale: string) {
+  return value > 0 && /^0([.,]0+)?$/.test(formatted) ? displayValue(computedMagnitude(value), locale) : formatted;
 }
 
 export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string; dose?: string }; embedded?: boolean } = {}) {
@@ -346,7 +351,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     const typed = (value: number | null) => displayValue(Number(value), f.locale);
     const doseLine = `${typed(doseNum)} ${f.unit(effectiveDoseUnit)}`;
     let result: { label: string; value: string; exact: string | null } | null = null;
-    if (ready && forward?.status === 'ok') result = { label: t('calc.pumpRate'), value: `${f.rate(forward.mlPerHourDisplay)} mL/h`, exact: `${f.num(forward.mlPerHour, 4)} mL/h` };
+    if (ready && forward?.status === 'ok') result = { label: t('calc.pumpRate'), value: `${positiveDisplay(forward.mlPerHour, f.rate(forward.mlPerHourDisplay), f.locale)} mL/h`, exact: `${positiveDisplay(forward.mlPerHour, f.num(forward.mlPerHour, 4), f.locale)} mL/h` };
     if (ready && reverse?.status === 'ok') result = { label: t('calc.deliveredDose'), value: `${f.num(reverse.dose, 3)} ${f.unit(effectiveDoseUnit)}`, exact: null };
     const rows: PrintRow[] = [
       { label: t('calc.preparation'), value: preparation ? prepLabel(preparation.label, ui) : t('calc.custom') },
@@ -611,12 +616,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     <p className="section-title">{t('calc.pumpRate')}</p>
                     <p dir="ltr" className="mt-1 flex items-baseline gap-2 rtl:justify-end">
                       <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="rate-display">
-                        {f.rate(forward.mlPerHourDisplay)}
+                        {positiveDisplay(forward.mlPerHour, f.rate(forward.mlPerHourDisplay), f.locale)}
                       </span>
                       <span className="text-xl font-bold text-primary">mL/h</span>
                     </p>
                     <p className="num mt-1 text-sm text-muted">
-                      {t('calc.exact')}: <bdi dir="ltr">{f.num(forward.mlPerHour, 4)} mL/h · {f.num(Number(doseNum), 4)} {f.unit(effectiveDoseUnit)}
+                      {t('calc.exact')}: <bdi dir="ltr">{positiveDisplay(forward.mlPerHour, f.num(forward.mlPerHour, 4), f.locale)} mL/h · {positiveDisplay(Number(doseNum), f.num(Number(doseNum), 4), f.locale)} {f.unit(effectiveDoseUnit)}
                       {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}</bdi>
                     </p>
                   </div>
@@ -828,7 +833,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       return (
                         <tr key={r.dose} className={`border-t border-border ${current ? 'bg-primary/10 font-bold text-primary' : ''}`} aria-current={current ? 'true' : undefined}>
                           <td className="num px-3 py-2">{f.num(r.dose, 4)}</td>
-                          <td className="num px-3 py-2 text-right font-semibold">{f.rate(r.mlPerHourDisplay)}</td>
+                          <td className="num px-3 py-2 text-right font-semibold">{positiveDisplay(r.mlPerHour, f.rate(r.mlPerHourDisplay), f.locale)}</td>
                         </tr>
                       );
                     })}

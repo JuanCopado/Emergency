@@ -872,7 +872,7 @@ def _pdf_report_markup(line, sans_glyphs, font_size):
             # would grow the font ascent into the preceding line.
             count = max(count, math.ceil((width - 1e-6) / cell))
             padding = "\xa0" * (count - 1) + (" " if single_space else "\xa0")
-            size = font_size * width / (count * cell)
+            size = min(font_size, font_size * width / (count * cell))
             runs.append(padding if abs(size - font_size) < 1e-6 else
                         f'<font name="Courier" size="{size:.8f}">{padding}</font>')
             offset += width

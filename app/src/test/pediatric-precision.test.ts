@@ -8,6 +8,8 @@ it.each([['ES',','],['MX','.'],['CA','.']])('only removes binary tails on comput
   saveContext({...defaultContext,mode:'declared',countryCode});
   const result={dose_mg:2.6999999999999997, volume_per_dose:{exact_ml:6.749999999999999},
     estimated_total_course_ml:6.749999999999999, source:'2.6999999999999997'};
+  expect(printedRows(['x: 1.5e-05','y: 1.5e-05'],{x:0.000015,y:'1.5e-05'},'es',true))
+    .toEqual(['x: 1'+sep+'5e-05','y: 1.5e-05']);
   const raw=JSON.stringify(result);
   const rows=['dose_mg: 2.6999999999999997','volume_per_dose.exact_ml: 6.749999999999999',
     'estimated_total_course_ml: 6.749999999999999','source: 2.6999999999999997'];

@@ -536,6 +536,7 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
 }
 
 export function WeightSimulation({kg,concentration,pt}:{kg:number;concentration?:number;pt:boolean}) {
+  useDisplayCountry();
   const { i18n: { language } } = useTranslation();
   // Guía-ABE, gingivoestomatitis herpética. Never reuse the age-band result or export.
   if (!Number.isFinite(kg) || kg <= 0) return null;

@@ -6,7 +6,7 @@ import { pasteLossLines } from '../lib/pasteLossLines';
 import { useTherapyCopy } from './therapyCopy';
 import { alertActionContext, alertSeverityText, alertTitle, doseToConfirm, type DoseToConfirm, issueText, localizedAlertText, testKindText, testProvenanceText } from './therapyPresentation';
 import { THERAPEUTIC_SECTION_KEYS } from './therapeuticReview';
-import { displayValue } from '../lib/displayDecimal';
+import { displayValue, useDisplayCountry } from '../lib/displayDecimal';
 import { useState } from 'react';
 import { useFormat } from '../lib/useFormat';
 
@@ -194,6 +194,7 @@ type InfusionProposalView = NonNullable<TherapeuticFlow['infusion_proposal']>;
  * here computes mL/h. Changing dose, amount or volume asks the service again; no weight is requested for this fixed dose.
  */
 export function InfusionProposal({ proposal, c, locale, busy, onChange,onNumericEdit }: { proposal: InfusionProposalView; c: Copy; locale: string; busy: boolean; onChange: (patch: InfusionPatch) => void;onNumericEdit?:()=>void }) {
+  useDisplayCountry();
   const [amountText, setAmountText] = useState<NumericEntry | null>(null);
   const [doseText, setDoseText] = useState<NumericEntry | null>(null);
   const [volumeText, setVolumeText] = useState<NumericEntry | null>(null);
@@ -271,6 +272,7 @@ function InfusionPreparationRecipe({ preparation, c, locale }: { preparation: Fl
 
 /** The dose names its drug and waits for the physician beside the original text: nothing is calculated with it before. */
 export function DoseConfirmation({ dose, query, c, locale, disabled, onConfirm }: { dose: DoseToConfirm; query: string; c: Copy; locale: string; disabled: boolean; onConfirm: (dose: number) => void }) {
+  useDisplayCountry();
   const shown = displayValue(dose.value, locale);
   // The initial dose is not in the text, so the whole request is shown.
   const quote = dose.origin === 'emergency_initial' ? query.replace(/\s+/gu, ' ').trim() : quoteDose(query, dose.value);

@@ -22,7 +22,7 @@ const point = new Set('AG AI AS AU BB BD BH BM BS BT BW BZ CC CK CN CR CU CX DM 
 const commaLanguages = new Set('es pt fr de it ru tr id'.split(' '));
 
 export function displaySeparator(locale: string, country: string | null): '.' | ',' {
-  if (country === null) return commaLanguages.has(locale.toLowerCase().split('-')[0] ?? '') ? ',' : '.';
+  if (country === null) return commaLanguages.has(locale.toLowerCase().split(/[-_]/)[0] ?? '') ? ',' : '.';
   if (comma.has(country)) return ',';
   if (point.has(country)) return '.';
   return '.'; // Owner-approved provisional point for the other 51 territories.
@@ -46,4 +46,14 @@ export function documentDisplay(locale: string, format: string) {
   if (format === 'json') return {};
   const separator = displaySeparator(locale, loadContext().value.countryCode);
   return separator === ',' ? { display_decimal: separator } : {};
+}
+
+// Only shorten a computed magnitude when the short decimal is within one
+// relative machine epsilon. Never round a clinical operand or reuse this output.
+export function computedMagnitude(value: number): number {
+  if (value >= 1e-6 && value < 1e9 && String(value).length >= 16) {
+    const candidate = Number(value.toPrecision(12));
+    if (Math.abs(candidate - value) <= Number.EPSILON * value) return candidate;
+  }
+  return value;
 }

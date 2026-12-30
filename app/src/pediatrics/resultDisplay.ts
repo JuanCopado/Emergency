@@ -1,15 +1,19 @@
-import { displayDigits, displayValue } from '../lib/displayDecimal';
+import { computedMagnitude, displayDigits, displayValue } from '../lib/displayDecimal';
 
 const calculatedFields = new Set(['dose_mg', 'volume_per_dose.exact_ml', 'estimated_total_course_ml']);
 
-// Only shorten a computed magnitude when the short decimal is within one
-// relative machine epsilon. Never round a clinical operand or reuse this output.
+function visibleNumber(value: number, path: string): number {
+  return calculatedFields.has(path) ? computedMagnitude(value) : value;
+}
+
 export function pediatricDisplay(value: number, path: string, locale: string): string {
-  if (calculatedFields.has(path) && value >= 1e-6 && value < 1e9 && String(value).length >= 16) {
-    const candidate = Number(value.toPrecision(12));
-    if (Math.abs(candidate - value) <= Number.EPSILON * value) return displayValue(candidate, locale);
-  }
-  return displayValue(value, locale);
+  return displayValue(visibleNumber(value,path),locale);
+}
+
+function pythonFloat(value: number) {
+  return value !== 0 && (Math.abs(value) < 1e-4 || Math.abs(value) >= 1e16)
+    ? value.toExponential().replace(/e-([0-9])$/, 'e-0$1')
+    : String(value);
 }
 
 // Match complete generated lines against typed values. Never parse clinical text.
@@ -17,10 +21,14 @@ export function printedRows(rows: string[], data: unknown, locale: string, resul
   const values = new Map<string, string>();
   function visit(value: unknown, path: string) {
     if (typeof value === 'number' && Number.isFinite(value)) {
-      const shown = pediatricDisplay(value, result ? path : '', locale);
-      for (const token of [String(value), ...(Number.isInteger(value) ? [String(value)+'.0'] : [])]) {
-        const rendered = token.endsWith('.0') ? displayDigits(token,locale) : shown;
-        values.set(path+': '+token, path+': '+rendered);
+      // Python may serialize the same float with a padded exponent or a trailing .0.
+      const shown = visibleNumber(value, result ? path : '');
+      const wire = pythonFloat(value);
+      values.set(path+': '+wire, path+': '+displayDigits(pythonFloat(shown),locale));
+      if (Number.isInteger(value)) {
+        for (const token of [String(value),String(value)+'.0']) {
+          values.set(path+': '+token, path+': '+displayDigits(token,locale));
+        }
       }
     } else if (Array.isArray(value)) {
       value.forEach((item,i)=>visit(item,path+'['+i+']'));

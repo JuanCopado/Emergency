@@ -62,3 +62,16 @@ it('updates an open result on country change without changing the entered weight
   expect(weight).toHaveValue('70');
   for (const code of ['CA','ZA']) expect(displaySeparator('es', code)).toBe('.');
 });
+
+it.each(['ES','US'])('preserves a small positive rate on screen and print (%s)',async countryCode=>{
+  saveContext({...defaultContext,mode:'declared',countryCode});
+  await renderAt('/calculator?drug=norepinephrine',[{path:'/calculator',element:<Calculator/>}],'es');
+  fireEvent.change(screen.getByTestId('calc-weight'),{target:{value:'70'}});
+  fireEvent.change(screen.getByTestId('calc-dose'),{target:{value:'0.00001'}});
+  const sep=countryCode==='ES'?',':'.';
+  expect(screen.getByTestId('rate-display').textContent?.trim()).toBe('0'+sep+'00105');
+  act(()=>window.dispatchEvent(new Event('beforeprint')));
+  expect(screen.getByTestId('calc-print-sheet').textContent).toContain('0'+sep+'00105');
+  act(()=>window.dispatchEvent(new Event('afterprint')));
+  expect(displaySeparator('es_ES',null)).toBe(',');
+});
