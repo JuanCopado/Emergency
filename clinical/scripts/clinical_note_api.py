@@ -15,7 +15,7 @@ Safety properties:
 import ssl
 import io
 import zipfile
-from xml.etree import ElementTree
+from xml.parsers import expat
 import html
 import argparse
 import base64
@@ -558,26 +558,58 @@ _PAYLOAD_ROUTES = {
 }
 
 
+def _check_word_xml(xml):
+    """Check generated WordprocessingML without loading DTDs or expanding entities."""
+    namespace = "http://schemas.openxmlformats.org/wordprocessingml/2006/main "
+    path = []
+    bodies = 0
+
+    def reject(*_args):
+        raise ValueError("invalid generated document")
+
+    def start(tag, _attrs):
+        nonlocal bodies
+        path.append(tag)
+        if path == [namespace + "document", namespace + "body"]:
+            bodies += 1
+
+    parser = expat.ParserCreate(namespace_separator=" ")
+    parser.StartDoctypeDeclHandler = reject
+    parser.EntityDeclHandler = reject
+    parser.ExternalEntityRefHandler = reject
+    parser.StartElementHandler = start
+    parser.EndElementHandler = lambda _tag: path.pop()
+    try:
+        parser.Parse(xml, True)
+    except expat.ExpatError as exc:
+        raise ValueError("invalid generated document") from exc
+    if bodies != 1:
+        reject()
+
+
 def _check_generated_word(content):
     # Only locally generated files. Validate the archive and the main document before binding it.
     with zipfile.ZipFile(io.BytesIO(base64.b64decode(content, validate=True))) as archive:
         if archive.testzip() is not None:
             raise ValueError("invalid generated document")
-        root = ElementTree.fromstring(archive.read("word/document.xml"))
-        if root.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}body") is None:
-            raise ValueError("invalid generated document")
+        _check_word_xml(archive.read("word/document.xml"))
 
 
 def _bind_export(path, raw, status, body):
     """Bind the exact HTTP request to its file without modifying the document."""
-    if status == HTTPStatus.OK and path in ("/api/clinical-note/export", "/api/pediatric-outpatient/export"):
-        if body["filename"].endswith(".docx"):
-            _check_generated_word(body["content_base64"])
-        digest = hashlib.sha256(raw)
-        digest.update(b"\0")
-        digest.update(body["content_base64"].encode("ascii"))
-        return {**body, "export_sha256": digest.hexdigest()}
-    return body
+    if status != HTTPStatus.OK or path not in ("/api/clinical-note/export", "/api/pediatric-outpatient/export"):
+        return body
+    # A transport acknowledgement contains no file and must not acquire a digest.
+    if "filename" not in body and "content_base64" not in body:
+        return body
+    if not isinstance(body.get("filename"), str) or not isinstance(body.get("content_base64"), str):
+        raise ValueError("incomplete generated file")
+    if body["filename"].endswith(".docx"):
+        _check_generated_word(body["content_base64"])
+    digest = hashlib.sha256(raw)
+    digest.update(b"\0")
+    digest.update(body["content_base64"].encode("ascii"))
+    return {**body, "export_sha256": digest.hexdigest()}
 
 
 def dispatch(path, payload):

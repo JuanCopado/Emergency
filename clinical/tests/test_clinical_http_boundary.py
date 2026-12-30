@@ -52,13 +52,33 @@ class ClinicalHttpBoundaryTests(unittest.TestCase):
         finally:
             client.close()
 
+    def test_export_acknowledgements_have_no_digest_and_partial_files_are_rejected(self):
+        for path in ("/api/clinical-note/export", "/api/pediatric-outpatient/export"):
+            self.assertEqual(api._bind_export(path, b"{}", 200, {"ok": True}), {"ok": True})
+            for partial in ({"filename": "note.docx"}, {"content_base64": "e30="}):
+                with self.subTest(path=path, partial=partial), self.assertRaises(ValueError):
+                    api._bind_export(path, b"{}", 200, partial)
+
+    def test_word_requires_one_direct_body_and_rejects_doctypes(self):
+        xmlns = b'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+        document = b'<w:document ' + xmlns + b'><w:body/></w:document>'
+        api._check_word_xml(document)
+        for invalid in (
+            b'<!DOCTYPE w:document>' + document,
+            b'<outer>' + document + b'</outer>',
+            document.replace(b'<w:body/>', b'<w:body/><w:body/>'),
+            document.replace(b'w:document', b'w:other'),
+        ):
+            with self.subTest(xml=invalid), self.assertRaises(ValueError):
+                api._check_word_xml(invalid)
+
     def test_invalid_generated_word_is_never_bound(self):
         for xml in (b"", b"<broken>", b"<root/>"):
             stream = io.BytesIO()
             with zipfile.ZipFile(stream, "w") as archive:
                 archive.writestr("word/document.xml", xml)
             body = {"filename": "clinical-note.docx", "content_base64": base64.b64encode(stream.getvalue()).decode()}
-            with self.subTest(xml=xml), self.assertRaises((ValueError, api.ElementTree.ParseError)):
+            with self.subTest(xml=xml), self.assertRaises(ValueError):
                 api._bind_export("/api/clinical-note/export", b"{}", 200, body)
             self.assertNotIn("export_sha256", body)
 
