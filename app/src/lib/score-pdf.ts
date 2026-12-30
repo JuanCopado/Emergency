@@ -1,5 +1,6 @@
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+// Bundle the worker as JavaScript so the existing offline policy precaches it.
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?worker&url';
 import { samples, type Sample } from './score-document';
 
 GlobalWorkerOptions.workerSrc = workerUrl;

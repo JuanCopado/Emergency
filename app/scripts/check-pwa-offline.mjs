@@ -42,7 +42,7 @@ try {
     return paths;
   });
   assert.ok(precached.length >= 30, `precache has ${precached.length} entries`);
-  assert.ok(precached.some(path => /\/assets\/pdf\.worker\.min-[^/]+\.mjs$/.test(path)), 'PDF worker missing from offline cache');
+  assert.ok(precached.some(path => /\/assets\/pdf\.worker\.min-[^/]+\.js$/.test(path)), 'PDF worker missing from offline cache');
   record('service worker installed and controlling the page', `${precached.length} precached entries`);
 
   // 2. Online baseline: an API fetch must not be answered with HTML (the boundary answers JSON).
