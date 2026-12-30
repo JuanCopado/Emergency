@@ -1,3 +1,4 @@
+import { displayDigits, useDisplayCountry } from './displayDecimal';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { intlLocale } from '../i18n';
@@ -8,8 +9,9 @@ export function useFormat() {
   const { i18n } = useTranslation();
   const { micro } = useSettings();
   const locale = intlLocale(i18n.language);
-  const num = useCallback((v: number, maxDecimals = 3) => formatNumber(v, locale, maxDecimals), [locale]);
-  const rate = useCallback((v: number) => formatRate(v, locale), [locale]);
+  const country = useDisplayCountry();
+  const num = useCallback((v: number, maxDecimals = 3) => displayDigits(formatNumber(v, locale, maxDecimals), locale, country), [locale, country]);
+  const rate = useCallback((v: number) => displayDigits(formatRate(v, locale), locale, country), [locale, country]);
   const unit = useCallback((u: string) => unitLabel(u, micro), [micro]);
   const range = useCallback(
     (min: number | null, max: number | null) => {

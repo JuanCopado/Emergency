@@ -14,7 +14,7 @@ import { useClinicalUi } from '../i18n/useClinicalUi';
 import ModalityEntry from '../clinical-note/ModalityEntry';
 import { r51PrototypeEnabled } from '../clinical-note/r51Prototype';
 import { hasLocalIdentifierLabel } from '../clinical-note/privacy';
-import { formatCanonicalNumber } from '../lib/format';
+import { displayValue } from '../lib/displayDecimal';
 import { useFormat } from '../lib/useFormat';
 import MedicationReviewCard from '../clinical-note/MedicationReviewCard';
 import TherapeuticPlanPanel from '../clinical-note/TherapeuticPlanPanel';
@@ -1123,7 +1123,7 @@ function ClinicalNoteEditor(){
     </div>
     {spo2OutOfRange&&<p role="alert" className="text-danger">SpO₂: 0–100 %</p>}
     <button type="button" className="btn-primary mt-3" disabled={spo2OutOfRange} onClick={addVital}>{ui("Adicionar constantes")}</button>
-    {vitalSets.length>0&&<div className="mt-4 space-y-2 text-sm">{vitalSets.map((v,i)=><div key={i} className="rounded-xl border border-border p-3">{v.time_label||'—'} · {ui("TA")} {v.bp||'—'} · {ui("FC")} {v.hr == null ? '—' : formatCanonicalNumber(v.hr, f.locale)} · {ui("FR")} {v.rr == null ? '—' : formatCanonicalNumber(v.rr, f.locale)} · SpO₂ {v.spo2 == null ? '—' : formatCanonicalNumber(v.spo2, f.locale)}% · {v.oxygen||ui("sem O₂ registado")}{v.numeric_review_pending&&<div role="alert">{ui("Revisar")}: {Object.entries(v.numeric_provenance??{}).map(([field,entry])=>`${field}: ${entry.origin.kind==='decimal_control'?numericText(entry):entry.origin.raw} ${entry.unit}`).join(' · ')}<button type="button" className="btn-ghost" onClick={()=>{
+    {vitalSets.length>0&&<div className="mt-4 space-y-2 text-sm">{vitalSets.map((v,i)=><div key={i} className="rounded-xl border border-border p-3">{v.time_label||'—'} · {ui("TA")} {v.bp||'—'} · {ui("FC")} {v.hr == null ? '—' : displayValue(v.hr, f.locale)} · {ui("FR")} {v.rr == null ? '—' : displayValue(v.rr, f.locale)} · SpO₂ {v.spo2 == null ? '—' : displayValue(v.spo2, f.locale)}% · {v.oxygen||ui("sem O₂ registado")}{v.numeric_review_pending&&<div role="alert">{ui("Revisar")}: {Object.entries(v.numeric_provenance??{}).map(([field,entry])=>`${field}: ${entry.origin.kind==='decimal_control'?numericText(entry):entry.origin.raw} ${entry.unit}`).join(' · ')}<button type="button" className="btn-ghost" onClick={()=>{
       const raw=(field:string)=>{const entry=v.numeric_provenance?.[field];return entry?entry.origin.kind==='decimal_control'?numericText(entry):entry.origin.raw:'';};
       setVitalDraft({time:v.time_label??'',bp:v.bp??'',hr:raw('hr'),rr:raw('rr'),spo2:raw('spo2'),temp:raw('temperature_c'),gcs:raw('gcs'),oxygen:v.oxygen??''});
       setVitalSets(rows=>rows.filter((_,index)=>index!==i));touch();

@@ -1,3 +1,5 @@
+import { useDisplayCountry } from '../lib/displayDecimal';
+import { displayDigits } from '../lib/displayDecimal';
 import {useState} from 'react';
 import {computeBolus} from '../lib/infusion';
 import {clinicalNumber,type NumericEntry} from '../lib/clinicalNumber';
@@ -10,6 +12,7 @@ const labels={
  en:['Single IV dose · adult','Simulation. Check indication, prescription, final concentration and monitoring. An infusion loading dose does not apply here.','Indication','General anaesthesia induction · Ketolar, Spain','Other indication · prescribed dose','Confirmed weight (kg)','Prescribed dose','Verified final concentration','Fictitious adult case. Dose, units, route and product confirmed.','Amount per administration','Dose volume','Anaesthetic induction only. The Spanish label specifies 1–4.5 mg/kg IV over at least 60 seconds. Specialist staff, monitoring and resuscitation equipment required. Risk of apnoea and elevated blood pressure. Do not extrapolate to analgesia or procedural sedation.','Outside the label range or incompatible weight.','Arithmetic only. Indication, limits and rate are not validated. No volume without a concentration.','Use a decimal point and no thousands separators.','Clear','Fixed dose','By weight']
 };
 export default function SingleDose({id,name,lang,initialWeight}:{id:string;name:string;lang:string;initialWeight:string}){
+  useDisplayCountry();
  const c=labels[lang as keyof typeof labels]??labels.en;
  const [mode,setMode]=useState('');
  const [basis,setBasis]=useState('weight');
@@ -23,7 +26,7 @@ export default function SingleDose({id,name,lang,initialWeight}:{id:string;name:
  const w=clinicalNumber(weight,{unit:'kg',minimum:'1',maximum:'180'}),d=clinicalNumber(dose,{unit:unit+(byWeight?'/kg':'')}),v=clinicalNumber(conc,{unit:unit+'/mL'});
  const invalid=!!((dose&&(!d||d<=0||(induction&&(d<1||d>4.5))))||(byWeight&&weight&&(!w||w<1||w>180))||(conc&&(!v||v<=0)));
  const amount=mode&&confirmed&&!invalid&&d&&d>0?(byWeight?w?computeBolus({dosePerKg:d,unit:unit==='mg'?'mg/kg':'mcg/kg',weightKg:w}).amount:null:d):null;
- const fmt=(n:number)=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:10,useGrouping:false}).format(n);
+ const fmt=(n:number)=>displayDigits(new Intl.NumberFormat('en-US',{maximumSignificantDigits:10,useGrouping:false}).format(n),lang);
  function reset(next:string){setMode(next);setBasis('weight');setDose('');setConc('');setConfirmed(false);if(!next)setWeight('')}
  function field(title:string,value:NumericEntry,change:(s:NumericEntry)=>void,unitName:string){
   return <label className="block text-sm font-semibold">{title}<ClinicalNumericInput aria-label={title} className="input mt-1 w-full" contract={{unit:unitName,...(unitName==='kg'?{minimum:'1',maximum:'180'}:{minimum:'0',exclusiveMinimum:true})}} scope={`single:${id}:${title}`} value={value} onChange={value=>{change(value);setConfirmed(false)}}/></label>

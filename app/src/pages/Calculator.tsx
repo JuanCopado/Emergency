@@ -15,7 +15,7 @@ import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { groupCautions, GROUPS_BEFORE_INPUTS, type GroupedCautions } from '../lib/cautionGroups';
-import { formatCanonicalNumber } from '../lib/format';
+import { displayValue } from '../lib/displayDecimal';
 import { numericInputReason } from '../lib/inputReason';
 import { infusionLabel, prepLabel } from '../lib/prepLabel';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -343,7 +343,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     if (!conc && !concResult.error) problems.push(t('calc.needConcentration'));
     if (!calculated && problems.length === 0) problems.push(t(direction === 'forward' ? 'calc.enterDose' : 'calc.enterRate'));
     const ready = problems.length === 0;
-    const typed = (value: number | null) => formatCanonicalNumber(Number(value), f.locale);
+    const typed = (value: number | null) => displayValue(Number(value), f.locale);
     const doseLine = `${typed(doseNum)} ${f.unit(effectiveDoseUnit)}`;
     let result: { label: string; value: string; exact: string | null } | null = null;
     if (ready && forward?.status === 'ok') result = { label: t('calc.pumpRate'), value: `${f.rate(forward.mlPerHourDisplay)} mL/h`, exact: `${f.num(forward.mlPerHour, 4)} mL/h` };
@@ -704,14 +704,14 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       ? preparation.amount
                         ? `${f.num(preparation.amount.value)} ${f.unit(preparation.amount.unit)}`
                         : '—'
-                      : `${formatCanonicalNumber(clinicalNumber(customAmount, {unit:customAmountUnit}) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
+                      : `${displayValue(clinicalNumber(customAmount, {unit:customAmountUnit}) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
                   </dd>
                 </div>
                 
                 <div className="rounded-xl bg-surface-2 p-3">
                   <dt className="text-xs text-muted">{t('prep.finalVolume')}</dt>
                   <dd className="num font-bold">
-                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${formatCanonicalNumber(clinicalNumber(customVolume, {unit:'mL'}) ?? Number.NaN, f.locale)} mL`}
+                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${displayValue(clinicalNumber(customVolume, {unit:'mL'}) ?? Number.NaN, f.locale)} mL`}
                   </dd>
                 </div>
                 <div className="rounded-xl bg-surface-2 p-3">

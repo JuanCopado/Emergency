@@ -5,7 +5,7 @@ import ClinicalNote from '../pages/ClinicalNote';
 import AcuteMedications from '../pages/AcuteMedications';
 import { renderAt } from './render';
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
-it.each([['es','5.3'],['pt','5.3'],['en','5.3'],['zh','5.3']])('P3 %s renders canonical 0.05 dose and 70 kg identically', async (lang, expected) => {
+it.each([['es','5,3'],['pt','5,3'],['en','5.3'],['zh','5.3']])('P3 %s renders canonical 0.05 dose and 70 kg with a localized rate', async (lang, expected) => {
   await renderAt('/calculator?drug=norepinephrine&weight=70&dose=0.05',[{path:'/calculator',element:<Calculator/>}],lang);
   expect(screen.getByTestId('rate-display')).toHaveTextContent(expected);expect(screen.getByTestId('calc-dose')).toHaveValue('0.05');
 });

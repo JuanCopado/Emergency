@@ -525,7 +525,9 @@ def medication_preflight(payload):
     }
 
 
-def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
+def export_note_bytes(note, fmt, document="full", plan_course_transfer=None, display_decimal="."):
+    if display_decimal not in (".", ","):
+        raise ValueError("Unsupported decimal separator")
     fmt = str(fmt or "").lower()
     if document not in (*DISCHARGE_DOCUMENTS, PROFESSIONAL_REPORT_PDF):
         raise ValueError("document must be full, professional, patient or professional-report")
@@ -545,9 +547,9 @@ def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
     with tempfile.TemporaryDirectory() as directory:
         out = Path(directory) / {"docx": "clinical-note.docx", "pdf": "clinical-note.pdf"}[fmt]
         if fmt == "docx":
-            export_docx(note, out, document, plan_course_transfer)
+            export_docx(note, out, document, plan_course_transfer, display_decimal)
         elif fmt == "pdf":
-            export_pdf(note, out, document, plan_course_transfer)
+            export_pdf(note, out, document, plan_course_transfer, display_decimal)
         return out.read_bytes()
 
 
@@ -725,7 +727,7 @@ def dispatch(path, payload):
     if path == "/api/clinical-note/export":
         fmt = payload.get("format")
         document = payload.get("document", "full")
-        data = export_note_bytes(payload.get("note") or {}, fmt, document, payload.get("plan_course_transfer"))
+        data = export_note_bytes(payload.get("note") or {}, fmt, document, payload.get("plan_course_transfer"), payload.get("display_decimal", "."))
         ext = {"docx": "docx", "pdf": "pdf", "json": "json"}[str(fmt).lower()]
         mime = {
             "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

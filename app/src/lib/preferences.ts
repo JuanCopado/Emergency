@@ -4,7 +4,7 @@
  * It contains only display preferences, the reference context metadata and the favourites list: no patient data,
  * no episode, no text. Import validates every field and ignores anything unknown.
  */
-import { contextSchema, contextStorageKey } from '../context/reference-context';
+import { contextSchema, contextStorageKey, saveContext } from '../context/reference-context';
 import { LANG_STORAGE_KEY, isLang } from '../i18n';
 import { FAVORITES_KEY, sanitizeFavorites, writeFavorites } from './favorites';
 import { readStorage, writeStorage } from './storage';
@@ -55,7 +55,7 @@ export function importPreferences(text: string): ImportResult {
   if (file.micro === 'mcg' || file.micro === 'µg') { writeStorage(MICRO_KEY, file.micro); applied.push('micro'); }
   if (typeof file.lang === 'string' && isLang(file.lang)) { writeStorage(LANG_STORAGE_KEY, file.lang); applied.push('lang'); }
   const context = contextSchema.safeParse(file.referenceContext);
-  if (context.success) { writeStorage(contextStorageKey, JSON.stringify(context.data)); applied.push('referenceContext'); }
+  if (context.success) { saveContext(context.data); applied.push('referenceContext'); }
   const favorites = sanitizeFavorites(file.favorites);
   if (favorites.length > 0) { writeFavorites(favorites); applied.push('favorites'); }
   return { ok: true, applied };

@@ -278,7 +278,7 @@ describe('Synthetic note export and privacy contracts', () => {
     });
     expect(requests).toEqual([
       { path: '/api/clinical-note/preflight', body: { note } },
-      { path: '/api/clinical-note/export', body: { note, format, document } },
+      { path: '/api/clinical-note/export', body: { note, format, document, display_decimal: ',' } },
     ]);
     expect(download.mock.calls[0]?.[0]).toBe('clinical-note-'+document+'.'+format);
     expect(download.mock.calls[0]?.[1].type).toBe(mime);

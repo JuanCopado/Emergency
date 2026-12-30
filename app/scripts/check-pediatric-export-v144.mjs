@@ -6,15 +6,32 @@ import {withClinicalApp} from './functional-harness.mjs';
 const bank=JSON.parse(readFileSync(new URL('../../clinical/qa/V1.44_PEDIATRIC_EXPORT_CASES.json',import.meta.url),'utf8'));
 const labels={age_months:'Edad (meses)',actual_weight_kg:'Peso real (kg)',ideal_weight_kg:'Peso ideal (kg)'};
 const results=[];
+// Human-readable Spanish output only. JSON must still match the complete original report.
+function expectedSpanish([heading,rows]) {
+  if (!['Resultado canónico','Datos utilizados'].includes(heading)) return [heading,rows];
+  const artifacts=new Map([
+    ['dose_mg: 2.6999999999999997','dose_mg: 2,7'],
+    ['volume_per_dose.exact_ml: 6.749999999999999','volume_per_dose.exact_ml: 6,75'],
+    ['estimated_total_course_ml: 6.749999999999999','estimated_total_course_ml: 6,75'],
+  ]);
+  return [heading, rows.map(row=>artifacts.get(row) ?? row.replace(/: (\d+)\.(\d+)$/,': $1,$2'))];
+}
 await withClinicalApp(async({page,base})=>{
   for(const c of bank.cases){
     await page.goto(`${base}/pediatrics?regimen=${c.calculation.regimen_id}`);
     for(const [key,value] of Object.entries(c.calculation.patient)){
+      if(key==='mrsa_profile'){await page.locator('select[data-field="mrsa_profile"]').selectOption(value);continue;}
+      if(key==='allergies'||key==='active_medications'){
+        assert.deepEqual(value,[]);
+        await page.getByLabel(key==='allergies'?'Sin alergias conocidas':'Sin medicación actual',{exact:true}).check();
+        continue;
+      }
       const field=page.getByLabel(labels[key]||key.replaceAll('_',' '),{exact:true});
-      if(typeof value==='boolean')await field.selectOption(value?'yes':'no');else await field.fill(String(value));
+      if(typeof value==='boolean')await field.setChecked(value);else await field.fill(String(value));
     }
     if(c.calculation.selected_duration_days)await page.getByLabel('Duración elegida',{exact:false}).fill(String(c.calculation.selected_duration_days));
     if(c.calculation.product){
+      await page.getByText('Calcular volumen (mL) con la presentación exacta',{exact:true}).click();
       await page.getByLabel('Concentración verificada (mg/mL)',{exact:true}).fill(String(c.calculation.product.concentration_mg_per_ml));
       await page.getByLabel('He verificado la concentración del producto exacto',{exact:true}).check();
     }
@@ -22,10 +39,12 @@ await withClinicalApp(async({page,base})=>{
     await page.getByRole('button',{name:'Comprobar y calcular'}).click();
     const calculated=await (await response).json();assert.equal(calculated.blocked,false);
     const report=calculated.export_report;
+    await page.getByText('Exportar o imprimir',{exact:true}).click();
     await page.getByText('Ver contenido íntegro de la exportación',{exact:true}).click();
+    const expected=report.sections.map(expectedSpanish);
     const visible=await page.getByTestId('pediatric-export-content').innerText();
     const norm=s=>s.replace(/\s+/g,'');
-    for(const [heading,paragraphs] of report.sections)for(const text of [heading,...paragraphs])assert.ok(norm(visible).includes(norm(text)),text);
+    for(const [heading,paragraphs] of expected)for(const text of [heading,...paragraphs])assert.ok(norm(visible).includes(norm(text)),text);
     const files={};
     for(const format of ['json','pdf','docx']){
       const promise=page.waitForEvent('download');await page.getByRole('button',{name:`Exportar ${format.toUpperCase()}`,exact:true}).click();
@@ -53,7 +72,7 @@ for fmt,b64 in d['files'].items():
  for heading,lines in d['sections']:
   for line in [heading,*lines]:assert norm(line) in norm(text),(fmt,line)
 print(json.dumps(pages))
-`],{input:JSON.stringify({sections:report.sections,files:Object.fromEntries(['pdf','docx','print'].map(f=>[f,files[f].toString('base64')]))}),encoding:'utf8',windowsHide:true});
+`],{input:JSON.stringify({sections:expected,files:Object.fromEntries(['pdf','docx','print'].map(f=>[f,files[f].toString('base64')]))}),encoding:'utf8',windowsHide:true});
     assert.equal(check.status,0,check.stderr);
     await page.getByLabel('Edad (meses)',{exact:true}).fill('121');
     assert.equal(await page.getByRole('button',{name:'Exportar JSON'}).count(),0);
@@ -63,7 +82,7 @@ print(json.dumps(pages))
   }
   await page.goto(`${base}/pediatrics?regimen=rizatriptan-migraine-rch`);
   await page.getByLabel('Edad (meses)',{exact:true}).fill('120');await page.getByLabel('Peso real (kg)',{exact:true}).fill('40');
-  await page.getByLabel('secondary headache red flags excluded',{exact:true}).selectOption('yes');
+  await page.getByLabel('secondary headache red flags excluded',{exact:true}).check();
   await page.getByRole('button',{name:'Comprobar y calcular'}).click();await page.getByRole('alert').filter({hasText:'no matching'}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Exportar JSON'}).count(),0);
 });

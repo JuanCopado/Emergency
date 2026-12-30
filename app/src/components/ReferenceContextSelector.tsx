@@ -1,8 +1,7 @@
 import CountryReferences from './CountryReferences';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { contextSchema, contextStorageKey, defaultContext, environments, loadContext, organizations, resourceNames, resourceStates, type ReferenceContext } from '../context/reference-context';
-import { writeStorage } from '../lib/storage';
+import { contextSchema, saveContext, defaultContext, environments, loadContext, organizations, resourceNames, resourceStates, type ReferenceContext } from '../context/reference-context';
 import { countryOptions, suggestCountryFromTimeZone } from '../context/world-countries';
 
 const TIER_LABEL = { national_directory: 'referenceContext.directoryOnly', eea_central_authorisation: 'referenceContext.eeaCentral', none: 'referenceContext.noNationalAdapter' } as const;
@@ -20,7 +19,7 @@ export default function ReferenceContextSelector() {
   function update(next: ReferenceContext) {
     const valid = contextSchema.parse(next);
     setContext(valid);
-    writeStorage(contextStorageKey, JSON.stringify(valid));
+    saveContext(valid);
   }
   const disabled = context.mode === 'international';
   const selectClass = 'mt-1 min-h-[48px] w-full rounded-lg border border-border bg-surface px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60';

@@ -1,3 +1,4 @@
+import { useDisplayCountry } from '../lib/displayDecimal';
 import {NumericProvenance} from '../components/NumericProvenance';
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
 import { decimalBoundary, numericText, numericTransport, type NumericEntry } from '../lib/clinicalNumber';
@@ -13,7 +14,7 @@ import { scoreLabel } from './scoreLanguage';
 import { calculateScore, fetchScoreCatalog, scoreInputs, type AnswerSource, type ScoreCalculation, type ScoreCatalog } from '../lib/clinicalScoresApi';
 import { extractAnswer } from '../lib/fastAnswers';
 import { forgetCalculation, recallCalculations, rememberCalculation } from '../lib/caseMemory';
-import { formatCanonicalNumber } from '../lib/format';
+import { displayValue } from '../lib/displayDecimal';
 import { currentContext } from '../context/clinical-context';
 import { Link } from 'react-router-dom';
 
@@ -33,6 +34,7 @@ const loadCatalog = (source: AnswerSource) => (catalogs[source] ??= fetchScoreCa
  * Body weight and age are stricter: the text never fills them; `weight` and `age` are the ones the physician confirmed in FAST.
  */
 export default function FastScoreAnswer({ scoreId, text, source = 'score', weight = null, age = null }: { scoreId: string; text: string; source?: AnswerSource; weight?: string | null; age?: string | null }) {
+  useDisplayCountry();
   const { i18n } = useTranslation();
   const inputContext=useMemo(()=>({text,id:crypto.randomUUID()}),[text]);
   const {entry:numericEntry,remember:rememberNumeric} = useNumericEntries(`fast-score:${source}:${scoreId}:${inputContext.id}`);
@@ -195,7 +197,7 @@ export default function FastScoreAnswer({ scoreId, text, source = 'score', weigh
         <section ref={resultRef} tabIndex={-1} aria-label={c.result} aria-live="polite" data-testid="fast-score-result" className="space-y-2 border-t border-border pt-3">
           <h3 className="font-bold">{c.result}</h3>
           {total != null && <p className="text-3xl font-bold" data-testid="fast-score-total">{fill(c.points, { value: String(total) })}</p>}
-          {formulaValue !== null && <p className="text-3xl font-bold" data-testid="fast-formula-value">{c.valueLabel}: {formatCanonicalNumber(formulaValue, i18n.resolvedLanguage ?? 'es')} {formulaUnit}</p>}
+          {formulaValue !== null && <p className="text-3xl font-bold" data-testid="fast-formula-value">{c.valueLabel}: {displayValue(formulaValue, i18n.resolvedLanguage ?? 'es')} {formulaUnit}</p>}
           {intermediate && <p className="text-sm" data-testid="fast-formula-intermediate">{c.intermediateLabel}: {intermediate}</p>}
           {officialUrl && <p data-testid="fast-score-official" className="text-sm font-semibold">{c.officialNote} <a className="btn-primary" href={officialUrl} target="_blank" rel="noreferrer">{c.officialOpen}</a></p>}
           <ClinicalValue value={result.result} sourceLanguage="es" />

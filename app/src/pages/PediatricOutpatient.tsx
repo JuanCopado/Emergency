@@ -1,3 +1,4 @@
+import { useDisplayCountry } from '../lib/displayDecimal';
 import { ClinicalNumericInput } from '../components/ClinicalNumericInput';
 import { clinicalNumber, numericText, type NumericEntry } from '../lib/clinicalNumber';
 import { useNumericEntries } from '../lib/useNumericEntries';
@@ -5,7 +6,8 @@ import FamilyPlan, { type PlanSummaryProps } from '../pediatrics/FamilyPlan';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useEpisodeAgeMonths, useEpisodeWeight } from '../clinical-note/draft';
 import { useFormat } from '../lib/useFormat';
-import { formatCanonicalNumber, formatNumber } from '../lib/format';
+import { pediatricDisplay } from '../pediatrics/resultDisplay';
+import { displayNumber } from '../lib/displayDecimal';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
 import PediatricExport from '../pediatrics/PediatricExport';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -71,16 +73,16 @@ const familyValues: Record<string, string> = {
 };
 const familyLabel = (key: string) => familyLabels[key] ?? label(key);
 
-function Details({ value, sourceText }: { value: Value; sourceText?: (source: string) => string }) {
+function Details({ value, sourceText, resultPath }: { value: Value; resultPath?: string; sourceText?: (source: string) => string }) {
   const ui = useClinicalUi();
   const f = useFormat();
-  if (typeof value === 'number') return <span>{formatCanonicalNumber(value, f.locale)}</span>;
+  if (typeof value === 'number') return <span>{pediatricDisplay(value, resultPath ?? '', f.locale)}</span>;
   if (value == null) return <span>{ui("No consta en la fuente")}</span>;
   if (Array.isArray(value)) return <ul className={sourceText ? 'list-disc space-y-1 ps-5' : 'space-y-1'}>{value.map((v, i) =>
     <li key={i}><Details value={v} sourceText={sourceText} /></li>)}</ul>;
   if (typeof value === 'object') return <dl className="space-y-2">{Object.entries(value).filter(([k]) => !omitted.has(k)).map(([k, v]) =>
     <div key={k}><dt className="font-semibold">{ui(sourceText ? familyLabel(k) : label(k))}</dt>
-      <dd className="ms-3"><Details value={v} sourceText={sourceText} /></dd></div>)}</dl>;
+      <dd className="ms-3"><Details value={v} sourceText={sourceText} resultPath={resultPath === undefined ? undefined : resultPath ? resultPath+'.'+k : k} /></dd></div>)}</dl>;
   if (sourceText && typeof value === 'string') {
     const translated = Object.hasOwn(familyValues, value) ? ui(familyValues[value]!) : sourceText(value);
     return <span lang={translated === value && /[A-Za-z]/.test(value) ? 'en' : undefined} dir="auto">{translated}</span>;
@@ -183,7 +185,7 @@ function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print
   const rest = Object.fromEntries(detail.filter(([, v]) => !isEmpty(v)));
   const absent = Object.keys(rest).filter((k) => rest[k] == null);
   const present = Object.fromEntries(Object.entries(rest).filter(([, v]) => v != null));
-  const display = (value: Value) => <Details value={value} sourceText={family ? text.text : undefined} />;
+  const display = (value: Value, key = '') => <Details value={value} resultPath={key && !Object.hasOwn(result,key) ? undefined : key} sourceText={family ? text.text : undefined} />;
   const heading = (key: string) => <>
     {ui(family ? familyLabel(key) : label(key))}
     {maximumIfNeeded && ['total_doses', 'estimated_total_course_ml'].includes(key) && <> · {ui('máximo teórico')}</>}
@@ -193,15 +195,15 @@ function ResultSummary({ result, regimen, maximumIfNeeded = false, family, print
     <thead><tr><th colSpan={2} className="text-start">{print.header}</th></tr></thead>
     <tbody>
       {print.alerts && <tr><th scope="row">{ui('Revisar avisos')}</th><td>{print.alerts}</td></tr>}
-      {primary.map(key => <tr key={key}><th scope="row">{heading(key)}</th><td>{display(merged[key] ?? null)}</td></tr>)}
+      {primary.map(key => <tr key={key}><th scope="row">{heading(key)}</th><td>{display(merged[key] ?? null,key)}</td></tr>)}
       {Object.entries(present).filter(([key]) => !omitted.has(key) || key === 'source_url').map(([key, value]) =>
-        <tr key={key}><th scope="row">{heading(key)}</th><td>{display(value)}</td></tr>)}
+        <tr key={key}><th scope="row">{heading(key)}</th><td>{display(value,key)}</td></tr>)}
     </tbody>
   </table>;
   return <>
     <dl className="grid gap-3 sm:grid-cols-2" aria-label={ui("Cálculo y pauta")}>
       {primary.map((key) => <div className="rounded-xl border border-primary/30 bg-surface-2 p-3" key={key}>
-        <dt className="font-bold">{heading(key)}</dt><dd className="mt-1 text-lg">{display(merged[key] ?? null)}</dd>
+        <dt className="font-bold">{heading(key)}</dt><dd className="mt-1 text-lg">{display(merged[key] ?? null,key)}</dd>
       </div>)}
     </dl>
     {detail.length > 0 && <details className="border-t border-border pt-3">
@@ -423,7 +425,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
       {regimen.liquid_capable === true && <details className="rounded-xl border border-border p-3" open={Boolean(values.concentration)}>
         <summary className="min-h-11 cursor-pointer font-bold">{ui("Calcular volumen (mL) con la presentación exacta")}</summary>
         <div className="mt-2 space-y-2">
-          {concentrations.length>0&&<p className="text-sm">{tr('Concentraciones del registro','Concentrações do registo')} · {concentrations.map(n=>formatNumber(n,pt?'pt-PT':'es-ES',12)+' mg/mL').join(' · ')}</p>}
+          {concentrations.length>0&&<p className="text-sm">{tr('Concentraciones del registro','Concentrações do registo')} · {concentrations.map(n=>displayNumber(n,i18n.language,12)+' mg/mL').join(' · ')}</p>}
           {external&&<p className="text-warn font-semibold">{tr('Concentración fuera del registro. Comprobar el envase y la ficha exacta. No cambiar la cifra para desbloquear el cálculo.','Concentração fora do registo. Confirmar a embalagem e o RCM exato. Não alterar o valor para desbloquear o cálculo.')}</p>}
           {input('concentration', ui("Concentración verificada (mg/mL)"))}
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={values.product_verified === 'yes'} onChange={(e) => change('product_verified', e.target.checked ? 'yes' : '')} />{ui("He verificado la concentración del producto exacto")}</label>
@@ -488,6 +490,7 @@ function ReviewScope() {
 }
 
 export default function PediatricOutpatient({ drugId, embedded = false, initialPatient }: { drugId?: string; embedded?: boolean; initialPatient?: Record<string, string> } = {}) {
+  useDisplayCountry();
   const ui = useClinicalUi();
   const [params, setParams] = useScopedSearchParams(embedded, drugId ? { drug: drugId } : {});
   const planText=useRegimenText();
@@ -533,10 +536,11 @@ export default function PediatricOutpatient({ drugId, embedded = false, initialP
 }
 
 export function WeightSimulation({kg,concentration,pt}:{kg:number;concentration?:number;pt:boolean}) {
+  const { i18n: { language } } = useTranslation();
   // Guía-ABE, gingivoestomatitis herpética. Never reuse the age-band result or export.
   if (!Number.isFinite(kg) || kg <= 0) return null;
   const mg = Math.min(60 * kg / 4, 200);
-  const fmt = (n:number)=>formatNumber(n,pt?'pt-PT':'es-ES',6);
+  const fmt = (n:number)=>displayNumber(n,language,6);
   return <aside className="space-y-2 rounded-xl border border-warn p-4">
     <h3 className="font-bold">{pt?'Simulação por peso · não administrar':'Simulación por peso · no administrar'}</h3>
     <p>{pt?'Gengivoestomatite herpética':'Gingivoestomatitis herpética'} · {fmt(kg)} kg · 60 mg/kg/{pt?'dia':'día'} ÷ 4 · {pt?'máximo por toma':'máximo por toma'} 200 mg</p>

@@ -1,3 +1,6 @@
+import { printedRows } from './resultDisplay';
+import { documentDisplay, useDisplayCountry } from '../lib/displayDecimal';
+import { useTranslation } from 'react-i18next';
 import { verifiedExport } from '../lib/verifiedExport';
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { localRevisionHeaders } from '../lib/individualTransport';
@@ -8,6 +11,8 @@ import { pediatricCatalog, type Fields } from './catalog';
 export type PediatricReport = {snapshot: Fields; sections: [string, string[]][]};
 export default function PediatricExport({report, calculation, result}: {report:PediatricReport; calculation:Fields; result:Fields}) {
   const ui = useClinicalUi();
+  const country = useDisplayCountry();
+  const language = useTranslation().i18n.language;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const mounted = useRef(false);
@@ -21,11 +26,11 @@ export default function PediatricExport({report, calculation, result}: {report:P
     setBusy(false);
     setError('');
     return ()=>{mounted.current=false;};
-  },[snapshot,reportKey]);
+  },[snapshot,reportKey,country,language]);
   async function download(format:'json'|'pdf'|'docx') {
     const request=++revision.current;
     const current=()=>mounted.current && request===revision.current;
-    const body=JSON.stringify({...payload,format});
+    const body=JSON.stringify({...payload,format,...documentDisplay(language,format)});
     setBusy(true);setError('');
     try {
       const base=(import.meta.env.VITE_CLINICAL_NOTE_API_BASE??'').replace(/\/$/,'');
@@ -41,7 +46,12 @@ export default function PediatricExport({report, calculation, result}: {report:P
     } catch(e) {if(current())setError(e instanceof Error?e.message:String(e));}
     finally {if(current())setBusy(false);}
   }
-  const content=<>{report.sections.map(([heading,paragraphs],i)=><section key={i}><h3 className="font-bold mt-4">{heading}</h3>{paragraphs.map((p,j)=><p className="whitespace-pre-wrap break-words" key={j}>{p}</p>)}</section>)}</>;
+  function displayed(heading: string, rows: string[]) {
+    if (heading === 'Resultado canónico') return printedRows(rows,report.snapshot.result,language,true);
+    if (heading === 'Datos utilizados') return printedRows(rows,report.snapshot.inputs,language,false);
+    return rows;
+  }
+  const content=<>{report.sections.map(([heading,paragraphs],i)=><section key={i}><h3 className="font-bold mt-4">{heading}</h3>{displayed(heading,paragraphs).map((p,j)=><p className="whitespace-pre-wrap break-words" key={j}>{p}</p>)}</section>)}</>;
   return <div className="space-y-3 border-t border-border pt-3" aria-label={ui("Exportación pediátrica")}>
     <p className="text-sm text-muted">{ui("Contenido clínico y exportaciones canónicas en el idioma de la fuente; traducción clínica integral pendiente.")}</p>
     <p>{ui("Exportación del resultado y sus alertas · YELLOW · CLINICALLY_PENDING")}</p>

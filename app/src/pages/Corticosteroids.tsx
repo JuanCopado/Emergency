@@ -1,3 +1,5 @@
+import { useDisplayCountry } from '../lib/displayDecimal';
+import { displayDigits } from '../lib/displayDecimal';
 import {ClinicalNumericInput} from '../components/ClinicalNumericInput';
 import type {NumericEntry} from '../lib/clinicalNumber';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -20,10 +22,11 @@ function SourceLinks({ ids, label }: { ids: string[]; label: string }) {
 }
 
 export default function Corticosteroids() {
+  useDisplayCountry();
   const { i18n } = useTranslation();
   const locale = corticosteroidLocale(i18n.language);
   const ui = corticosteroidCopy[locale];
-  const fmt = (value: number) => formatCorticosteroidNumber(value, locale);
+  const fmt = (value: number) => displayDigits(formatCorticosteroidNumber(value, locale), i18n.language);
   const drugName = (id: string) => catalog.drugs.find(drug => drug.id === id)?.name[locale] ?? id;
   const [tableId, setTableId] = useState('');
   const [sourceDrugId, setSourceDrugId] = useState('hydrocortisone');

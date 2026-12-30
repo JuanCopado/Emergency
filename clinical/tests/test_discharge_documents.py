@@ -33,6 +33,39 @@ def text(sections):
 
 
 class DischargeDocumentTests(unittest.TestCase):
+    def test_localized_exports_only_change_structured_display(self):
+        from io import BytesIO
+        from zipfile import ZipFile
+        from pypdf import PdfReader
+        note = reviewed_note({**DISCHARGE, "report": "SYNTHETIC_REPORT 36.5"})
+        note["exam"]["vitals"] = [{"temperature_c": 36.5}]
+        for sep in (",", "."):
+            for fmt in ("docx", "pdf"):
+                with self.subTest(fmt=fmt, sep=sep):
+                    data = BytesIO(export_note_bytes(note, fmt, display_decimal=sep))
+                    if fmt == "docx":
+                        text = ZipFile(data).read("word/document.xml").decode()
+                    else:
+                        text = " ".join(page.extract_text() for page in PdfReader(data).pages)
+                    self.assertIn("temperature_c: 36" + sep + "5", text)
+                    self.assertIn("SYNTHETIC_REPORT 36.5", text)
+        self.assertEqual(export_note_bytes(note, "json"), export_note_bytes(note, "json", display_decimal=","))
+        with self.assertRaises(ValueError):
+            export_note_bytes(note, "pdf", display_decimal=" ")
+
+    def test_cjk_padding_never_overlaps_prior_lines(self):
+        from clinical_note_exporter import _pdf_fonts, _pdf_report_markup, simulation_banner
+        from reportlab.platypus import Paragraph
+        from reportlab.lib.styles import ParagraphStyle
+        sans = _pdf_fonts()["EmergencySans"].face.charToGlyph
+        style = ParagraphStyle("report", fontName="Courier", fontSize=10, leading=14)
+        for lang in ("ja", "zh"):
+            for text in (simulation_banner(lang), "患者" * 16 + "  123"):
+                with self.subTest(lang=lang, text=text):
+                    paragraph = Paragraph(_pdf_report_markup(text, sans, style.fontSize), style)
+                    self.assertTrue(paragraph.frags)
+                    self.assertLessEqual(max(f.fontSize for f in paragraph.frags), style.fontSize)
+
     def test_localized_discharge_by_field_in_all_document_languages(self):
         for code, labels in DOCUMENT_COPY.items():
             note = reviewed_note(DISCHARGE)

@@ -1,6 +1,6 @@
 import { useClinicalUi } from '../i18n/useClinicalUi';
 import { useFormat } from '../lib/useFormat';
-import { formatCanonicalNumber } from '../lib/format';
+import { displayValue } from '../lib/displayDecimal';
 import MiniMarkdown from './MiniMarkdown';
 import { hasMarkdown } from '../lib/hasMarkdown';
 type Concentration = { value: number; unit: string; role?: string };
@@ -10,9 +10,9 @@ const isConcentration = (v: unknown): v is Concentration => typeof v === 'object
 export default function ClinicalValue({ value, sourceLanguage }: { value: unknown; sourceLanguage?: string }) {
   const ui = useClinicalUi();
   const f = useFormat();
-  if (typeof value === 'number') return <span>{formatCanonicalNumber(value, f.locale)}</span>;
+  if (typeof value === 'number') return <span>{displayValue(value, f.locale)}</span>;
   if (value == null) return <span>{ui("No registrado")}</span>;
-  if (isConcentration(value)) return <span>{formatCanonicalNumber(value.value, f.locale)} {value.unit}{value.role ? ` · ${value.role}` : ''}</span>;
+  if (isConcentration(value)) return <span>{displayValue(value.value, f.locale)} {value.unit}{value.role ? ` · ${value.role}` : ''}</span>;
   if (Array.isArray(value)) return <ul className="space-y-2">{value.map((v,i)=><li key={i}><ClinicalValue value={v} sourceLanguage={sourceLanguage}/></li>)}</ul>;
   if (typeof value === 'object') return <dl className="space-y-2">{Object.entries(value).map(([key,v])=><div key={key} className="min-w-0 border-s border-border ps-3"><dt className="font-semibold">{key.replaceAll('_',' ')}</dt><dd className="break-words"><ClinicalValue value={v} sourceLanguage={sourceLanguage}/></dd></div>)}</dl>;
   if (typeof value === 'boolean') return <span>{value ? ui("Sí") : ui("No")}</span>;

@@ -1,3 +1,4 @@
+import { documentDisplay } from '../lib/displayDecimal';
 import { verifiedExport } from '../lib/verifiedExport';
 import type { ClinicalNotePayload, DiagnosticApiResponse, InterpretationFields, PreparedUpload, TherapeuticConfirmations, TherapeuticPlan, TherapeuticReview, TherapeuticSections, TherapyCatalogEntry, TherapyContext, TherapyIssue, TherapySelection, TherapeuticFlowRequest, TherapeuticFlowResponse, TherapeuticFlow, TestReportReference, TestCalculatorId, TestCalculationCandidate, ReviewedTestValues, ReviewedTestResult } from './types';
 import { localRevisionHeaders } from '../lib/individualTransport';
@@ -185,7 +186,7 @@ export async function getDischargeTemplates(language:'es'|'en'|'pt'|'zh',moduleI
 export type ExportDocument='full'|'professional'|'patient'|'professional-report';
 export type PlanCourseTransfer = { field:keyof TherapeuticSections; source_text:string; evolution:string[] };
 export async function exportClinicalNote(note:ClinicalNotePayload,format:'docx'|'pdf'|'json',document:ExportDocument='full',planCourseTransfer?:PlanCourseTransfer){
-  const body={note,format,...(document==='full'?{}:{document}),
+  const body={note,format,...documentDisplay(note.language ?? '',format),...(document==='full'?{}:{document}),
     ...(planCourseTransfer&&(document==='full'||document==='professional')&&format!=='json'?{plan_course_transfer:planCourseTransfer}:{})};
   const raw=JSON.stringify(body);
   const result=await postJson<unknown>('/api/clinical-note/export',body);

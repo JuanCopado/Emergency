@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import directory from '../../../clinical/references/international-country-topic-matrix.json';
-import { readStorage } from '../lib/storage';
+import { readStorage, writeStorage } from '../lib/storage';
 import { isWorldCountry } from './world-countries';
 
 // Context metadata only. This schema cannot select or activate clinical regimens.
@@ -37,4 +37,10 @@ export function loadContext(): { value: ReferenceContext; recovered: boolean } {
     if (result.success) return { value: result.data, recovered: false };
   } catch { /* invalid local preference: return to the global reference */ }
   return { value: defaultContext, recovered: true };
+}
+
+export const referenceChanged = 'emergency:reference-context';
+export function saveContext(value: ReferenceContext) {
+  writeStorage(contextStorageKey, JSON.stringify(contextSchema.parse(value)));
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(referenceChanged));
 }
