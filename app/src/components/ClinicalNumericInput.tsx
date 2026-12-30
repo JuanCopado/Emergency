@@ -68,6 +68,7 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, retainS
     <span id={`${id}-field`} className="sr-only">{fieldLabel}</span>
     <span className="flex items-center gap-1">
       <input {...props} type="text" inputMode="decimal" lang="en" dir="ltr" autoComplete="off" spellCheck={false}
+        aria-describedby={[props['aria-describedby'], text && accepted === null && !candidates && fraction === null ? `${id}-invalid` : undefined].filter(Boolean).join(' ') || undefined}
         aria-invalid={props['aria-invalid'] || (text && accepted === null ? true : undefined)} value={fraction === null ? text : whole.current} onChange={event => {
           setFraction(null); emit(event.target.value);
         }} onPaste={event=>{
@@ -120,7 +121,7 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, retainS
       {accepted === null ? '—' : typeof value === 'object' ? numericText(value) : (text.startsWith('-')&&accepted!==0?'-':'')+canonicalDecimal(text.replace(/^-/,''))} {displayUnit}
     </span>
     {typeof value==='object'&&accepted!==null&&value.origin.kind!=='decimal_control'&&<span className="block text-xs num" dir="ltr" data-numeric-origin>{value.origin.raw} → {numericText(value)} {displayUnit}</span>}
-    {text && accepted === null && !candidates && fraction === null && <span role="status">{copy[3]}</span>}
+    {text && accepted === null && !candidates && fraction === null && <span id={`${id}-invalid`} role="status">{copy[3]}</span>}
     {candidates && <span role="group" aria-labelledby={id} aria-live="polite" className="block border border-warn p-2">
       <span id={id}>{copy[1]}</span>
       {candidates.map((candidate, index) => {

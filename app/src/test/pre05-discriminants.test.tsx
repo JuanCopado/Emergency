@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { ClinicalNoteDraftProvider, useClinicalNoteDraft } from '../clinical-note/draft';
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import i18n, { LANGUAGES } from '../i18n';
@@ -104,6 +106,8 @@ describe.each(LANGUAGES)('PRE-05 · $code', ({ code }) => {
     await waitFor(() => expect(document.querySelector('input[data-field="spo2_percent"]')).toBeInTheDocument());
     const input = query('input[data-field="spo2_percent"]');
     expect(input).toHaveAccessibleDescription(/≥ 0.*≤ 100/);
+    fireEvent.change(input, { target: { value: '150' } });
+    expect(input.getAttribute('aria-describedby')?.split(' ')).toHaveLength(2);
     fireEvent.change(input, { target: { value: '90' } });
     const box = query('[data-numeric-scope^="scores:"]');
     fireEvent.click(within(box).getByRole('button'));
@@ -144,4 +148,39 @@ it('24 · choosing a different display country or language and recalculating eac
   assertLocked();
   expect(document.querySelector('#pediatric-result input[type="checkbox"]:checked')).toBeNull();
   expect(api).toHaveBeenCalledTimes(2);
+});
+
+function ChangeEpisode() {
+  const { draft, setDraft } = useClinicalNoteDraft();
+  useEffect(() => { setDraft(d => ({ ...d, age: '24', ageUnit: 'months', therapyWeight: '15' })); }, [setDraft]);
+  if (!draft.age) return null;
+  return <>
+    <button onClick={() => setDraft(d => ({ ...d, therapyWeight: '20' }))}>update weight</button>
+    <button onClick={() => setDraft(d => ({ ...d, age: '25' }))}>update age</button>
+    <PediatricOutpatient />
+  </>;
+}
+
+it('24 · changing inherited episode data clears the sheet and rejects late responses', async () => {
+  const result = { regimen_id: regimen, status: 'calculated', dose_mg: 12, dosing_weight_kg: 15 };
+  const payload = { blocked: false, result, safety: { prescription_status: 'OK', alerts: [] },
+    export_report: { snapshot: { result }, sections: [['Test', ['synthetic']]] } };
+  let answer!: (r: Response) => void;
+  const api = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json(payload))
+    .mockImplementationOnce(() => new Promise<Response>(resolve => { answer = resolve; }));
+  await renderAt('/pediatrics?regimen=' + regimen, [{ path: '/pediatrics', element: <ClinicalNoteDraftProvider><ChangeEpisode /></ClinicalNoteDraftProvider> }], 'es');
+  await screen.findByTestId('episode-prefill-note');
+  fireEvent.submit(query('#pediatric-input'));
+  await waitFor(() => expect(document.querySelector(reviewSelector)).toBeInTheDocument());
+  confirm();
+  fireEvent.click(screen.getByText('update weight'));
+  assertLocked();
+  expect(query('input[data-field="actual_weight_kg"]')).toHaveValue('20');
+  fireEvent.submit(query('#pediatric-input'));
+  expect(api).toHaveBeenCalledTimes(2);
+  fireEvent.click(screen.getByText('update age'));
+  await act(async () => { answer(Response.json(payload)); });
+  expect(query('input[data-field="age_months"]')).toHaveValue('25');
+  expect(document.querySelector(reviewSelector)).toBeNull();
+  assertLocked();
 });

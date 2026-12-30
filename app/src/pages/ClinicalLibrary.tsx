@@ -119,7 +119,10 @@ export default function ClinicalLibrary() {
               <h1 className="mt-1 text-3xl font-black tracking-tight">{name(guide)}</h1>
               <p className="mt-2 text-sm text-muted">{topics(guide)}</p>
             </div>
-            <StatusPill status={guide.status} />
+            <div className="min-w-0 text-end">
+              <StatusPill status={guide.status} />
+              {guide.lastChecked && <time className="block text-xs text-muted" dateTime={guide.lastChecked}>{t('source.lastChecked')} · <bdi dir="ltr">{guide.lastChecked}</bdi></time>}
+            </div>
           </div>
         </header>
 

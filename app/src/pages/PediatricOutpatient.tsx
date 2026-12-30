@@ -10,7 +10,7 @@ import { pediatricDisplay } from '../pediatrics/resultDisplay';
 import { displayNumber } from '../lib/displayDecimal';
 import { MAX_PATIENT_WEIGHT_KG, MIN_PATIENT_WEIGHT_KG, parsePatientWeight } from '../lib/patientWeight';
 import PediatricExport from '../pediatrics/PediatricExport';
-import { useEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 import { useScopedSearchParams } from '../lib/useScopedSearchParams';
 import { useTranslation } from 'react-i18next';
@@ -267,6 +267,22 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
     }
   }, [response]);
   const revision = useRef(0);
+  const weightKey = JSON.stringify(episodeWeight);
+  const priorEpisode = useRef({ episodeAge, weightKey });
+  useLayoutEffect(() => {
+    const previous = priorEpisode.current;
+    priorEpisode.current = { episodeAge, weightKey };
+    const ageChanged = fromEpisode.has('age_months') && previous.episodeAge !== episodeAge;
+    const weightChanged = fromEpisode.has('actual_weight_kg') && previous.weightKey !== weightKey;
+    if (!ageChanged && !weightChanged) return;
+    // Discard the old result and any pending reply before the next paint.
+    revision.current += 1;
+    setValues(old => ({ ...old,
+      ...(ageChanged ? { age_months: episodeAge ?? '' } : {}),
+      ...(weightChanged ? { actual_weight_kg: episodeWeight === null ? '' : numericText(episodeWeight) } : {}),
+    }));
+    setResponse(undefined); setCalculation(undefined); setError(''); setBusy(false);
+  }, [episodeAge, episodeWeight, weightKey, fromEpisode]);
   const change = (field: string, entered: NumericEntry) => {
     numeric.remember(field, entered);
     const value = numericText(entered);
