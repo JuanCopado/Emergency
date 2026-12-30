@@ -53,6 +53,19 @@ class DischargeDocumentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             export_note_bytes(note, "pdf", display_decimal=" ")
 
+    def test_chinese_discrepancy_continuation_embeds_the_suffix(self):
+        from clinical_note_exporter import _pdf_block, _pdf_fonts
+        from reportlab.platypus import Paragraph
+        from reportlab.lib.styles import ParagraphStyle
+        font = _pdf_fonts(cjk=True)["EmergencyCJK"]
+        style = ParagraphStyle("continuation", fontName="Courier", fontSize=10, leading=14)
+        block = _pdf_block([Paragraph("Conflict", style)], 140, style, "zh")
+        repeated = Paragraph(block.repeat_header, style)
+        suffix = repeated.frags[-1]
+        self.assertEqual(suffix.text, "（续）")
+        self.assertEqual(suffix.fontName, "EmergencyCJK")
+        self.assertTrue(all(font.face.charToGlyph.get(ord(c)) for c in suffix.text))
+
     def test_cjk_padding_never_overlaps_prior_lines(self):
         from clinical_note_exporter import _pdf_fonts, _pdf_report_markup, simulation_banner
         from reportlab.platypus import Paragraph

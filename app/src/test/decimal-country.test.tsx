@@ -73,5 +73,9 @@ it.each(['ES','US'])('preserves a small positive rate on screen and print (%s)',
   act(()=>window.dispatchEvent(new Event('beforeprint')));
   expect(screen.getByTestId('calc-print-sheet').textContent).toContain('0'+sep+'00105');
   act(()=>window.dispatchEvent(new Event('afterprint')));
+  const reverse=screen.getAllByRole('radio',{hidden:true}).find(r=>(r as HTMLInputElement).value==='reverse');
+  fireEvent.click(reverse!);
+  fireEvent.change(screen.getByTestId('calc-rate'),{target:{value:'0.01'}});
+  expect(screen.getByTestId('dose-display').textContent?.trim()).toMatch(new RegExp('^0['+sep+']000095'));
   expect(displaySeparator('es_ES',null)).toBe(',');
 });

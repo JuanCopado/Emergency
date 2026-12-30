@@ -39,7 +39,8 @@ export function displayValue(value: number, locale: string): string {
 }
 
 export function displayNumber(value: number, locale: string, precision: number): string {
-  return displayDigits(formatNumber(value, locale, precision), locale);
+  const formatted = formatNumber(value, locale, precision);
+  return value > 0 && formatted === '0' ? displayValue(computedMagnitude(value), locale) : displayDigits(formatted,locale);
 }
 
 export function documentDisplay(locale: string, format: string) {

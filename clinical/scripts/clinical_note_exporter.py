@@ -943,7 +943,10 @@ def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
     first = paragraphs[0]
     header_text = getattr(first, "text", "") or ""
     # `text` is the already escaped markup of the first line: append the escaped suffix only.
-    repeat = header_text + html.escape(_CONTINUATION.get(language_key, _CONTINUATION["es"])) if _DISCREPANCY_HEADER.search(header_text) else None
+    suffix = html.escape(_CONTINUATION.get(language_key, _CONTINUATION["es"]))
+    if language_key == "zh":
+        suffix = f'<font name="EmergencyCJK">{suffix}</font>'
+    repeat = header_text + suffix if _DISCREPANCY_HEADER.search(header_text) else None
     return Block(list(paragraphs), repeat)
 
 
