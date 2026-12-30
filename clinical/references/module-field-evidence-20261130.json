@@ -5,14 +5,14 @@
  "method": "same-bullet citation heuristic over canonical module text; a pending field is a dose-like statement without an inline primary reference, not a proven error",
  "totals": {
   "modules": 133,
-  "with_dose_statements": 107,
-  "dose_statements": 2258,
+  "with_dose_statements": 108,
+  "dose_statements": 2259,
   "cited": 687,
-  "pending_fields": 1571,
+  "pending_fields": 1572,
   "by_support": {
    "all_cited_in_bullet": 7,
-   "module_primary_source_only": 100,
-   "no_dose_statements": 25,
+   "module_primary_source_only": 101,
+   "no_dose_statements": 24,
    "no_module_text": 1
   }
  },
@@ -1476,8 +1476,8 @@
     "First-line emergency options remain pregnancy-specific: IV labetalol **20 mg over 2 min**, then 40 mg after 10 min and 80 mg after another 10 min if still severe. This sequence totals 140 mg; if still severe, reassess an",
     "**Eclampsia/seizure prophylaxis:** magnesium sulfate is first-line. A common IV regimen supported by major obstetric guidance is **4--6 g IV loading over ~20--30 min**, followed by **1--2 g/h** maintenance; local protoco",
     "Monitor respiration, deep-tendon reflexes, urine output and renal function during magnesium therapy. With clinically significant magnesium toxicity/respiratory depression, stop magnesium, support ventilation and give **c",
-    "**3V-NG01 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; summarized",
-    "**3V-NG02 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; summarized",
+    "**3V-NG01 | UK · NICE NG126 · Ectopic pregnancy and miscarriage | 3V_N126.pdf pp. 5, 12–14, 19–22, 45** — The guideline covers women, trans men and non-binary people with complications in early pregnancy, up to 13 comple",
+    "**3V-NG02 | UK · NICE NG126 · Selected early pregnancy management and follow-up | 3V_N126.pdf pp. 5, 8, 25–26, 36–37, 39, 45** — This selection concerns women, trans men and non-binary people with complications of early ",
     "**3V-NG03 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda",
     "**3V-NG04 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda",
     "**3V-NG05 | Source: National Institute for Health and Care Excellence, Ectopic pregnancy and miscarriage: diagnosis and initial management, NG126, published 17 April 2019, updated 17 June 2026, United Kingdom; recommenda",
@@ -1734,10 +1734,12 @@
    "registry_primary_source": "ACEP emergency department observation services policy; JACEP Open observation units interim practice update and policy review; Joint Commission closed-loop communication of test results",
    "registry_status": "green",
    "bullets": 8,
-   "dose_statements": 0,
+   "dose_statements": 1,
    "cited": 0,
-   "pending_evidence_fields": [],
-   "field_support": "no_dose_statements"
+   "pending_evidence_fields": [
+    "**3X-RC02 | UK · RCEM · 3X_RCEM_2022.pdf pp. 14, 25 | Adult recovery and discharge examples** — Flumazenil and naloxone are likely to have shorter half-lives than their respective benzodiazepine or opiate agonists. After"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "status-epilepticus",

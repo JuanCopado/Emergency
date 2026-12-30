@@ -1,3 +1,5 @@
+30/12/2026 · IMP-12 · Revisar las selecciones adultas de RCEM 3X, NICE 3V y DGS 3W en seis líneas, sin modificar dosis ni activar uso clínico. Véase qa/ACTA_3X_3V_3W_20261230.md. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
+
 30/12/2026 · IMP-12 · Referencias 3Y, 3Z, 4A, 4C, 4E y 4F para revisión. D391 solo en acta. Sin cambios de dosis ni promoción clínica. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
 
 30/12/2026 · IMP-12 3B · #454 fusionada en 5ba132d4, mismo árbol que e744663e. V2.4 de 17 líneas de adultos sin dosis. Dosis y gases diferidos. Reservas de 3X, 3V y 3W en #209. Validación clínica pendiente. CLINICALLY_PENDING · NO_GO_CLINICAL_RELEASE · runtime_allowed=false.
