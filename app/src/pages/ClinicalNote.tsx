@@ -313,7 +313,8 @@ function ClinicalNoteEditor(){
  const [testsCalculator,setTestsCalculator]=useState<TestCalculatorId>('anion-gap');
  const [testsCandidate,setTestsCandidate]=useState<TestsCalcState|null>(null);
  const [testsResult,setTestsResult]=useState<ReviewedTestResult|null>(null);
- const [testsResultRevision,setTestsResultRevision]=useState(-1);
+ // Only a content edit expires the recorded result. Checking a review box is not an edit.
+ const [testsResultFresh,setTestsResultFresh]=useState(false);
  const [testsIssues,setTestsIssues]=useState<string[]>([]);
  const [testsError,setTestsError]=useState<string|null>(null);
  const [testsBusy,setTestsBusy]=useState(false);
@@ -328,11 +329,23 @@ function ClinicalNoteEditor(){
  const documentRevision=useRef(0);
  const diagnosticRequestId=useRef(0);
  const therapyRequestId=useRef(0);
+ const apiRequestId=useRef(0);
+ function beginApiRequest(){
+   const request=++apiRequestId.current;
+   const revision=noteRevision.current, documentVersion=documentRevision.current;
+   const owns=()=>active.current&&request===apiRequestId.current;
+   setApiBusy(true);
+   return {
+     current:()=>owns()&&revision===noteRevision.current&&documentVersion===documentRevision.current,
+     finish:()=>{if(owns()) setApiBusy(false);},
+   };
+ }
  const active=useRef(true);
  useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
  useEffect(()=>{
    if(draftLanguage===noteLanguage) return;
    setDraftLanguage(noteLanguage);
+   setTestsResultFresh(false);
    noteRevision.current+=1;
    setDiagnosticBusy(false);
    setClinicianReviewed(false);
@@ -443,7 +456,7 @@ function ClinicalNoteEditor(){
  const linkedRevisionRef=useRef(draftSession.draft.adultPlanRevision);linkedRevisionRef.current=draftSession.draft.adultPlanRevision;
  const linkedReviewRef=useRef(draftSession.draft.adultPlanReview);linkedReviewRef.current=draftSession.draft.adultPlanReview;
  const canSuggestTherapy=Boolean(age.trim()&&!numericStop&&!therapyWeightInvalid&&!privacyStop&&privacyAck&&!busy);
- const canValidateTherapy=Boolean(therapeuticPlan&&therapyCaseCurrent&&!privacyStop&&!numericStop&&!therapyWeightInvalid&&
+ const canValidateTherapy=Boolean(therapeuticPlan&&privacyAck&&therapyCaseCurrent&&!privacyStop&&!numericStop&&!therapyWeightInvalid&&
    THERAPEUTIC_SECTION_KEYS.every(key=>therapeuticPlan.sections[key].trim())&&
    therapyConfirmations.individualized&&therapyConfirmations.medication_safety_reviewed&&!busy);
  const noteLanguageKey=noteLanguage==='es-ES'?'es':noteLanguage==='pt-PT'?'pt':noteLanguage;
@@ -574,6 +587,7 @@ function ClinicalNoteEditor(){
    return appended===null?'added':appended?'updatedKept':'updated';
  }
  function touch(){
+   setTestsResultFresh(false);
    setPrivacyAck(false);
    invalidateReview();
  }
@@ -653,7 +667,7 @@ function ClinicalNoteEditor(){
  function changeTherapySelection(selection:TherapySelection){setTherapySelection(selection);touch();}
  function changePrivacy(checked:boolean){
    // A discharge-only edit invalidates document review, not the separate, unchanged plan.
-   if(checked && therapeuticReview) touchDischarge();
+   if(checked){documentRevision.current+=1;setClinicianReviewed(false);}
    else invalidateReview();
    setPrivacyAck(checked);
  }
@@ -701,7 +715,7 @@ function ClinicalNoteEditor(){
    if(prepVisibleFor(query)&&(checkedPrep.invalid.amount||checkedPrep.invalid.volume))throw new Error(therapyCopy.prepInvalid);
    const prepFacts=prepVisibleFor(query)?checkedPrep.facts:undefined;
    // A reviewed TESTS result of this note goes to the treatment flow as a confirmed, sourced parameter (no retyping).
-   const testsParameters=testsFlowParameters(testsResult,Boolean(testsResult&&testsResultRevision===noteRevision.current));
+   const testsParameters=testsFlowParameters(testsResult,Boolean(testsResult&&testsResultFresh));
    // Calculations the physician carried from FAST (values written and shown on screen) travel apart from TESTS results.
    const flowParameters={...(fastFlowParameters(fastCalcs)??{}),...(testsParameters??{})};
    // P1: the physician's explicit status and the entry origin are always sent; the module is resolved by the service.
@@ -736,7 +750,7 @@ function ClinicalNoteEditor(){
  const therapyAlertsEdited=Boolean(therapeuticPlan&&therapyCaseCurrent&&therapyEdited);
  latestNoteSnapshot.current=()=>{try{return noteRequestSnapshot(buildNote());}catch{return null;}};
  const testsCandidateCurrent=Boolean(testsCandidate&&testsCandidate.snapshot===latestNoteSnapshot.current());
- const testsResultCurrent=Boolean(testsResult&&testsResultRevision===noteRevision.current);
+ const testsResultCurrent=Boolean(testsResult&&testsResultFresh);
  // Prepare: the service reads the chosen report of this note; the result is bound to the note snapshot it came from.
  async function prepareTests(report:TestReportReference,calculator:TestCalculatorId=testsCalculator){
    const requestId=++testsRequestId.current;
@@ -777,7 +791,7 @@ function ClinicalNoteEditor(){
      // The new report changes the context: the previous receipt is revoked; the edited treatment is kept.
      touch();
      setTestsResult(response.result);
-     setTestsResultRevision(noteRevision.current);
+     setTestsResultFresh(true);
      setTestsCandidate(null);
    }catch(error){if(stillCurrent())setTestsError(connectionErrorMessage(error,ui)??(error instanceof Error?error.message:therapyCopy.errorValidate));}
    finally{if(requestId===testsRequestId.current)setTestsBusy(false);}
@@ -824,13 +838,13 @@ function ClinicalNoteEditor(){
    setTab('plan');
    if(!flowReady(query,selection)) return;
    invalidateReview();
-   const revision=noteRevision.current;
+   const revision=noteRevision.current, documentVersion=documentRevision.current;
    const requestId=++therapyRequestId.current;
    const queryInput=latestFlowQuery.current;
    let request:TherapeuticFlowRequest;
    try{request=buildFlowRequest(query,selection,infusion);}catch(error){setApiError(error instanceof Error?error.message:therapyCopy.errorSuggest);return;}
    const snapshot=flowRequestSnapshot(request);
-   const isCurrent=()=>active.current&&revision===noteRevision.current&&requestId===therapyRequestId.current&&queryInput===latestFlowQuery.current;
+   const isCurrent=()=>active.current&&revision===noteRevision.current&&documentVersion===documentRevision.current&&requestId===therapyRequestId.current&&queryInput===latestFlowQuery.current;
    setApiError('');setTherapyBusy('suggest');
    try{
      const response=await generateTherapeuticFlow(request);
@@ -872,9 +886,9 @@ function ClinicalNoteEditor(){
  }
  async function validateTherapy(){
    if(!canValidateTherapy||!therapeuticPlan) return;
-   const revision=noteRevision.current;
+   const revision=noteRevision.current, documentVersion=documentRevision.current;
    const requestId=++therapyRequestId.current;
-   const isCurrent=()=>active.current&&revision===noteRevision.current&&requestId===therapyRequestId.current;
+   const isCurrent=()=>active.current&&revision===noteRevision.current&&documentVersion===documentRevision.current&&requestId===therapyRequestId.current;
    const note=buildNote();
    const snapshot=therapyReviewSnapshot(note);
    setApiError('');setTherapyBusy('validate');
@@ -923,10 +937,11 @@ function ClinicalNoteEditor(){
  async function onUpload(file?:File,forcedKind?:string|null){
    if(!file) return;
    setUploadName(file.name); setDraftName(file.name);
-   setApiError(''); setApiBusy(true);
+   setApiError(''); const operation=beginApiRequest();
    try{
      const explicitKind=forcedKind===undefined?(draftKind==='Outro'?undefined:kindMap[draftKind]):(forcedKind??undefined);
      const prepared=await prepareClinicalUpload(file,explicitKind);
+     if(!operation.current()) return;
      const selected=Object.keys(kindMap).find(label=>kindMap[label]===prepared.kind)??'Outro';
      const id=prepared.upload_id;
      setMcdt(v=>[...v,{
@@ -936,8 +951,8 @@ function ClinicalNoteEditor(){
        sourceReference:`sha256:${prepared.sha256}`,
      }]);
      setDraftOfficial('');setDraftAi('');touch();setReviewFocus({id});
-   }catch(e){setApiError(uploadError(e,"Falha ao preparar upload clínico.",ui));setReviewFocus({id:'error'});}
-   finally{setApiBusy(false);}
+   }catch(e){if(!operation.current()) return;setApiError(uploadError(e,"Falha ao preparar upload clínico.",ui));setReviewFocus({id:'error'});}
+   finally{operation.finish();}
  }
  async function interpretCard(id:string){
    const card=mcdt.find(x=>x.id===id);
@@ -954,11 +969,12 @@ function ClinicalNoteEditor(){
      setApiError(ui("Reveja primeiro identificadores visíveis/burned-in."));
      return;
    }
-   setApiError('');setApiBusy(true);
+   setApiError('');const operation=beginApiRequest();
    try{
      const result=await interpretClinicalUpload(
        card.sourceFile,card.prepared,card.privacyChecked,card.burnedChecked
      );
+     if(!operation.current()) return;
      const prepared=result.prepared;
      setMcdt(v=>v.map(x=>x.id===id?{
        ...x,
@@ -973,8 +989,8 @@ function ClinicalNoteEditor(){
        state:'pending',
      }:x));
      touch();setReviewFocus({id});
-   }catch(e){setApiError(uploadError(e,"Falha na interpretação clínica configurada.",ui,true));setReviewFocus({id:'error'});}
-   finally{setApiBusy(false);}
+   }catch(e){if(!operation.current()) return;setApiError(uploadError(e,"Falha na interpretação clínica configurada.",ui,true));setReviewFocus({id:'error'});}
+   finally{operation.finish();}
  }
  function addManualMcdt(){
    if(!draftName.trim()&&!draftOfficial.trim()&&!draftAi.trim()) return;
@@ -990,9 +1006,8 @@ function ClinicalNoteEditor(){
    setApiError('');
    if(card.prepared){
      if(card.prepared.privacy.status==='STOP'){setApiError(ui("STOP de privacidade no ficheiro: remova os identificadores antes de aceitar."));return;}
-     const revision=noteRevision.current;
-     const isCurrent=()=>active.current&&revision===noteRevision.current;
-     setApiBusy(true);
+     const operation=beginApiRequest();
+     const isCurrent=operation.current;
      try{
        const result=await acceptClinicalUpload(buildNote(),card.prepared,
          {official_report:card.official||null,ai_interpretation:card.ai||null,
@@ -1006,7 +1021,7 @@ function ClinicalNoteEditor(){
        setMcdt(v=>v.map(x=>x.id===id?{...x,state:'accepted'}:x));
        touch();setReviewFocus({id});
      }catch(e){if(isCurrent()){setApiError(uploadError(e,"Não foi possível aceitar o MCDT.",ui));setReviewFocus({id:'error'});}}
-     finally{setApiBusy(false);}
+     finally{operation.finish();}
      return;
    }
    if(privacyStop){setApiError(ui("STOP de privacidade: resolva os identificadores antes de aceitar."));return;}
@@ -1040,7 +1055,7 @@ function ClinicalNoteEditor(){
      const result=await analyzeClinicalNote(note);
      if(!isCurrent()) return;
      if(result.blocked){setApiError(result.issues.map(x=>x.message).join(' · ')||ui("Análise bloqueada."));return;}
-     setAssessment(result.assessment);setPrivacyAck(false);
+     setAssessment(result.assessment);setPrivacyAck(false);setTestsResultFresh(false);
      setAssessmentLanguage(note.language);
      setDiagnosticAlerts([
        ...(result.signals||[]).map(x=>({severity:x.weight>=2?'RED_FLAG':'ALERT',code:x.code,message:x.label})),
@@ -1057,13 +1072,12 @@ function ClinicalNoteEditor(){
  }
  async function doExport(format:'docx'|'pdf'|'json',part:ExportDocument='full'){
    if (exportBlocked) return;
-   const revision=noteRevision.current,documentVersion=documentRevision.current;
    const planCourseTransfer=finalPlanTransferred&&workspacePlanTransfer&&finalPlanSource.evolution.length&&format!=='json'&&part!=='patient'
      ? {field:workspacePlanTransfer.field,source_text:workspacePlanTransfer.sourceText,evolution:finalPlanSource.evolution} : undefined;
    const linkedRevision=linkedRevisionRef.current,linkedReview=linkedReviewRef.current;
-   const isCurrent=()=>active.current&&revision===noteRevision.current&&documentVersion===documentRevision.current&&
+   setApiError('');const operation=beginApiRequest();
+   const isCurrent=()=>operation.current()&&
      linkedRevision===linkedRevisionRef.current&&linkedReview===linkedReviewRef.current;
-   setApiError('');setApiBusy(true);
    try{
      let note=buildNote(true);
      if(canPrepareLinkedExport&&!therapyReviewValid){note=await linkedExportBridge.current.prepare(note,draftSession.draft,workspaceCopy.labels);if(!isCurrent())return;}
@@ -1082,7 +1096,7 @@ function ClinicalNoteEditor(){
        setApiError(connectionErrorMessage(e,ui)??(e instanceof Error?e.message:ui("Exportação bloqueada pelo backend.")));
      }
    }
-   finally{setApiBusy(false);}
+   finally{operation.finish();}
  }
  const card='rounded-2xl border border-border bg-surface p-4 shadow-card';
  const timelineItems=timeline.slice().reverse();
@@ -1223,8 +1237,8 @@ function ClinicalNoteEditor(){
     <MedicationReviewCard allergies={allergies} meds={meds} plan={therapeuticPlan ? THERAPEUTIC_SECTION_KEYS.map(key => therapeuticPlan.sections[key]).join('\n\n') : plan} planState={!therapeuticPlan?'free':!therapyCaseCurrent?'stale':therapyReviewValid?'structured_reviewed':'structured_pending'}/>
     {!flowQuery.trim()&&problems.trim()!==''&&<div className={card} data-testid="diagnosis-to-treatment"><p className="text-sm text-muted">{ui('Los problemas activos que escribió están disponibles para el tratamiento. Se copian solo si usted lo indica y puede editarlos.')}</p><button type="button" className="btn-ghost mt-2 min-h-[44px]" onClick={()=>changeFlowQuery((problems.trim().split(/\r?\n/)[0]??'').slice(0,400))}>{ui('Usar el primer problema activo como consulta de tratamiento')}</button></div>}
     <TherapeuticPlanPanel
-      flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:changeFlowQuery,coexisting:flowCoexisting,onCoexisting:setFlowCoexisting,canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
-        diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);touch();},
+      flow={{testsFacts:testsResult&&testsResultCurrent?[`${testsResult.calculator}: ${testsResult.value} ${testsResult.unit}`]:[],query:flowQuery,onQuery:changeFlowQuery,coexisting:flowCoexisting,onCoexisting:value=>{setFlowCoexisting(value);touch();},canRun:flowCanRun,busy:therapyBusy!==null,onRun:()=>void runFlow(flowQuery),
+        diagnosisStatus:flowDiagnosisStatus,onDiagnosisStatus:status=>{setFlowDiagnosisStatus(status);setPrivacyAck(false);invalidateReview();},
         onNumericEdit:touch,prep:flowPrep,onPrep:next=>{setFlowPrep(next);touch();},prepVisible:prepVisibleFor(flowQuery),
         onInfusion:patch=>{const next=mergeInfusionPatch(infusionInputs,patch);setInfusionInputs(next);void runFlow(flowQuery,therapySelection,next);},
         result:flowResult,stale:flowStale,currentPlan:therapeuticPlan,canApply:flowCanApply,applyReplaces:Boolean(therapeuticPlan),
@@ -1235,7 +1249,7 @@ function ClinicalNoteEditor(){
       selection={therapySelection} catalog={therapyCatalog} catalogError={therapyCatalogError}
       onSelection={changeTherapySelection} weight={noteEntry('therapyWeight',therapyWeight,'kg')} weightInvalid={therapyWeightInvalid}
       onWeight={value=>setNoteNumber('therapyWeight',value,'kg')} allergiesReviewed={therapyAllergiesReviewed}
-      onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);touch();}} recordedAllergies={allergies}
+      onAllergiesReviewed={checked=>{setTherapyAllergiesReviewed(checked);setPrivacyAck(false);invalidateReview();}} recordedAllergies={allergies}
       privacyReviewed={privacyAck} onPrivacyReviewed={changePrivacy}
       canSuggest={regenerateFromFlowQuery?flowCanRun&&Boolean(flowQuery.trim()):canSuggestTherapy&&Boolean(therapySelection.label.trim())}
       busy={therapyBusy} onSuggest={()=>void (regenerateFromFlowQuery?runFlow(flowQuery):requestTherapy())}
@@ -1302,7 +1316,13 @@ function ClinicalNoteEditor(){
     <div className="flex flex-wrap items-center gap-2">
       <h1 className="me-auto min-w-0 text-xl font-extrabold">{t('nav.clinicalNote')}</h1>
       <button type="button" className="btn-ghost !px-3" onClick={()=>{
-        if(!draftSession.hasContent || window.confirm(t('noteDraft.discardConfirm'))) draftSession.reset();
+        if(!draftSession.hasContent || window.confirm(t('noteDraft.discardConfirm'))){
+          apiRequestId.current+=1;
+          noteRevision.current+=1;
+          setApiBusy(false);
+          setTestsResult(null);setTestsResultFresh(false);
+          draftSession.reset();
+        }
       }}>{t('noteDraft.new')}</button>
     </div>
     <div className="mt-2 flex flex-wrap gap-1.5 text-xs" data-testid="note-status">

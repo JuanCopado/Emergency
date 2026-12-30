@@ -79,6 +79,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByLabel('He revisado las alergias de este caso', { exact: true }).check();
   await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
   await page.getByLabel('He retirado identificadores', { exact: false }).check();
+  assert.match(await page.getByTestId('flow-tests-facts').innerText(), /25 mmol\/L/);
   await page.getByRole('button', { name: copy.flowRun, exact: true }).click();
   const proposal = page.getByTestId('flow-infusion-proposal').first();
   await page.getByRole('button', { name: copy.flowDoseConfirm.replace('{dose}', '5'), exact: true }).click();

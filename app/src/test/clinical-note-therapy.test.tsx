@@ -316,6 +316,7 @@ describe('Exact therapeutic plan review', () => {
     vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => withRules(request));
     await openPlan();
     fireEvent.change(screen.getByTestId('flow-coexisting'), { target: { value: ' SYNTHETIC_CKD \n\nSYNTHETIC_DM2 ' } });
+    recheckPrivacy();
     await generate();
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
     expect(request.facts?.coexisting_diagnoses).toEqual(['SYNTHETIC_CKD', 'SYNTHETIC_DM2']);
@@ -892,4 +893,33 @@ describe('Exact therapeutic plan review', () => {
     expect(Object.values(THERAPY_COPY[lang]).every(value=>value.trim())).toBe(true);
     await screen.findByRole('option', { name: 'SYNTHETIC_REFERENCE' });
   });
+});
+
+it('does not revive a reviewed plan by undoing a coexisting diagnosis edit', async()=>{
+  await openPlan(); await generate(); await validate();
+  const input=screen.getByTestId('flow-coexisting');
+  for(const value of ['SYNTHETIC','']) fireEvent.change(input,{target:{value}});
+  expect(screen.getByRole('checkbox',{name:THERAPY_COPY.es.privacy})).not.toBeChecked();
+  expect(screen.queryByRole('button',{name:'Pauta validada'})).toBeNull();
+  reviewForExport();
+  expect(screen.getByRole('button',{name:'JSON'})).toBeDisabled();
+});
+
+it('rejects an in-flight validation on discharge edit and requires privacy before retry', async()=>{
+  let resolve!: (value: Awaited<ReturnType<typeof api.validateTherapeuticPlan>>) => void;
+  const pending = new Promise<Awaited<ReturnType<typeof api.validateTherapeuticPlan>>>(done=>{resolve=done;});
+  vi.mocked(api.validateTherapeuticPlan).mockReturnValueOnce(pending);
+  await openPlan(); await generate(); confirm();
+  fireEvent.click(screen.getByRole('button',{name:'Validar pauta'}));
+  expect(api.validateTherapeuticPlan).toHaveBeenCalledOnce();
+  tab('discharge');
+  const field=within(screen.getByTestId('discharge-editor')).getAllByRole('textbox')[0]!;
+  fireEvent.change(field,{target:{value:'SYNTHETIC'}});
+  await act(async()=>{resolve({blocked:false,issues:[],review:syntheticTherapeuticReview()});await pending;});
+  tab('export');
+  expect(screen.getByRole('checkbox',{name:/El médico ha revisado/})).not.toBeChecked();
+  tab('plan');
+  expect(screen.getByRole('button',{name:'Validar pauta'})).toBeDisabled();
+  recheckPrivacy();
+  expect(screen.getByRole('button',{name:'Validar pauta'})).toBeEnabled();
 });
