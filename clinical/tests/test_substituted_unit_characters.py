@@ -14,6 +14,12 @@ matter of care: a reviewer cannot see a code point. Three ranges are refused.
 * U+FFFD: a decoding error that already lost the original character.
 * U+3380-U+33DF: CJK squared units ("\u3395" is one character, not "\u00b5g"),
   which look like a unit but match no search for one.
+* C0 and C1 controls other than tab, newline and carriage return. A fourth
+  extraction failure shifts printable ASCII by a fixed offset: the Infarmed
+  approval stamp comes out as "$3529$'2(0", which is "APROVADOEM" shifted by
+  +0x1D, and the space of the original arrives as U+0003. The shifted letters
+  are ordinary ASCII and no range can catch them, but the control character
+  they drag along is detectable, which is why this range is here.
 
 Both encodings of micro (U+00B5 and U+03BC) are legitimate and are NOT refused
 here: the canon quotes sources literally and the app normalizes on input. They
@@ -29,6 +35,10 @@ REFUSED = (
     ("Private Use Area", 0xE000, 0xF8FF),
     ("replacement character", 0xFFFD, 0xFFFD),
     ("CJK squared unit", 0x3380, 0x33DF),
+    ("C0 control", 0x00, 0x08),
+    ("C0 control", 0x0B, 0x0C),
+    ("C0 control", 0x0E, 0x1F),
+    ("C1 control", 0x7F, 0x9F),
 )
 
 
