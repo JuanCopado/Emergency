@@ -16,20 +16,20 @@
       "bytes_lf": 9354
     },
     "clinical/modules/clinical-scores-calculators.md": {
-      "sha256_lf": "c7830fc5f6a7b81a49feb23c73240deceafd0c5753579a83452911997ad14d47",
-      "bytes_lf": 6020
+      "sha256_lf": "cc703ded9b5cb7655201336073a6bfa47f9bff3ada23cabf03fb3e6bb68195ef",
+      "bytes_lf": 6519
     },
     "clinical/modules/disposition-crosscutting.md": {
-      "sha256_lf": "56872139cf6b8b77e4964b072a5fb45051daeb5ae57b89d4b85d8ef90210a295",
-      "bytes_lf": 141760
+      "sha256_lf": "7703351f2fc4cf49ce67d2d1011da5a071679f95d4637d5ed7268bca5d1c7b36",
+      "bytes_lf": 143591
     },
     "clinical/modules/documentation-governance.md": {
-      "sha256_lf": "884d70a5403efffcb49ce01c5bbbc83fea81f361f61be5cd466bb37370c4e6f8",
-      "bytes_lf": 12595
+      "sha256_lf": "d8ab5df80e9ffc6535f9e339056e4ab1b0b828c4c9dbb29c0ab1c9870fdc93dc",
+      "bytes_lf": 13771
     },
     "clinical/modules/image-modalities.md": {
-      "sha256_lf": "141fe500242e6908b1aa884c7c1db614fbcda6cc0b11b607f093dd5ce4b3613b",
-      "bytes_lf": 26576
+      "sha256_lf": "01399bc28a63a451bfa0690e89a205f8d0815ab92e26d27bcf5cb9159e349531",
+      "bytes_lf": 28712
     },
     "clinical/modules/infection-respiratory.md": {
       "sha256_lf": "0cbadd922efcbf858e898dfbad97e263c76c10600fa13add03ce86691732cc68",

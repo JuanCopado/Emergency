@@ -99,11 +99,12 @@ class ImagingReportAndTransmissionLines(unittest.TestCase):
             self.assertIsNone(re.search(r'\d', body), start)
             self.assertIsNone(re.search(r'\b(?:mg|mcg|mL|lux|cm|minutes?)\b', body), start)
 
-    def test_the_three_lines_close_the_section_and_earlier_lines_stay(self):
+    def test_three_original_lines_and_two_technical_references_in_order(self):
         section = bullets(CT)
-        self.assertEqual([x[2:9] for x in section[-3:]], ['3Z-RP01', '3Z-RP02', '3Z-AC01'])
-        self.assertEqual(len(section), 14)
-        self.assertTrue(section[-4].startswith('When hemorrhage and mass effect coexist'))
+        self.assertEqual([x[2:9] for x in section[11:14]], ['3Z-RP01', '3Z-RP02', '3Z-AC01'])
+        self.assertEqual(len(section), 16)
+        self.assertEqual([x[2:9] for x in section[14:]], ['3Z-CT01', '3Z-MR01'])
+        self.assertTrue(section[10].startswith('When hemorrhage and mass effect coexist'))
 
     def test_the_frozen_rag_source_is_untouched(self):
         raw = (ROOT / 'modules/clinical-images.md').read_bytes().replace(b'\r\n', b'\n')

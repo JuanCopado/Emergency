@@ -28,6 +28,7 @@ Registro único reutilizable de escalas clínicas y fórmulas médicas para urge
 - FA -> `cha2ds2-vasc` o `cha2ds2-va` según guía + `has-bled`/alternativa seleccionada.
 - TEP -> `wells-pe`, `perc`, `years-pe`, `pesi`/`spesi`, `hestia`.
 - Sepsis adulto -> `sofa`, `news2`; `qsofa` solo como señal pronóstica/contextual, no como cribado único.
+- **4F | Original SOFA** — The ESICM working group designed the Sepsis-related Organ Failure Assessment to describe how dysfunction in each organ evolves over time. The original report distinguishes that purpose from predicting outcomes and leaves the criteria open to revision as data accumulate. [Vincent et al., Intensive Care Medicine, 1996](https://doi.org/10.1007/BF01709751), meeting report, printed pp. 707–708 and 710, PDF pp. 1–2 and 4, consensus objectives, Table 2 and conclusion.
 - Sepsis pediátrica -> `phoenix-sepsis` como criterio contemporáneo; `psofa`/`pelod2` como complementos UCI.
 - TCE pediátrico -> `pecarn-head-injury`.
 - HDA -> `glasgow-blatchford`, `aims65`, `rockall`.
