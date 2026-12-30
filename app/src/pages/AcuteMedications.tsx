@@ -141,7 +141,12 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       setBusy(true);
       const data = await post<Outcome>('calculate', body);
       if (revision.current === current) {
-        const blocked = data.blocked !== false || data.alerts.some(a => a.severity === 'STOP');
+        if (!Array.isArray(data?.alerts) || data.alerts.some(a => !a || typeof a.code !== 'string' || typeof a.message !== 'string')) {
+          throw new Error(ui("Cálculo bloqueado"));
+        }
+        const blocked = data.blocked !== false || data.alerts.some(a =>
+          !a.severity?.trim() || a.severity.trim().toUpperCase() === 'STOP' || /^STOP\b/i.test(a.message.trimStart()));
+
         setOutcome(blocked ? {blocked:true,alerts:data.alerts} : data);
         setCalculation(blocked ? undefined : body);
       }

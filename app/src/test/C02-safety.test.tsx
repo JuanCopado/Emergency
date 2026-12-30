@@ -155,3 +155,13 @@ it.each(LANGUAGES.map(l=>l.code))('%s repeats focus and rejects both contradicto
     expect(screen.queryByTestId('acute-export')).toBeNull();
   }
 });
+
+it.each([{blocked:true}, {blocked:false,alerts:[{message:'STOP: SYNTHETIC',code:'review'}]},
+  {blocked:false,alerts:[null]}])('rejects malformed alert contracts %#',async payload=>{
+  vi.spyOn(globalThis,'fetch').mockResolvedValueOnce(response(catalog))
+    .mockResolvedValueOnce(response({...payload,result}));
+  await mount();enter('70');calculate();
+  expect(await screen.findByRole('alert')).toBeVisible();
+  expect(screen.queryByRole('checkbox')).toBeNull();
+  expect(screen.queryByTestId('acute-export')).toBeNull();
+});
