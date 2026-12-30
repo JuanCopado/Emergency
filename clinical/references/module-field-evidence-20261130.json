@@ -6,12 +6,12 @@
  "totals": {
   "modules": 133,
   "with_dose_statements": 107,
-  "dose_statements": 2253,
+  "dose_statements": 2258,
   "cited": 687,
-  "pending_fields": 1566,
+  "pending_fields": 1571,
   "by_support": {
-   "all_cited_in_bullet": 8,
-   "module_primary_source_only": 99,
+   "all_cited_in_bullet": 7,
+   "module_primary_source_only": 100,
    "no_dose_statements": 25,
    "no_module_text": 1
   }
@@ -2469,21 +2469,27 @@
    "module_id": "ophthalmology-emergencies",
    "registry_primary_source": "College of Optometrists chemical eye trauma CMG; AAO open-globe assessment/preoperative management; AAO-hosted EyeWiki chemical injury clinical resource; College of Optometrists primary angle closure CMG; AHA central retinal artery occlusion scientific statement; AAO posterior vitreous detachment/retinal breaks/lattice PPP; College of Optometrists orbital/preseptal cellulitis CMG; College of Optometrists postoperative endophthalmitis CMG; BSR giant cell arteritis executive summary",
    "registry_status": "green",
-   "bullets": 8,
-   "dose_statements": 1,
+   "bullets": 12,
+   "dose_statements": 3,
    "cited": 1,
-   "pending_evidence_fields": [],
-   "field_support": "all_cited_in_bullet"
+   "pending_evidence_fields": [
+    "**3B-OR01 | Source: NHS FORTH VALLEY, Orbital and Pre-Septal (Peri-Orbital) Cellulitis Adult Protocol, Current Issue Date 21/10/2024; Version 2.0, 29/03/2024 (footer), country not printed; summarized in this project's ow",
+    "**3B-OR04 | Source: NHS FORTH VALLEY, Orbital and Pre-Septal (Peri-Orbital) Cellulitis Adult Protocol, Current Issue Date 21/10/2024; Version 2.0, 29/03/2024 (footer), country not printed; summarized in this project's ow"
+   ],
+   "field_support": "module_primary_source_only"
   },
   {
    "module_id": "ent-emergencies",
    "registry_primary_source": "ENTUK/BLA adult acute severe sore throat guideline; Oxford University Hospitals serious deep neck space infection guidance; AAO-HNSF clinical practice guideline epistaxis; NICE NG98 adult hearing loss recommendations",
    "registry_status": "green",
-   "bullets": 12,
-   "dose_statements": 2,
+   "bullets": 25,
+   "dose_statements": 5,
    "cited": 1,
    "pending_evidence_fields": [
-    "Sudden hearing loss not explained by external/middle-ear disease needs time-critical ENT assessment. NICE NG98: onset over 3 days or less within the past 30 days requires review within 24 hours. New focal neurological fi"
+    "Sudden hearing loss not explained by external/middle-ear disease needs time-critical ENT assessment. NICE NG98: onset over 3 days or less within the past 30 days requires review within 24 hours. New focal neurological fi",
+    "**3B-EN05 | Source: NICE, Hearing loss in adults: assessment and management (NG98), published 21 June 2018, last updated 2 October 2023, minor changes March 2025, country not printed on cover; summarized in this project'",
+    "**3B-EN06 | Source: NICE, Hearing loss in adults: assessment and management (NG98), published 21 June 2018, last updated 2 October 2023, minor changes March 2025, country not printed on cover; summarized in this project'",
+    "**3B-EN07 | Source: NICE, Hearing loss in adults: assessment and management (NG98), published 21 June 2018, last updated 2 October 2023, minor changes March 2025, country not printed on cover; summarized in this project'"
    ],
    "field_support": "module_primary_source_only"
   },

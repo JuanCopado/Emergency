@@ -4,8 +4,8 @@
   "hash_mode": "UTF8 LF-normalized source bytes",
   "files": {
     "STATE.md": {
-      "sha256_lf": "6ebbb8958aecda366420cfd5edf45a08b49cacd7e47dee26041ba8cffcf92775",
-      "bytes_lf": 21420
+      "sha256_lf": "1c23eeb901e98bd7a1a776e56ecd04c09d343a18ef1fe3f04102ad6da227c24a",
+      "bytes_lf": 21572
     },
     "clinical/modules/cardiovascular.md": {
       "sha256_lf": "be42dd2f4ad3fd157f6e7283883043b863f5b1c065b5433234ec116765b4acd4",
@@ -20,8 +20,8 @@
       "bytes_lf": 6020
     },
     "clinical/modules/disposition-crosscutting.md": {
-      "sha256_lf": "5d763e28d2536221f24adcec26a5eadc52de356f68b479a25c4ed8fc4fd219e6",
-      "bytes_lf": 124126
+      "sha256_lf": "56872139cf6b8b77e4964b072a5fb45051daeb5ae57b89d4b85d8ef90210a295",
+      "bytes_lf": 141760
     },
     "clinical/modules/documentation-governance.md": {
       "sha256_lf": "884d70a5403efffcb49ce01c5bbbc83fea81f361f61be5cd466bb37370c4e6f8",
