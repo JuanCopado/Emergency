@@ -109,9 +109,9 @@ async function clinicalFlow(page, base, lang) {
   await moduleSelect.selectOption('acute-severe-asthma');
   await page.getByRole('textbox', { name: copy.weight, exact: true }).fill('70');
   await page.getByLabel(copy.allergies, { exact: true }).check();
-  await page.getByLabel(copy.privacy, { exact: true }).check();
   // Unified flow: a plan is prepared only for a diagnosis the physician explicitly establishes.
   await page.getByRole('radio', { name: copy.statusEstablished, exact: true }).check();
+  await page.getByLabel(copy.privacy, { exact: true }).check();
   const generated = await apiAction(page, '/api/clinical-note/therapy/flow', () => page.getByRole('button', { name: copy.suggest, exact: true }).click());
   assert.equal(generated.data.plan.medication_safety.actionable, false);
   await page.getByTestId('note-tab-export').click();
@@ -121,6 +121,8 @@ async function clinicalFlow(page, base, lang) {
   for (const key of ['initial_actions', 'medications', 'monitoring', 'reassessment', 'disposition']) {
     await page.getByRole('textbox', { name: copy[key], exact: true }).fill(`SYNTHETIC NON-PRESCRIBING QA ${key}; no treatment or real patient.`);
   }
+  assert.equal(await page.getByLabel(copy.privacy, { exact: true }).isChecked(), false);
+  await page.getByLabel(copy.privacy, { exact: true }).check();
   await page.getByLabel(copy.individualized, { exact: true }).check();
   assert(await validateButton(page, copy).isDisabled(), 'Missing safety confirmation must block review');
   await page.getByLabel(copy.safety, { exact: true }).check();

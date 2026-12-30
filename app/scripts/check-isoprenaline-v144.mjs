@@ -17,9 +17,9 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByTestId('note-tab-history').click();
   await page.getByLabel('Edad', { exact: true }).fill('70');
   await page.getByTestId('note-tab-plan').click();
-  await page.getByLabel('He retirado identificadores', { exact: false }).check();
   await page.getByLabel('He revisado las alergias de este caso', { exact: true }).check();
   await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
+  await page.getByLabel('He retirado identificadores', { exact: false }).check();
   await page.getByRole('button', { name: copy.flowRun, exact: true }).click();
   const proposal = page.getByTestId('flow-infusion-proposal').first();
   // The fixed initial dose is offered beside the request; nothing is calculated before it is confirmed.
@@ -48,6 +48,9 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await proposal.getByRole('button', { name: '×1', exact: true }).click();
   await page.waitForFunction(() => /75 mL\/h · 4 mcg\/mL/.test(document.body.innerText));
   await proposal.getByLabel(copy.infusionDoseInput).fill('7.5');
+  const privacy = page.getByLabel('He retirado identificadores', { exact: false });
+  assert.equal(await privacy.isChecked(), false);
+  await privacy.check();
   await proposal.getByRole('button', { name: copy.infusionRecalculate ?? 'Recalcular con estos valores' }).click();
   await page.waitForFunction(() => /112,5 mL\/h · 4 mcg\/mL/.test(document.body.innerText));
   report.journeys.push({ id: 'isoprenaline-dose-change', value: '112.5 mL/h' });
@@ -58,6 +61,7 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByRole('button', { name: 'Editar pauta', exact: true }).click();
   const section = page.getByRole('textbox', { name: 'Reevaluación', exact: true });
   await section.fill(MARKER);
+  await page.getByLabel('He retirado identificadores', { exact: false }).check();
   await page.getByLabel('He revisado el caso actual y la pauta completa', { exact: false }).check();
   await page.getByLabel('He aplicado la seguridad farmacológica central', { exact: false }).check();
   await page.getByRole('button', { name: /^(?:Validar pauta|Validar cambios)$/ }).click();

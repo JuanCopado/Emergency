@@ -530,7 +530,7 @@ function ClinicalNoteEditor(){
    return {restored:[...restored,...collections.restored],preserved:[...preserved,...collections.preserved]};
  }
  // Discharge documents are written after the plan: they need a new note review but do not change the clinical case.
- function touchDischarge(){documentRevision.current+=1;setClinicianReviewed(false);}
+ function touchDischarge(){setPrivacyAck(false);documentRevision.current+=1;setClinicianReviewed(false);}
  // Work 07/12 (70721ee4): explicit, clinician-initiated label after a line the clinician added; the statement itself is kept verbatim.
  // Work 07/12 (391f94f7): the label is inserted right after the stale value it resolves (`at`, an offset in the trimmed line),
  // so it cannot be read as a label for another field of the same line. The clinician's words are kept as written.
@@ -574,6 +574,10 @@ function ClinicalNoteEditor(){
    return appended===null?'added':appended?'updatedKept':'updated';
  }
  function touch(){
+   setPrivacyAck(false);
+   invalidateReview();
+ }
+ function invalidateReview(){
    noteRevision.current+=1;
    // The previous request is obsolete; allow analysis of the edited note.
    setDiagnosticBusy(false);
@@ -647,7 +651,12 @@ function ClinicalNoteEditor(){
  }
  const patientPlaceholders=[discharge.instructions,discharge.followUp,discharge.warningSigns,discharge.treatment].some(text=>PLACEHOLDER.test(text));
  function changeTherapySelection(selection:TherapySelection){setTherapySelection(selection);touch();}
- function changePrivacy(checked:boolean){setPrivacyAck(checked);touch();}
+ function changePrivacy(checked:boolean){
+   // A discharge-only edit invalidates document review, not the separate, unchanged plan.
+   if(checked && therapeuticReview) touchDischarge();
+   else invalidateReview();
+   setPrivacyAck(checked);
+ }
  function changeTherapySection(key:keyof TherapeuticSections,value:string){
    setTherapeuticPlan(current=>current?{...current,sections:{...current.sections,[key]:value}}:null);
    touch();
@@ -814,7 +823,7 @@ function ClinicalNoteEditor(){
  async function runFlow(query:string,selection:TherapySelection=therapySelection,infusion:InfusionPatch=infusionInputs){
    setTab('plan');
    if(!flowReady(query,selection)) return;
-   touch();
+   invalidateReview();
    const revision=noteRevision.current;
    const requestId=++therapyRequestId.current;
    const queryInput=latestFlowQuery.current;
@@ -1031,7 +1040,7 @@ function ClinicalNoteEditor(){
      const result=await analyzeClinicalNote(note);
      if(!isCurrent()) return;
      if(result.blocked){setApiError(result.issues.map(x=>x.message).join(' · ')||ui("Análise bloqueada."));return;}
-     setAssessment(result.assessment);
+     setAssessment(result.assessment);setPrivacyAck(false);
      setAssessmentLanguage(note.language);
      setDiagnosticAlerts([
        ...(result.signals||[]).map(x=>({severity:x.weight>=2?'RED_FLAG':'ALERT',code:x.code,message:x.label})),
@@ -1200,7 +1209,7 @@ function ClinicalNoteEditor(){
           <p className="mt-1 text-xs text-muted">{ui("Módulos:")} {d.source_modules.join(' · ')}</p>
           <button type="button" className="btn-ghost mt-3" disabled={busy} onClick={()=>{
             const selection:TherapySelection={label:d.diagnosis,module_id:d.source_modules[0]??null,selection:'diagnostic'};
-            changeTherapySelection(selection);void requestTherapy(selection);
+            setTherapySelection(selection);invalidateReview();void requestTherapy(selection);
           }}>{therapyCopy.suggest}</button>
         </div>)}</div> : <p className="mt-3 text-sm text-muted">{ui("Sem resultado executado/aceite.")}</p>}
       </div>)}

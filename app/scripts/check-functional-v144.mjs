@@ -47,6 +47,7 @@ async function reviewSyntheticPlan(page) {
   let drafted;
   for (let index = 1; index < optionCount; index += 1) {
     await reference.selectOption({ index });
+    await page.getByLabel('He retirado identificadores', { exact: false }).check();
     const generation = page.waitForResponse(r => r.url().endsWith('/api/clinical-note/therapy/flow'));
     await page.getByRole('button', { name: 'Preparar pauta', exact: true }).click();
     const draft = await generation;
@@ -59,6 +60,7 @@ async function reviewSyntheticPlan(page) {
   for (const label of ['Actuaciones iniciales', 'Medicación y pauta completa', 'Monitorización', 'Reevaluación', 'Destino y seguimiento']) {
     await page.getByRole('textbox', { name: label, exact: true }).fill(`Synthetic QA ${label}; no prescription or real patient.`);
   }
+  await page.getByLabel('He retirado identificadores', { exact: false }).check();
   await page.getByRole('checkbox', { name: 'He revisado el caso actual y la pauta completa', exact: false }).check();
   await page.getByRole('checkbox', { name: 'He aplicado la seguridad farmacológica central', exact: false }).check();
   const validation = page.waitForResponse(r => r.url().endsWith('/api/clinical-note/therapy/validate'));

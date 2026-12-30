@@ -49,6 +49,11 @@ async function openPlan(months = false) {
   fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.allergies }));
   fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.privacy }));
 }
+function recheckPrivacy(){
+  const privacy = screen.getByRole('checkbox', {name:THERAPY_COPY.es.privacy});
+  expect(privacy).not.toBeChecked();
+  fireEvent.click(privacy);
+}
 async function generate() {
   fireEvent.click(screen.getByRole('button', { name: 'Preparar pauta' }));
   await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
@@ -80,6 +85,7 @@ describe('Exact therapeutic plan review', () => {
     tab('history');
     fireEvent.change(screen.getByLabelText(/^Alergias/), { target: { value: 'penicilina\nmetformina' } });
     tab('plan');
+    recheckPrivacy();
     await generate();
     fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
     change('Medicación y pauta completa', 'No administrar:\n- metformina 500 mg cada 12 h');
@@ -139,6 +145,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByTestId('free-text-structure'));
     fireEvent.click(screen.getByTestId('free-text-apply'));
     tab('plan');
+    recheckPrivacy();
     await generate();
     await validate();
     const clinicalTimeline = [{ time_label: '', event: course, source: 'texto-libre:evolution' }];
@@ -155,6 +162,7 @@ describe('Exact therapeutic plan review', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByTestId('final-plan-apply'));
     expect(screen.getByTestId('final-plan-undo')).toHaveFocus();
+    recheckPrivacy();
     expect(screen.getByTestId('medication-review')).toHaveTextContent(/amoxicilina.*alergia a.*penicilina/i);
     expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument();
     reviewForExport();
@@ -215,6 +223,7 @@ describe('Exact therapeutic plan review', () => {
       response.plan!.sections.reassessment = 'Reevaluación: completar control';
       return response;
     });
+    recheckPrivacy();
     await generate();
     expect(screen.getByTestId('medication-review')).toHaveTextContent('metformina');
     expect(screen.getByTestId('medication-review')).toHaveTextContent('enalapril');
@@ -226,6 +235,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.change(screen.getByTestId('final-plan-target'), { target: { value: 'disposition' } });
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByTestId('final-plan-apply'));
+    recheckPrivacy();
     expect(screen.getByTestId('medication-review')).toHaveTextContent('metformina');
     expect(screen.getByTestId('medication-review')).not.toHaveTextContent('enalapril');
 
@@ -280,6 +290,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
     change('Medicación y pauta completa', 'SYNTHETIC_PHYSICIAN_EDIT');
     expect(screen.queryByRole('button', { name: 'Pauta validada' })).not.toBeInTheDocument();
+    recheckPrivacy();
     expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument();
     expect(screen.getByTestId('therapy-alerts-edited')).toHaveTextContent(THERAPY_COPY.es.alertsEditedTextBanner);
     expect(screen.getByRole('button', { name: 'Validar cambios' })).toBeInTheDocument();
@@ -334,6 +345,7 @@ describe('Exact therapeutic plan review', () => {
     change('Peso (kg)', '-9');
     expect(refresh).toBeDisabled();
     change('Peso (kg)', '9');
+    recheckPrivacy();
     expect(refresh).toBeEnabled();
     confirm(); expect(screen.getByRole('button', { name: 'Validar pauta' })).toBeDisabled();
     vi.mocked(api.generateTherapeuticFlow).mockImplementationOnce(async request => {
@@ -366,6 +378,7 @@ describe('Exact therapeutic plan review', () => {
     change('Peso (kg)', '72');
     await act(async () => { resolve(flowResponse(request)); await delayed; });
     expect(screen.queryByLabelText('Medicación y pauta completa')).not.toBeInTheDocument();
+    recheckPrivacy();
     expect(screen.getByRole('button', { name: 'Preparar pauta' })).toBeEnabled();
   });
 
@@ -384,6 +397,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button',{name:'Actualizar apoyo diagnóstico'}));
     await screen.findByText('SYNTHETIC_SELECTED_DIAGNOSIS');
     expect(api.generateTherapeuticFlow).not.toHaveBeenCalled();
+    tab('plan'); recheckPrivacy(); tab('diagnostic');
     fireEvent.click(screen.getByRole('button',{name:'Preparar pauta'}));
     await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
     expect(vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0].intent.diagnosis).toEqual({label:'SYNTHETIC_SELECTED_DIAGNOSIS',module_id:'synthetic-module',status:'established',origin:'episode'});
@@ -643,6 +657,7 @@ describe('Exact therapeutic plan review', () => {
     await openPlan();
     fireEvent.click(screen.getByRole('radio', { name: THERAPY_COPY.es.statusEstablished }));
     change('Consulta o petición', 'perfusión de isoprenalina, BAV completo, 80 años');
+    recheckPrivacy();
     fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
     await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1));
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
@@ -724,6 +739,7 @@ describe('Exact therapeutic plan review', () => {
     }
     const query = 'SYNTHETIC_FAST_QUERY';
     change(c.flowQuery, query);
+    if (!hasSelection) recheckPrivacy();
     fireEvent.click(screen.getByRole('button', { name: c.flowRun }));
     await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
     await validate();
@@ -731,6 +747,7 @@ describe('Exact therapeutic plan review', () => {
     change(c.weight, '71');
     const warning = within(screen.getByTestId('therapy-alerts-stale'));
     const refresh = warning.getByRole('button', { name: c.regenerate });
+    recheckPrivacy();
     expect(refresh).toBeEnabled();
     change(c.flowQuery, ' ');
     expect(refresh).toBeDisabled();

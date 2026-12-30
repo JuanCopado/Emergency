@@ -22,7 +22,7 @@ type Regimen = {administration?:string; model?:string; dose?:number|null; maximu
 type Catalog = {source_revision:string; regimens:Regimen[]};
 type Result = Record<string, unknown>;
 type Report = {snapshot:Result; sections:[string,string[]][]; running_header?:string};
-type Outcome = {blocked:boolean; alerts:{code:string;message:string}[]; result?:Result; report?:Report};
+type Outcome = {blocked:boolean; alerts:{code:string;message:string;severity?:string}[]; result?:Result; report?:Report};
 const base = (import.meta.env.VITE_CLINICAL_NOTE_API_BASE ?? '').replace(/\/$/, '');
 async function post<T,>(path:string, body:unknown):Promise<T> {
   const response = await fetch(`${base}/api/acute-medications/${path}`, {method:'POST', headers:{'Content-Type':'application/json',...localRevisionHeaders()}, cache:'no-store', body:JSON.stringify(body)});
@@ -100,7 +100,9 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     setValues(v => v.weight_kg ? v : {...v, weight_kg: numericText(episodeWeight)});
     setWeightFromEpisode(true);
   }, [id, hasWeightField, episodeWeight, embedded,rememberNumeric]);
-  async function calculate(event:FormEvent) {
+  async function calculate(event:FormEvent<HTMLFormElement>) {
+    const form = event.currentTarget;
+    let invalidField: string | undefined;
     event.preventDefault(); clear();
     if (!catalog || !regimen) return;
     const current = revision.current;
@@ -108,6 +110,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
       const inputs:Record<string,unknown> = {};
       for (const f of regimen.fields) {
         if (!fieldActive(f, values)) continue;
+        invalidField = f.key;
         const value = f.kind === 'number' ? values[f.key] : values[f.key]?.trim();
         if (!value) throw new Error(ui("{{label}}: dato obligatorio sin documentar.", {label:f.label}));
         if (f.kind === 'number') {
@@ -133,11 +136,21 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
           inputs[f.key] = numericTransport(numeric.entry(f.key,value,numericUnit(f)),{...numericContract(f),integer:integerGate});
         } else inputs[f.key] = f.kind === 'boolean' ? value === 'yes' : value;
       }
+      invalidField = undefined;
       const body = {regimen_id:id, source_revision:catalog.source_revision, inputs};
       setBusy(true);
       const data = await post<Outcome>('calculate', body);
-      if (revision.current === current) {setOutcome(data); setCalculation(body);}
-    } catch (e) {if (revision.current === current) setError(e instanceof Error ? e.message : String(e));}
+      if (revision.current === current) {
+        const blocked = data.blocked !== false || data.alerts.some(a => a.severity === 'STOP');
+        setOutcome(blocked ? {blocked:true,alerts:data.alerts} : data);
+        setCalculation(blocked ? undefined : body);
+      }
+    } catch (e) {
+      if (revision.current === current) {
+        setError(e instanceof Error ? e.message : String(e));
+        if (invalidField) Array.from(form.querySelectorAll<HTMLElement>('[data-field]')).find(x=>x.dataset.field===invalidField)?.focus();
+      }
+    }
     finally {if (revision.current === current) setBusy(false);}
   }
   async function download(format:'json'|'pdf'|'docx') {
@@ -233,7 +246,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
         {regimen.id.startsWith('amiodarone-arrest')&&<p>{tr('Contar choques del algoritmo. La serie inicial de descargas consecutivas en la excepción monitorizada cuenta como un choque.','Contar choques do algoritmo. A série inicial de choques consecutivos na exceção monitorizada conta como um choque.')}</p>}
         <p>{regimen.id==='anaphylaxis-refractory'?tr('Precisa equipo experto y concentración verificada antes del cálculo.','Requer equipa especializada e concentração verificada antes do cálculo.'):pt?administrationPT[regimen.administration as keyof typeof administrationPT]??'Consultar o esquema completo.':regimen.administration}</p>
       </aside>}
-      <CountryReferences key={regimen.id} drug={regimen.drug} />
+      <CountryReferences key={`country:${regimen.id}`} drug={regimen.drug} />
       <section className="card p-4" aria-label={ui("Fuente y precauciones")}><h2 className="font-bold">{[regimen.drug, regimen.route, regimen.dose_unit].map(v=>v&&acuteLabel(v)).filter(Boolean).join(' · ')}</h2><ul>{regimen.limitations.filter(t=>!guided||regimen.id==="status-fosphenytoin"||!t.startsWith("PE significa")).map(t => <li key={t}>{acuteLabel(t)}</li>)}</ul><details><summary>{ui("Fuente canónica completa y advertencias")}</summary>{(()=>{const original=<><p className="whitespace-pre-wrap">{regimen.source.preamble}</p><p className="whitespace-pre-wrap">{regimen.source.body}</p>{regimen.source.contract_review && <><h3 className="font-bold mt-4">{ui("Revisión de esta pauta y alcance de la aceptación")}</h3><p className="whitespace-pre-wrap">{regimen.source.contract_review.body}</p></>}</>;
         // The canonical source is the English original: outside English it is flagged and opened only on request, never shown as a translation.
         return (i18n.resolvedLanguage??'').startsWith('en')?<div lang="en">{original}</div>:<div data-translation-status="pending"><p role="note" className="font-semibold text-warn">TRADUCCIÓN CLÍNICA PENDIENTE · la fuente canónica de esta pauta solo existe en su original en inglés{regimen.source.module?` (módulo ${regimen.source.module})`:''}. No se muestra como traducción.</p>
@@ -267,7 +280,7 @@ export default function AcuteMedications({initialRegimen, embedded = false, init
     </section> : <p role="alert" className="text-danger">{error}</p>)}
     {outcome && <section className="card p-4 space-y-3" aria-label={ui("Resultado farmacológico")}>
       <h2 className="text-xl font-bold">{outcome.blocked ? ui("Cálculo bloqueado") : outcome.result?.result_kind === 'decision_support' ? ui("Orientación clínica y siguientes pasos") : ui("Resultado del cálculo")}</h2>
-      {outcome.alerts.map(a => <p role="alert" key={a.code}>{acuteLabel(a.message)}</p>)}
+      {outcome.alerts.map((a,i) => <div key={i+":"+a.code}><p role="alert">{outcome.blocked && !a.message.startsWith('STOP') && 'STOP: '}{acuteLabel(a.message)}</p><code>{a.code}</code></div>)}
       {outcome.result && <>
         {outcome.result.review_status === 'OWNER_VALIDATED_2026_11_16' && <p className="font-medium" data-testid="owner-validation">{ui("Validación del propietario registrada · 16/11/2026. Resultado condicionado a los datos y controles de este caso.")}</p>}
         {(() => {
