@@ -34,12 +34,16 @@ try {
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 15000 });
   const precached = await page.evaluate(async () => {
     const names = (await globalThis.caches.keys()).filter((name) => name.includes('precache'));
-    let count = 0;
-    for (const name of names) count += (await (await globalThis.caches.open(name)).keys()).length;
-    return count;
+    const paths = [];
+    for (const name of names) {
+      const entries = await (await globalThis.caches.open(name)).keys();
+      paths.push(...entries.map(entry => new URL(entry.url).pathname));
+    }
+    return paths;
   });
-  assert.ok(precached >= 30, `precache has ${precached} entries`);
-  record('service worker installed and controlling the page', `${precached} precached entries`);
+  assert.ok(precached.length >= 30, `precache has ${precached.length} entries`);
+  assert.ok(precached.some(path => /\/assets\/pdf\.worker\.min-[^/]+\.mjs$/.test(path)), 'PDF worker missing from offline cache');
+  record('service worker installed and controlling the page', `${precached.length} precached entries`);
 
   // 2. Online baseline: an API fetch must not be answered with HTML (the boundary answers JSON).
   const online = await page.evaluate(async () => {

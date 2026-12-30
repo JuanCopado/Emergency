@@ -312,8 +312,9 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
     .filter((g) => !requiredFields.has(g.field));
   const organ: Gate[] = [{ field: 'known_renal_impairment' }, { field: 'known_hepatic_impairment' }];
   const redFlags = [...new Map([...redFlagGates, ...organ].map((g) => [g.field, g])).values()];
-  const renalNeedsEgfr = values.known_renal_impairment === 'yes' && Boolean(regimen.renal_adjustment);
-  const numericFields = [...requiredNumbers, ...(renalNeedsEgfr ? ['egfr_mL_min'] : [])];
+  const additionalEgfr = values.known_renal_impairment === 'yes' && Boolean(regimen.renal_adjustment)
+    && !requiredNumbers.includes('egfr_mL_min');
+  const numericFields = [...requiredNumbers, ...(additionalEgfr ? ['egfr_mL_min'] : [])];
   const allExcluded = redFlags.every((g) => values[g.field] === 'no' || values[g.field] === 'yes');
   const input = (field: string, title: string, type = 'text') => <label key={field} className="block">{ui(title)}
     {type==='text'?<ClinicalNumericInput className="input mt-1" data-field={field} aria-label={ui(title)}
@@ -442,7 +443,7 @@ function RegimenForm({ regimen: original, initialValues }: { regimen: Regimen; i
             onChange={(e) => confirmAll(e.target.checked)} />{ui("He descartado todas (sin marcar = no documentado)")}</label>
           {redFlags.map((gate) => <Flag key={gate.field} field={gate.field} values={values} change={(f, v) => change(f, v)}
             title={(gate.message && !['known_renal_impairment', 'known_hepatic_impairment'].includes(gate.field)) ? text.text(gate.message) : ui(label(gate.field))} />)}
-          {renalNeedsEgfr && <div className="mt-2">{input('egfr_mL_min', ui(label('egfr_mL_min')))}</div>}
+          {additionalEgfr && <div className="mt-2">{input('egfr_mL_min', ui(label('egfr_mL_min')))}</div>}
           {values.known_hepatic_impairment === 'yes' && <label className="block">{ui("Gravedad de insuficiencia hepática")} <select className="input" data-field="hepatic_severity" value={values.hepatic_severity || ''} onChange={(e) => change('hepatic_severity', e.target.value)}>
             <option value="">{ui("Sin documentar")}</option><option value="mild">{ui("Leve")}</option><option value="moderate">{ui("Moderada")}</option><option value="severe">{ui("Grave")}</option>
           </select></label>}

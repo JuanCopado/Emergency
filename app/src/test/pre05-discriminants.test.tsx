@@ -190,3 +190,22 @@ it('24 · changing inherited episode data clears the sheet and rejects late resp
   expect(document.querySelector(reviewSelector)).toBeNull();
   assertLocked();
 });
+
+it.each([
+  ['nitrofurantoin-cystitis-nice-3d', true],
+  ['nitrofurantoin-cystitis-smpc-7d', true],
+  ['amoxicillin-aom', false],
+] as const)('renders one renal filtration input when needed for %s', async (id, required) => {
+  await renderAt('/pediatrics?regimen=' + id, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], 'es');
+  const fields = () => document.querySelectorAll('#pediatric-input [data-field="egfr_mL_min"]');
+  const flag = query('#pediatric-input [data-field="known_renal_impairment"]');
+  expect(fields()).toHaveLength(required ? 1 : 0);
+  fireEvent.click(flag);
+  expect(fields()).toHaveLength(1);
+  const field = query('#pediatric-input [data-field="egfr_mL_min"]');
+  expect(field).toHaveAccessibleName('Filtrado renal (mL/min)');
+  fireEvent.change(field, { target: { value: '60' } });
+  fireEvent.click(flag);
+  expect(fields()).toHaveLength(required ? 1 : 0);
+  if (required) expect(fields()[0]).toHaveValue('60');
+});

@@ -150,7 +150,7 @@ export default defineConfig(({ mode }) => ({
         clientsClaim: true,
         skipWaiting: !individualInstallation,
         sourcemap: auditBuild,
-        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}', 'assets/pdf.worker.min-*.mjs'],
         // The canonical clinical text is one bundle and must stay available offline. The build fails (never skips a file) above this limit.
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: '/index.html',
