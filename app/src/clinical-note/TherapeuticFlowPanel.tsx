@@ -288,7 +288,7 @@ function FlowSummary({ flow, ageUsed, weightUsed, c, sources, locale, busy, hasB
   const infusion = flow.infusion;
   return <div className="space-y-2 text-sm">
     <p className="font-semibold" data-testid="flow-completeness" data-completeness={flow.completeness}>{completenessText(flow, c)}</p>
-    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years == null ? '—' : displayValue(recognized.age_years,locale)}{recognized.age_years !== null ? ` ${c.years}` : ''}{recognized.age_years !== null && !ageUsed && ` (${c.flowAgeNotUsed})`} · {c.weight} {recognized.weight_kg == null ? '—' : displayValue(recognized.weight_kg,locale)}{recognized.weight_kg !== null && !weightUsed && ` (${c.flowWeightNotUsed})`}</p>
+    <p data-testid="flow-recognized">{c.flowRecognized}: {c.flowDrug} <strong>{recognized.drug ?? c.flowNone}</strong> · {c.flowAge} {recognized.age_years == null ? '—' : displayValue(recognized.age_years,locale)}{recognized.age_years != null ? ` ${c.years}` : ''}{recognized.age_years != null && !ageUsed && ` (${c.flowAgeNotUsed})`} · {c.weight} {recognized.weight_kg == null ? '—' : displayValue(recognized.weight_kg,locale)}{recognized.weight_kg != null && !weightUsed && ` (${c.flowWeightNotUsed})`}</p>
     {recognized.unknown_drug_request && <p role={hasBlockingIssues ? undefined : 'alert'} className="font-semibold text-danger">{c.flowUnknownDrug}</p>}
     {infusion && <div className="space-y-1 rounded-xl border border-border p-3" data-testid="flow-infusion">
       <p className="font-semibold">{c.infusionTitle}</p>

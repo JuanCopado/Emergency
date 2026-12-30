@@ -35,6 +35,7 @@ import {
   type Concentration,
 } from '../lib/infusion';
 import { titrationDefaults } from '../lib/titration';
+import { formatRate } from '../lib/format';
 import { useFormat } from '../lib/useFormat';
 import { usePrintSheet } from '../lib/usePrintSheet';
 
@@ -61,7 +62,10 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   const { t, i18n } = useTranslation();
   const ui = useClinicalUi();
   const baseFormat = useFormat();
-  const f = { ...baseFormat, num: (v: number, precision = 3) => displayNumber(v,baseFormat.locale,precision) };
+  const f = { ...baseFormat, num: (v: number, precision = 3) =>
+    v > 0 && formatRate(v,baseFormat.locale) === '0.0'
+      ? displayValue(computedMagnitude(v),baseFormat.locale)
+      : displayNumber(v,baseFormat.locale,precision) };
   // Weight handed over from FAST arrives through memory and stays in this screen's own state, never in the URL.
   const [handoff] = useState(() => (embedded ? null : peekCaseHandoff('calculator')));
   useEffect(() => { if (handoff) clearCaseHandoff(); }, [handoff]);

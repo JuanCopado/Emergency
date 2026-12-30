@@ -71,7 +71,9 @@ it.each(['ES','US'])('preserves a small positive rate on screen and print (%s)',
   const sep=countryCode==='ES'?',':'.';
   expect(screen.getByTestId('rate-display').textContent?.trim()).toBe('0'+sep+'00105');
   act(()=>window.dispatchEvent(new Event('beforeprint')));
-  expect(screen.getByTestId('calc-print-sheet').textContent).toContain('0'+sep+'00105');
+  const printed=screen.getByTestId('calc-print-sheet').textContent!;
+  expect(printed).toContain('0'+sep+'00105');
+  expect(printed).not.toContain('0'+sep+'0011');
   act(()=>window.dispatchEvent(new Event('afterprint')));
   const reverse=screen.getAllByRole('radio',{hidden:true}).find(r=>(r as HTMLInputElement).value==='reverse');
   fireEvent.click(reverse!);
