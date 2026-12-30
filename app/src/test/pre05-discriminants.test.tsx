@@ -124,12 +124,18 @@ describe.each(LANGUAGES)('PRE-05 · $code', ({ code }) => {
   it('26 · the guide list displays the checked date of that exact module', async () => {
     const id = 'acute-ischemic-stroke';
     const date = checkedDate(id);
-    await renderAt('/clinical', [{ path: '/clinical', element: <ClinicalLibrary /> }], code);
+    await renderAt('/clinical', [{ path: '/clinical', element: <ClinicalLibrary /> },
+      { path: '/clinical/:id', element: <ClinicalLibrary /> }], code);
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: id } });
     const stamp = query('a[href="/clinical/' + id + '"] time');
     expect(stamp).toBeVisible();
     expect(stamp).toHaveAttribute('datetime', date);
     expect(stamp).toHaveTextContent(date);
+    fireEvent.click(stamp.closest('a')!);
+    await waitFor(() => expect(query('.clinical-module-sheet header .evidence-status-pill + time')).toBeVisible());
+    const detail = query('.clinical-module-sheet header .evidence-status-pill + time');
+    expect(detail).toHaveAttribute('datetime', date);
+    expect(detail).toHaveTextContent(date);
   });
 });
 
