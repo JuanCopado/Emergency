@@ -20,8 +20,8 @@
       "bytes_lf": 6519
     },
     "clinical/modules/disposition-crosscutting.md": {
-      "sha256_lf": "7703351f2fc4cf49ce67d2d1011da5a071679f95d4637d5ed7268bca5d1c7b36",
-      "bytes_lf": 143591
+      "sha256_lf": "a9b5cf66eda32dfee62fe12198e087b35f84757f1a2c075b63bcee951ab4473a",
+      "bytes_lf": 143728
     },
     "clinical/modules/documentation-governance.md": {
       "sha256_lf": "d8ab5df80e9ffc6535f9e339056e4ab1b0b828c4c9dbb29c0ab1c9870fdc93dc",
@@ -40,16 +40,16 @@
       "bytes_lf": 280635
     },
     "clinical/modules/procedures-pharmacology.md": {
-      "sha256_lf": "de70a7b159d5a25225f8c11159b453c285394ea2bdbea73f8953b8d2b7bf11f1",
-      "bytes_lf": 248087
+      "sha256_lf": "f39b28ebf84e85f886ff6f6d789f3f0b277858643c3aca9c52f36be155e7aba0",
+      "bytes_lf": 255040
     },
     "clinical/modules/renal-metabolic.md": {
       "sha256_lf": "d156d29f3e9a79a475f2ae9341566a1aed608fbe6a02c623a8987ac99ad7f638",
       "bytes_lf": 588443
     },
     "clinical/modules/special-populations.md": {
-      "sha256_lf": "9da18d4ce71e20f7dbe8f1818aa70ac104a82aea82297d965306e2d3e62c565b",
-      "bytes_lf": 784028
+      "sha256_lf": "5740aef33c802916aecc65fbf92b64735f258a8e8b2a2c18c6b5a3bee9f491d6",
+      "bytes_lf": 786267
     },
     "clinical/modules/trauma-surgical.md": {
       "sha256_lf": "c9944c5498421dfa5dc06a83d683b18420fa5d1931e50a50f7c621922438eacd",
