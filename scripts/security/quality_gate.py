@@ -37,6 +37,13 @@ PROTECTED = (
     "app/scripts/picomatch-mitigation.mjs", "app/scripts/picomatch-mitigation.node-test.mjs", "app/scripts/picomatch-runtime-policy.cjs",
     "app/scripts/check-picomatch-coverage.mjs", "app/scripts/build-dependency-guard.mjs", "app/scripts/build-identity.mjs",
     "app/scripts/clinical-api-boundary.mjs", "tools/t06-localhost-lab/recovered/b1/requirements.lock",
+    "scripts/prepare_blood_gas_model.py",
+    "tools/blood-gas-ocr/package.json",
+    "tools/blood-gas-ocr/package-lock.json",
+    "clinical/requirements-blood-gas.txt",
+    "clinical/requirements-multimodal.txt",
+    "clinical/requirements-test.txt",
+    "clinical/requirements.txt",
     "security/tests/test_governance_contract.py", "security/tests/test_quality_gate.py", "security/tests/test_report.py",
     "security/tests/test_combine_measured_coverage.py", "security/tests/test_coverage_artifact_handoff.py",
     "security/quality-tools/package-lock.json", "security/rules/security.yml", "security/trivy.yaml", "security/eslint.extra-scope.config.mjs",
@@ -44,8 +51,8 @@ PROTECTED = (
 
 
 def protected_path(path):
-    # Semgrep consumes the whole rules directory, including newly added files.
-    return path in PROTECTED or path.startswith("security/rules/")
+    # Protect newly added rules and security tests as well as the named files.
+    return path in PROTECTED or path.removeprefix('"').startswith(("security/rules/", "security/tests/"))
 
 
 class ConfigurationError(ValueError):

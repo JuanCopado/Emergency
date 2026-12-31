@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: local-review-${{ github.ref }}-${{ github.event_name }}
+  group: local-review-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:

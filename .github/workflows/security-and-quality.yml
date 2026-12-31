@@ -367,7 +367,7 @@ jobs:
           gate="$RUNNER_TEMP/quality/accepted-gate.py"
           git show "$BASE_SHA:scripts/security/quality_gate.py" > "$gate"
           test -s "$gate"
-          git diff --name-status --no-renames "$BASE_SHA" "$GATE_COMMIT" > "$out/governance.name-status"
+          git -c core.quotePath=false diff --name-status --no-renames "$BASE_SHA" "$GATE_COMMIT" > "$out/governance.name-status"
           status=0
           python3 -I -B "$gate" governance --name-status "$out/governance.name-status" --base "$BASE_SHA" --head "$GATE_COMMIT" > "$out/governance.summary.json" || status=$?
           cat "$out/governance.summary.json"
@@ -426,6 +426,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/quality"
+          git show "$BASE_SHA:scripts/security/quality_gate.py" > "$RUNNER_TEMP/quality/accepted-gate.py"
+          test -s "$RUNNER_TEMP/quality/accepted-gate.py"
           for file in security/quality-thresholds.json security/quality-baseline.json security/ruff.toml security/jscpd.json security/eslint.extra-scope.config.mjs app/eslint.config.js; do
             if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:$file" 2>/dev/null; then
               git checkout "$BASE_SHA" -- "$file"
@@ -442,7 +444,7 @@ jobs:
           ruff check --config security/ruff.toml --show-files $targets | wc -l > "$RUNNER_TEMP/quality/ruff.files"
           ruff check --config security/ruff.toml --output-format json --exit-zero $targets > "$RUNNER_TEMP/quality/ruff.raw.json"
           status=0
-          python3 scripts/security/quality_gate.py check ruff --files-analyzed "$(cat "$RUNNER_TEMP/quality/ruff.files")" < "$RUNNER_TEMP/quality/ruff.raw.json" > "$RUNNER_TEMP/quality/ruff.summary.json" || status=$?
+          python3 -I -B "$RUNNER_TEMP/quality/accepted-gate.py" check ruff --root "$GITHUB_WORKSPACE" --baseline "$GITHUB_WORKSPACE/security/quality-baseline.json" --thresholds "$GITHUB_WORKSPACE/security/quality-thresholds.json" --files-analyzed "$(cat "$RUNNER_TEMP/quality/ruff.files")" < "$RUNNER_TEMP/quality/ruff.raw.json" > "$RUNNER_TEMP/quality/ruff.summary.json" || status=$?
           cat "$RUNNER_TEMP/quality/ruff.summary.json"
           exit "$status"
       - name: ESLint (TypeScript and JavaScript)
@@ -457,7 +459,7 @@ jobs:
           python3 -c 'import json, sys; print(json.dumps(json.load(open(sys.argv[1])) + json.load(open(sys.argv[2]))))' \
             "$RUNNER_TEMP/quality/eslint.app.json" "$RUNNER_TEMP/quality/eslint.extra.json" > "$RUNNER_TEMP/quality/eslint.raw.json"
           status=0
-          python3 ../scripts/security/quality_gate.py check eslint < "$RUNNER_TEMP/quality/eslint.raw.json" > "$RUNNER_TEMP/quality/eslint.summary.json" || status=$?
+          python3 -I -B "$RUNNER_TEMP/quality/accepted-gate.py" check eslint --root "$GITHUB_WORKSPACE" --baseline "$GITHUB_WORKSPACE/security/quality-baseline.json" --thresholds "$GITHUB_WORKSPACE/security/quality-thresholds.json" < "$RUNNER_TEMP/quality/eslint.raw.json" > "$RUNNER_TEMP/quality/eslint.summary.json" || status=$?
           cat "$RUNNER_TEMP/quality/eslint.summary.json"
           exit "$status"
       - name: jscpd (duplicated blocks)
@@ -466,7 +468,7 @@ jobs:
         run: |
           security/quality-tools/node_modules/.bin/jscpd --config security/jscpd.json --output "$RUNNER_TEMP/quality/jscpd" app/src app/scripts clinical/scripts clinical/qa clinical/agents scripts tools/interop-local
           status=0
-          python3 scripts/security/quality_gate.py check jscpd < "$RUNNER_TEMP/quality/jscpd/jscpd-report.json" > "$RUNNER_TEMP/quality/jscpd.summary.json" || status=$?
+          python3 -I -B "$RUNNER_TEMP/quality/accepted-gate.py" check jscpd --root "$GITHUB_WORKSPACE" --baseline "$GITHUB_WORKSPACE/security/quality-baseline.json" --thresholds "$GITHUB_WORKSPACE/security/quality-thresholds.json" < "$RUNNER_TEMP/quality/jscpd/jscpd-report.json" > "$RUNNER_TEMP/quality/jscpd.summary.json" || status=$?
           cat "$RUNNER_TEMP/quality/jscpd.summary.json"
           exit "$status"
       - name: Publish metadata only
@@ -529,30 +531,28 @@ jobs:
           if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
             echo '::error::CONFIGURATION_ERROR: tracked files differ from the analysed commit'; exit 2
           fi
-          EXPECTED_COMMIT="$GATE_COMMIT" EXPECTED_TREE="$GATE_TREE" EXPECTED_RUN_ID="$GATE_RUN_ID" python scripts/security/combine_measured_coverage.py
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$BASE_SHA" HEAD || exit 2
+          out="$RUNNER_TEMP/quality"
+          mkdir -p "$out"
+          for script in combine_measured_coverage quality_gate; do
+            git show "$BASE_SHA:scripts/security/$script.py" > "$out/$script.py"
+            test -s "$out/$script.py"
+          done
+          git show "$BASE_SHA:security/quality-thresholds.json" > "$out/accepted-thresholds.json"
+          EXPECTED_COMMIT="$GATE_COMMIT" EXPECTED_TREE="$GATE_TREE" EXPECTED_RUN_ID="$GATE_RUN_ID" python -I -B "$out/combine_measured_coverage.py"
       - name: Coverage of the lines changed in this change
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/quality"
-          mkdir -p "$out"
           status=0
-          if [ -z "$BASE_SHA" ]; then
-            echo '### Coverage of changed lines: NOT_EXECUTED (no comparison base). Not a pass.' >> "$GITHUB_STEP_SUMMARY"
-            python3 scripts/security/quality_gate.py not-executed diff-coverage --reason NO_COMPARISON_BASE > "$out/diff-coverage.summary.json" || status=$?
-          else
-            # The accepted thresholds of the base commit decide; the candidate's copy is checked by the governance job.
-            thresholds="security/quality-thresholds.json"
-            if git cat-file -e "$BASE_SHA:$thresholds" 2>/dev/null; then
-              git show "$BASE_SHA:$thresholds" > "$out/accepted-thresholds.json"; thresholds="$out/accepted-thresholds.json"
-            fi
-            # Committed content only: staged or unstaged working-tree changes are never part of the measured change.
-            diff-cover coverage.xml --compare-branch="$BASE_SHA" --ignore-staged --ignore-unstaged --format "json:$out/diff-cover.python.json" --fail-under=0 --quiet
-            diff-cover app/coverage/lcov.info --compare-branch="$BASE_SHA" --ignore-staged --ignore-unstaged --format "json:$out/diff-cover.js.json" --fail-under=0 --quiet
-            git -c core.quotePath=false diff --unified=0 --no-color --no-ext-diff "$BASE_SHA...HEAD" > "$out/change.diff"
-            python3 scripts/security/quality_gate.py diff-coverage --thresholds "$thresholds" --unified-diff "$out/change.diff" \
-              --xml coverage.xml --lcov app/coverage/lcov.info --python-report "$out/diff-cover.python.json" --js-report "$out/diff-cover.js.json" \
-              > "$out/diff-coverage.summary.json" || status=$?
-          fi
+          thresholds="$out/accepted-thresholds.json"
+          # Committed content only: staged or unstaged working-tree changes are never part of the measured change.
+          diff-cover coverage.xml --compare-branch="$BASE_SHA" --ignore-staged --ignore-unstaged --format "json:$out/diff-cover.python.json" --fail-under=0 --quiet
+          diff-cover app/coverage/lcov.info --compare-branch="$BASE_SHA" --ignore-staged --ignore-unstaged --format "json:$out/diff-cover.js.json" --fail-under=0 --quiet
+          git -c core.quotePath=false diff --unified=0 --no-color --no-ext-diff "$BASE_SHA...HEAD" > "$out/change.diff"
+          python3 -I -B "$out/quality_gate.py" diff-coverage --root "$GITHUB_WORKSPACE" --thresholds "$thresholds" --unified-diff "$out/change.diff" \
+            --xml coverage.xml --lcov app/coverage/lcov.info --python-report "$out/diff-cover.python.json" --js-report "$out/diff-cover.js.json" \
+            > "$out/diff-coverage.summary.json" || status=$?
           cat "$out/diff-coverage.summary.json"
           exit "$status"
       - name: Publish metadata only
@@ -588,6 +588,8 @@ jobs:
         if: always()
         env:
           BASE_SHA: ${{ needs.quality-identity.outputs.base }}
+          EXPECTED_HEAD: ${{ needs.quality-identity.outputs.commit }}
+          EXPECTED_TREE: ${{ needs.quality-identity.outputs.tree }}
           NEEDS_JSON: ${{ toJSON(needs) }}
           EVENT_SHA: ${{ github.sha }}
           GATE_RUN_ID: ${{ github.run_id }}
@@ -595,7 +597,7 @@ jobs:
           set -euo pipefail
           GATE_COMMIT="$(git rev-parse HEAD)"; GATE_TREE="$(git rev-parse 'HEAD^{tree}')"
           export GATE_COMMIT GATE_TREE
-          if [ "$GATE_COMMIT" != "$EVENT_SHA" ]; then
+          if [ "$GATE_COMMIT" != "$EVENT_SHA" ] || [ "$GATE_COMMIT" != "$EXPECTED_HEAD" ] || [ "$GATE_TREE" != "$EXPECTED_TREE" ]; then
             echo '::error::CONFIGURATION_ERROR: the checked-out commit is not the event commit'; exit 2
           fi
           mkdir -p "$RUNNER_TEMP/summaries" "$RUNNER_TEMP/quality"

@@ -23,11 +23,11 @@ class GovernanceContract(unittest.TestCase):
             self.assertTrue(pattern.startswith("/"))
             self.assertTrue((ROOT / pattern[1:]).exists(), pattern)
             self.assertEqual(owner, "@JuanCopado")
-        for path in (*gate.PROTECTED, "security/rules/"):
+        for path in (*gate.PROTECTED, "security/rules/", "security/tests/"):
             self.assertIn(["/" + path, "@JuanCopado"], entries)
 
     def test_protected_delta_cannot_self_approve(self):
-        for path in (*gate.PROTECTED, "security/rules/nested/new.yml"):
+        for path in (*gate.PROTECTED, "security/rules/nested/new.yml", "security/tests/new.py"):
             for line in ("A\t" + path, "M\t" + path, "D\t" + path, "R100\t" + path + "\tother", "R100\tother\t" + path):
                 with self.subTest(line=line):
                     result = gate.evaluate_governance(line, "a" * 40, "b" * 40)
@@ -75,3 +75,15 @@ class GovernanceContract(unittest.TestCase):
         self.assertTrue(original <= pins)
         steps = workflow("local-review-qa.yml")["jobs"]["local-review"]["steps"]
         self.assertTrue(any("--only-binary=:all: --require-hashes -r security/requirements-t06-ci.txt" in step.get("run", "") for step in steps))
+
+    def test_quoted_paths_and_base_measurement_scripts(self):
+        self.assertTrue(gate.protected_path('"security/tests/quoted-path.py"'))
+        jobs = workflow("security-and-quality.yml")["jobs"]
+        lint = str(jobs["local-quality-lint"])
+        self.assertEqual(lint.count('accepted-gate.py" check'), 3)
+        cov = str(jobs["local-new-code-coverage"])
+        self.assertIn("combine_measured_coverage quality_gate", cov)
+        self.assertIn('$BASE_SHA:scripts/security/$script.py', cov)
+        self.assertIn('$BASE_SHA:security/quality-thresholds.json', cov)
+        self.assertIn('needs.quality-identity.outputs.tree', str(jobs["independent-code-quality"]))
+        self.assertIn("github.workflow", workflow("local-review-qa.yml")["concurrency"]["group"])

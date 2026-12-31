@@ -41,6 +41,14 @@
 /security/trivy.yaml @JuanCopado
 /tools/t06-localhost-lab/recovered/b1/requirements.lock @JuanCopado
 /security/rules/ @JuanCopado
+/security/tests/ @JuanCopado
+/scripts/prepare_blood_gas_model.py @JuanCopado
+/tools/blood-gas-ocr/package.json @JuanCopado
+/tools/blood-gas-ocr/package-lock.json @JuanCopado
+/clinical/requirements-blood-gas.txt @JuanCopado
+/clinical/requirements-multimodal.txt @JuanCopado
+/clinical/requirements-test.txt @JuanCopado
+/clinical/requirements.txt @JuanCopado
 
 # Additional inputs to the separate application and clinical checks.
 /.github/workflows/clinical-qa.yml @JuanCopado
