@@ -55,7 +55,11 @@ export function observeLocalController(container: ServiceWorkerContainer) {
     if (!current) {
       controlledUpdate = false;
       promptAgain(true);
-    } else if (prior || pending) localWorkerNeedsReload();
+    } else if (prior || state.available) {
+      // Only the initial claim without a prompt is silent. A new claim after
+      // controller loss or an external activation lets the tab retry safely.
+      localWorkerNeedsReload();
+    }
   });
 }
 

@@ -195,4 +195,47 @@ describe('individual update consent and transport identity', () => {
       expect(localUpdateSnapshot().applying).toBe(false);
     } finally { vi.useRealTimers(); }
   });
+
+  it('acknowledges external control when the first controller arrives after a prompt', async () => {
+    const { source, takeOver, update } = workerHarness();
+    try {
+      const next = {} as ServiceWorker;
+      source.waiting = next; markLocalUpdateAvailable();
+      takeOver(next);
+      expect(reload).not.toHaveBeenCalled();
+      expect(await requestLocalUpdate()).toBe(true);
+      expect(update).not.toHaveBeenCalled();
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally { vi.unstubAllGlobals(); }
+  });
+
+  it('accepts a confirmed activation without an initial controller', async () => {
+    const { source, takeOver } = workerHarness();
+    try {
+      const next = {} as ServiceWorker;
+      source.waiting = next; markLocalUpdateAvailable();
+      await requestLocalUpdate();
+      takeOver(next);
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally { vi.unstubAllGlobals(); }
+  });
+
+  it('revokes consent on loss and permits explicit retry when control returns', async () => {
+    const { source, takeOver } = workerHarness();
+    try {
+      takeOver({} as ServiceWorker);
+      const next = {} as ServiceWorker;
+      source.waiting = next; markLocalUpdateAvailable();
+      await requestLocalUpdate();
+      source.waiting = null;
+      takeOver(null);
+      expect(await requestLocalUpdate()).toBe(false);
+      expect(localUpdateSnapshot()).toMatchObject({ failed: true, applying: false });
+      takeOver(next);
+      expect(reload).not.toHaveBeenCalled();
+      expect(localUpdateSnapshot()).toMatchObject({ failed: false, applying: false });
+      expect(await requestLocalUpdate()).toBe(true);
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally { vi.unstubAllGlobals(); }
+  });
 });
