@@ -15,7 +15,7 @@ import { NumberField } from '../components/NumberField';
 import { defaultPreparation, drugs, getDrug } from '../data';
 import { DOSE_UNITS, type AmountUnit, type DoseUnit, type Drug, type Preparation } from '../data/schema';
 import { groupCautions, GROUPS_BEFORE_INPUTS, type GroupedCautions } from '../lib/cautionGroups';
-import { formatCanonicalNumber } from '../lib/format';
+import { computedMagnitude, displayNumber, displayValue } from '../lib/displayDecimal';
 import { numericInputReason } from '../lib/inputReason';
 import { infusionLabel, prepLabel } from '../lib/prepLabel';
 import { useClinicalUi } from '../i18n/useClinicalUi';
@@ -52,10 +52,17 @@ function initialDose(drug: Drug): string {
   return v !== undefined && v !== null ? String(v) : '';
 }
 
+// Never present a positive result as zero. Do not change the pump rounding or arithmetic.
+function positiveDisplay(value: number, formatted: string, locale: string) {
+  return value > 0 && /^0([.,]0+)?$/.test(formatted) ? displayValue(computedMagnitude(value), locale) : formatted;
+}
+
 export default function Calculator({ initial, embedded = false }: { initial?: { drug?: string; weight?: string; dose?: string }; embedded?: boolean } = {}) {
   const { t, i18n } = useTranslation();
   const ui = useClinicalUi();
-  const f = useFormat();
+  const baseFormat = useFormat();
+  const f = { ...baseFormat, num: (v: number, precision = 3) =>
+    displayNumber(v,baseFormat.locale,precision) };
   // Weight handed over from FAST arrives through memory and stays in this screen's own state, never in the URL.
   const [handoff] = useState(() => (embedded ? null : peekCaseHandoff('calculator')));
   useEffect(() => { if (handoff) clearCaseHandoff(); }, [handoff]);
@@ -317,6 +324,9 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
   })();
 
 
+  // Use the engine's actual pump rounding only for the final forward rate.
+  const rateDetail = (v: number) => forward?.status === 'ok' && forward.mlPerHourDisplay === 0 && v > 0
+    ? displayValue(computedMagnitude(v), f.locale) : f.num(v, 4);
   const stepText = (s: CalcStep): string => {
     const n = (v: number) => f.num(v, 4);
     switch (s.kind) {
@@ -327,7 +337,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
       case 'convert-amount':
         return `${n(s.value)} ${f.unit(s.from)}/h = ${n(s.result)} ${f.unit(s.to)}/h`;
       case 'divide-concentration':
-        return `${n(s.amountPerHour)} ${f.unit(s.amountUnit)}/h ÷ ${n(s.concentration)} ${f.unit(s.concentrationUnit)} = ${n(s.result)} mL/h`;
+        return `${n(s.amountPerHour)} ${f.unit(s.amountUnit)}/h ÷ ${n(s.concentration)} ${f.unit(s.concentrationUnit)} = ${rateDetail(s.result)} mL/h`;
     }
   };
   const stepLabel = (s: CalcStep) => t(`calc.steps.${s.kind}`);
@@ -343,10 +353,10 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
     if (!conc && !concResult.error) problems.push(t('calc.needConcentration'));
     if (!calculated && problems.length === 0) problems.push(t(direction === 'forward' ? 'calc.enterDose' : 'calc.enterRate'));
     const ready = problems.length === 0;
-    const typed = (value: number | null) => formatCanonicalNumber(Number(value), f.locale);
+    const typed = (value: number | null) => displayValue(Number(value), f.locale);
     const doseLine = `${typed(doseNum)} ${f.unit(effectiveDoseUnit)}`;
     let result: { label: string; value: string; exact: string | null } | null = null;
-    if (ready && forward?.status === 'ok') result = { label: t('calc.pumpRate'), value: `${f.rate(forward.mlPerHourDisplay)} mL/h`, exact: `${f.num(forward.mlPerHour, 4)} mL/h` };
+    if (ready && forward?.status === 'ok') result = { label: t('calc.pumpRate'), value: `${positiveDisplay(forward.mlPerHour, f.rate(forward.mlPerHourDisplay), f.locale)} mL/h`, exact: `${rateDetail(forward.mlPerHour)} mL/h` };
     if (ready && reverse?.status === 'ok') result = { label: t('calc.deliveredDose'), value: `${f.num(reverse.dose, 3)} ${f.unit(effectiveDoseUnit)}`, exact: null };
     const rows: PrintRow[] = [
       { label: t('calc.preparation'), value: preparation ? prepLabel(preparation.label, ui) : t('calc.custom') },
@@ -611,12 +621,12 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                     <p className="section-title">{t('calc.pumpRate')}</p>
                     <p dir="ltr" className="mt-1 flex items-baseline gap-2 rtl:justify-end">
                       <span className="num text-5xl font-extrabold tracking-tight text-primary" data-testid="rate-display">
-                        {f.rate(forward.mlPerHourDisplay)}
+                        {positiveDisplay(forward.mlPerHour, f.rate(forward.mlPerHourDisplay), f.locale)}
                       </span>
                       <span className="text-xl font-bold text-primary">mL/h</span>
                     </p>
                     <p className="num mt-1 text-sm text-muted">
-                      {t('calc.exact')}: <bdi dir="ltr">{f.num(forward.mlPerHour, 4)} mL/h · {f.num(Number(doseNum), 4)} {f.unit(effectiveDoseUnit)}
+                      {t('calc.exact')}: <bdi dir="ltr">{rateDetail(forward.mlPerHour)} mL/h · {f.num(Number(doseNum), 4)} {f.unit(effectiveDoseUnit)}
                       {weightKg && needsWeight ? ` · ${f.num(weightKg)} kg` : ''}</bdi>
                     </p>
                   </div>
@@ -637,7 +647,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                   <span className="text-xl font-bold text-primary">{f.unit(effectiveDoseUnit)}</span>
                 </p>
                 <p className="num mt-1 text-sm text-muted">
-                  {f.num(rateNum ?? 0)} mL/h × {f.num(conc.value, 4)} {f.unit(conc.unit)} = {f.num(reverse.amountPerHour, 4)} {f.unit(reverse.amountUnit)}/h
+                  {displayValue(rateNum ?? 0, f.locale)} mL/h × {f.num(conc.value, 4)} {f.unit(conc.unit)} = {f.num(reverse.amountPerHour, 4)} {f.unit(reverse.amountUnit)}/h
                 </p>
               </div>
             )}
@@ -704,14 +714,14 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       ? preparation.amount
                         ? `${f.num(preparation.amount.value)} ${f.unit(preparation.amount.unit)}`
                         : '—'
-                      : `${formatCanonicalNumber(clinicalNumber(customAmount, {unit:customAmountUnit}) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
+                      : `${displayValue(clinicalNumber(customAmount, {unit:customAmountUnit}) ?? Number.NaN, f.locale)} ${f.unit(customAmountUnit)}`}
                   </dd>
                 </div>
                 
                 <div className="rounded-xl bg-surface-2 p-3">
                   <dt className="text-xs text-muted">{t('prep.finalVolume')}</dt>
                   <dd className="num font-bold">
-                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${formatCanonicalNumber(clinicalNumber(customVolume, {unit:'mL'}) ?? Number.NaN, f.locale)} mL`}
+                    {preparation ? (preparation.finalVolumeMl ? `${f.num(preparation.finalVolumeMl)} mL` : '—') : `${displayValue(clinicalNumber(customVolume, {unit:'mL'}) ?? Number.NaN, f.locale)} mL`}
                   </dd>
                 </div>
                 <div className="rounded-xl bg-surface-2 p-3">
@@ -828,7 +838,7 @@ export default function Calculator({ initial, embedded = false }: { initial?: { 
                       return (
                         <tr key={r.dose} className={`border-t border-border ${current ? 'bg-primary/10 font-bold text-primary' : ''}`} aria-current={current ? 'true' : undefined}>
                           <td className="num px-3 py-2">{f.num(r.dose, 4)}</td>
-                          <td className="num px-3 py-2 text-right font-semibold">{f.rate(r.mlPerHourDisplay)}</td>
+                          <td className="num px-3 py-2 text-right font-semibold">{positiveDisplay(r.mlPerHour, f.rate(r.mlPerHourDisplay), f.locale)}</td>
                         </tr>
                       );
                     })}

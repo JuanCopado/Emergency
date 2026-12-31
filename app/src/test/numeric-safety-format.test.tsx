@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
-import { LANGUAGES } from '../i18n';
+import i18n, { LANGUAGES } from '../i18n';
 import { ReviewResult } from '../pages/ScoreReview';
 import PediatricOutpatient, { WeightSimulation } from '../pages/PediatricOutpatient';
 import { findRegimen } from '../pediatrics/catalog';
@@ -9,7 +9,8 @@ import { emptyFourContext, verifiedFourPlan } from '../treatment-plans/verifiedF
 import { renderAt } from './render';
 import { SettingsProvider } from '../state/settings';
 
-afterEach(cleanup);
+afterEach(()=>{cleanup(); localStorage.clear();});
+const separator = (intl: string) => new Intl.NumberFormat(intl, {numberingSystem:'latn',useGrouping:false}).format(0.5)[1]!;
 const quantity = (text: string, decimal: string,whole='12345') => {
   expect(text).toContain(`${whole}${decimal}5`);
   expect(text).not.toMatch(whole==='12345'?/12[.,\s\u00a0\u202f]345/:/5[.,\s\u00a0\u202f]107/);
@@ -17,13 +18,12 @@ const quantity = (text: string, decimal: string,whole='12345') => {
 
 it.each(LANGUAGES)('$code · scalar and range retain eight significant digits without grouping', ({ code, intl }) => {
   render(<SettingsProvider><ReviewResult data={{ value: 12345.5, range: [12345.5, 12345.5] }} lang={code} use="SYNTHETIC" /></SettingsProvider>);
-  const decimal = '.';
-  void intl;
+  const decimal = separator(intl);
   quantity(screen.getByTestId('review-result').querySelector('strong')!.textContent!, decimal);
   quantity(screen.getByTestId('review-result').querySelector('p:not(.text-sm)')!.textContent!, decimal);
 });
 
-it.each(LANGUAGES)('$code · pediatric concentration retains point-decimal precision', async ({ code }) => {
+it.each(LANGUAGES)('$code · pediatric concentration retains decimal precision', async ({ code, intl }) => {
   const regimen = findRegimen('paracetamol-pain-fever-home')!;
   const original = regimen.verified_concentrations;
   try {
@@ -31,16 +31,17 @@ it.each(LANGUAGES)('$code · pediatric concentration retains point-decimal preci
     regimen.verified_concentrations = [{ mg_per_ml: 12345.5 }];
     await renderAt('/pediatrics?regimen=' + regimen.id, [{ path: '/pediatrics', element: <PediatricOutpatient /> }], code);
     const concentration = screen.getByText(/12345.*mg\/mL/, { selector: 'p.text-sm' });
-    quantity(concentration.textContent!, '.'); // pt-PT / es-ES fallback deliberately unchanged.
+    quantity(concentration.textContent!, separator(intl));
   } finally {
     if (original === undefined) delete regimen.verified_concentrations;
     else regimen.verified_concentrations = original;
   }
 });
 
-it.each(LANGUAGES)('$code · pediatric simulation retains point-decimal precision', ({ code }) => {
+it.each(LANGUAGES)('$code · pediatric simulation retains decimal precision', async ({ code, intl }) => {
+  await i18n.changeLanguage(code);
   const { container } = render(<WeightSimulation kg={12} concentration={12345.5} pt={code === 'pt'} />);
-  quantity(container.textContent!, '.');
+  quantity(container.textContent!, separator(intl));
   expect(container.querySelector('strong')).toHaveTextContent('180 mg');
 });
 

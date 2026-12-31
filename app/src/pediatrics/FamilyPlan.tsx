@@ -23,7 +23,7 @@ export type PlanSummaryProps = {
   family?: boolean; print?: { header: ReactNode; alerts: ReactNode };
 };
 type Summary = ComponentType<PlanSummaryProps>;
-type Details = ComponentType<{ value: Value }>;
+type Details = ComponentType<{ value: Value; resultPath?: string }>;
 type RegimenText = { drug: (regimen: Regimen) => string; diagnosis: (regimen: Regimen) => string; text: (source: string) => string };
 
 const simulation = 'SIMULACIÓN · NO USAR EN PACIENTES';
@@ -319,8 +319,8 @@ function PlanTable({ rows, Details, translate, ui, printHeader }: {
             </th>
             {calculated ? <>
               <td className="p-2" role={printHeader ? undefined : 'cell'} data-label={columnLabel('Cantidad por toma')}>
-                {typeof result.dose_mg === 'number' && <p><Details value={result.dose_mg} /> mg</p>}
-                {typeof exactVolume === 'number' && <p><Details value={exactVolume} /> mL</p>}
+                {typeof result.dose_mg === 'number' && <p><Details value={result.dose_mg} resultPath="dose_mg" /> mg</p>}
+                {typeof exactVolume === 'number' && <p><Details value={exactVolume} resultPath="volume_per_dose.exact_ml" /> mL</p>}
                 {result.device != null && <Details value={doseDeviceForDisplay(result.device)} />}
                 {result.schedule != null && <Details value={result.schedule} />}
                 {result.sachets_per_day != null && <p><Details value={result.sachets_per_day} /> {ui('sobres/día')}</p>}
@@ -345,7 +345,7 @@ function PlanTable({ rows, Details, translate, ui, printHeader }: {
                 {prn && (result.total_doses != null || result.estimated_total_course_ml != null) &&
                   <p className="font-semibold">{ui('Máximo teórico si se usa a demanda')}</p>}
                 {typeof result.total_doses === 'number' && <p><Details value={result.total_doses} /> {ui('tomas')}</p>}
-                {typeof result.estimated_total_course_ml === 'number' && <p><Details value={result.estimated_total_course_ml} /> mL</p>}
+                {typeof result.estimated_total_course_ml === 'number' && <p><Details value={result.estimated_total_course_ml} resultPath="estimated_total_course_ml" /> mL</p>}
                 {result.total_doses == null && result.estimated_total_course_ml == null && <p>—</p>}
               </td>
             </> : <td colSpan={4} className="p-2 text-danger" role={printHeader ? undefined : 'cell'}>
@@ -588,6 +588,8 @@ export default function FamilyPlan({ Summary, Details, translate }: {
       }
     } catch (error) {
       if (revision.current === token) {
+        setResult([]);
+        setPrepared(false);
         setApproved(false);
         setReview(false);
         setError(error instanceof Error ? error.message : ui('No se pudo calcular el plan.'));

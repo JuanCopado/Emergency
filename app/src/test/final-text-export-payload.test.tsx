@@ -1,3 +1,4 @@
+import {syntheticExport} from './syntheticExport';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -28,7 +29,7 @@ it('exports the seven-section proposal course from Apply, preserving unrelated e
     if (path.endsWith('/preflight')) return response({ blocked: false, findings: [] });
     expect(path).toMatch(/\/api\/clinical-note\/export$/);
     expect(body.format).toBe('json');
-    return response({ filename: 'synthetic.json', mime_type: 'application/json', content_base64: btoa('SYNTHETIC_TRANSPORT_ONLY') });
+    return response(await syntheticExport(String(init?.body)));
   });
   const download = vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});
   await i18n.changeLanguage('es');
@@ -108,7 +109,7 @@ it('captures the actual App export payload after replacing final tests/course wh
     if (path.endsWith('/preflight')) return response({ blocked: false, findings: [] });
     expect(path).toMatch(/\/api\/clinical-note\/export$/);
     expect(body.format).toBe('json');
-    return response({ filename: 'synthetic.json', mime_type: 'application/json', content_base64: btoa('SYNTHETIC_TRANSPORT_ONLY') });
+    return response(await syntheticExport(String(init?.body)));
   });
   const exported = vi.spyOn(api, 'exportClinicalNote');
   const download = vi.spyOn(api, 'downloadBlob').mockImplementation(() => {});

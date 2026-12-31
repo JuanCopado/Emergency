@@ -87,6 +87,11 @@ for (const entry of entries) {
   const status = evidence?.[entry.id]?.status;
   if (!['green', 'yellow', 'red'].includes(status)) throw new Error('Missing or invalid evidence status: ' + entry.id);
   if (statusMap.get(entry.id) !== status) throw new Error('Module/evidence status mismatch: ' + entry.id);
+  const lastChecked = evidence[entry.id].last_checked;
+  if (typeof lastChecked !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(lastChecked)
+      || !Number.isFinite(Date.parse(lastChecked)) || new Date(lastChecked).toISOString().slice(0, 10) !== lastChecked) {
+    throw new Error('Missing or invalid evidence date: ' + entry.id);
+  }
   const content = await getBundle(entry.bundle);
   const headings = [...content.matchAll(/^## (.+)$/gm)];
   const matches = headings.filter((heading) => heading[1].trim() === entry.id);
@@ -104,6 +109,7 @@ for (const entry of entries) {
     bundle: entry.bundle,
     sourcePath: 'clinical/' + entry.bundle,
     status,
+    lastChecked,
     format: classifyFormat(entry.id),
     sharedPreamble,
     sectionBody,

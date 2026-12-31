@@ -1,3 +1,4 @@
+import { contextStorageKey, defaultContext } from '../context/reference-context';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import Corticosteroids from '../pages/Corticosteroids';
@@ -21,22 +22,25 @@ it('requires an explicit reference and displays no valid result after incomplete
   expect(screen.queryByRole('region', { name: 'Equivalencias aproximadas' })).toBeNull();
 });
 
-it('displays source-specific output and invalidates it when a value or reference changes', async () => {
+it.each([['MX', '.'], ['ES', ',']])('%s · displays source-specific output and invalidates it when a value or reference changes', async (countryCode, sep) => {
+    localStorage.setItem(contextStorageKey, JSON.stringify({...defaultContext,mode:'declared',countryCode}));
+    try {
   await mount(); enterReference();
   fireEvent.click(screen.getByRole('button', { name: 'Comparar' }));
   let result = screen.getByRole('region', { name: 'Equivalencias aproximadas' });
   expect(result).toHaveTextContent('Endotext 2018');
-  expect(within(result).getByText('0.75')).toBeVisible();
+  expect(within(result).getByText(`0${sep}75`)).toBeVisible();
   select('Referencia de equivalencia', 'ese-es-2024');
   expect(screen.queryByRole('region', { name: 'Equivalencias aproximadas' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Comparar' }));
   result = screen.getByRole('region', { name: 'Equivalencias aproximadas' });
   expect(result).toHaveTextContent('ESE / Endocrine Society 2024');
-  expect(within(result).getAllByText('0.5')).toHaveLength(2);
+  expect(within(result).getAllByText(`0${sep}5`)).toHaveLength(2);
   select('Cantidad en mg', '1e-9999');
   fireEvent.click(screen.getByRole('button', { name: 'Comparar' }));
   expect(screen.getByRole('alert')).toHaveTextContent('cantidad positiva y finita');
   expect(screen.queryByRole('region', { name: 'Equivalencias aproximadas' })).toBeNull();
+    } finally { localStorage.removeItem(contextStorageKey); }
 });
 
 it('shows adult and pediatric references separately and resets the comparator', async () => {

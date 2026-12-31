@@ -31,6 +31,11 @@ it.each(LANGUAGES)('F1 $code: note weight states show the reason without clippin
  for(const raw of ['0.999','1','180','180.001','','1.250']){
   fireEvent.change(input,{target:{value:raw}});
   expect(input).toHaveValue(raw);
+  const privacy=panel.getByRole('checkbox',{name:c.privacy});
+  expect(privacy).not.toBeChecked();
+  expect(panel.getByRole('button',{name:c.suggest})).toBeDisabled();
+  fireEvent.click(privacy);
+  expect(privacy).toBeChecked();
   const invalid=['0.999','180.001','1.250'].includes(raw);
   const warning=screen.queryByTestId('therapy-weight-domain');
   if(invalid){
@@ -48,6 +53,9 @@ it.each(LANGUAGES)('F1 $code: note weight states show the reason without clippin
  expect(panel.getByRole('button',{name:c.suggest})).toBeDisabled();
  expect(screen.getByRole('button',{name:'1250 kg'})).toBeDisabled();
  fireEvent.click(screen.getByRole('button',{name:'1.25 kg'}));
+ expect(panel.getByRole('checkbox',{name:c.privacy})).not.toBeChecked();
+ expect(panel.getByRole('button',{name:c.suggest})).toBeDisabled();
+ fireEvent.click(panel.getByRole('checkbox',{name:c.privacy}));
  expect(panel.getByRole('button',{name:c.suggest})).toBeEnabled();
  expect(JSON.parse(screen.getByTestId('f1-intent').textContent!)).toMatchObject({whole:'1',fraction:'25',unit:'kg',origin:{raw:'1.250',interpretation:'decimal'}});
  expect(screen.queryByTestId('therapy-weight-domain')).not.toBeInTheDocument();

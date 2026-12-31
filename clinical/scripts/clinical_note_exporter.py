@@ -404,24 +404,29 @@ def _validation_section(note):
     ]
 
 
-def _encounter_context(encounter, language, report=False):
+def _display_scalar(value, separator):
+    # Only typed numeric values. Original clinical prose and source quotes are immutable.
+    return str(value).replace(".", separator) if isinstance(value, float) else value
+
+
+def _encounter_context(encounter, language, report=False, display_decimal="."):
     es = language == "es-ES"
     # With a professional report attached, an empty structured field is not stated as undocumented: the report may document it.
     unstructured = ("sin registrar en los campos estructurados; consultar el informe" if es
                     else export_label(language, "sem registo nos campos estruturados; consultar o relatório")) if report else None
     age = encounter.get("age", {})
     if age.get("years") is not None:
-        age_text = f"{age['years']} años" if es else f"{age['years']} anos"
+        age_text = f"{_display_scalar(age['years'], display_decimal)} años" if es else f"{_display_scalar(age['years'], display_decimal)} anos"
     elif age.get("months") is not None:
-        age_text = f"{age['months']} meses"
+        age_text = f"{_display_scalar(age['months'], display_decimal)} meses"
     else:
         age_text = "no documentada" if es else "não documentada"
 
     if _lang_key(language) in {"en", "zh"}:
         if age.get("years") is not None:
-            age_text = f"{age['years']} {export_label(language, 'anos')}"
+            age_text = f"{_display_scalar(age['years'], display_decimal)} {export_label(language, 'anos')}"
         elif age.get("months") is not None:
-            age_text = f"{age['months']} {export_label(language, 'meses')}"
+            age_text = f"{_display_scalar(age['months'], display_decimal)} {export_label(language, 'meses')}"
         else:
             age_text = export_label(language, "não documentada")
     if unstructured and age.get("years") is None and age.get("months") is None:
@@ -527,12 +532,12 @@ def _history_and_timeline_sections(note, L, X, document, plan_course_transfer):
     return sections
 
 
-def _exam_sections(ex, L, X, language):
+def _exam_sections(ex, L, X, language, display_decimal="."):
     es = language == "es-ES"
     sections = []
     vital_lines=[]
     for vital in ex.get("vitals",[]):
-        displayed={key:value for key,value in vital.items() if key not in {'numeric_provenance','numeric_review_pending'}}
+        displayed={key:_display_scalar(value, display_decimal) for key,value in vital.items() if key not in {'numeric_provenance','numeric_review_pending'}}
         vital_lines.append("- "+_txt(displayed))
         vital_lines.extend(numeric_trace(vital,vital,{'hr':'bpm','rr':'breaths/min','spo2':'%','temperature_c':'°C','gcs':''},language))
     if vital_lines:
@@ -630,8 +635,10 @@ def _assessment_and_discharge_sections(note, L, discharge_sections):
 from canonical_references import reference_section
 
 
-def note_to_sections(note, document="full", plan_course_transfer=None):
+def note_to_sections(note, document="full", plan_course_transfer=None, display_decimal="."):
     """document: full (default, unchanged), professional (no patient instructions) or patient (physician-authored discharge text only)."""
+    if display_decimal not in (".", ","):
+        raise ValueError("Unsupported decimal separator")
     if document not in DISCHARGE_DOCUMENTS:
         raise ValueError("document must be one of: " + ", ".join(DISCHARGE_DOCUMENTS))
     language = note.get("language")
@@ -663,9 +670,9 @@ def note_to_sections(note, document="full", plan_course_transfer=None):
 
     X = {key: export_label(language, value) for key, value in X.items()}
 
-    sections = [(L["title"], [simulation_banner(language)]), (L["encounter"], _encounter_context(note["encounter"], language, _has_report(note)))]
+    sections = [(L["title"], [simulation_banner(language)]), (L["encounter"], _encounter_context(note["encounter"], language, _has_report(note), display_decimal))]
     sections.extend(_history_and_timeline_sections(note, L, X, document, plan_course_transfer))
-    sections.extend(_exam_sections(note["exam"], L, X, language))
+    sections.extend(_exam_sections(note["exam"], L, X, language, display_decimal))
     sections.extend(_complementary_test_sections(note["complementary_tests"], X, language))
     discharge = _discharge_sections(note, document, DOCUMENT_COPY[code]["discharge"])
     sections.extend(_assessment_and_discharge_sections(note, L, discharge))
@@ -695,12 +702,14 @@ def professional_report_sections(note):
     return [(title, [simulation_banner(language), report]), *([references] if references else []), _validation_section(note)]
 
 
-def export_docx(note, out_path, document="full", plan_course_transfer=None):
+def export_docx(note, out_path, document="full", plan_course_transfer=None, display_decimal="."):
+    if display_decimal not in (".", ","):
+        raise ValueError("Unsupported decimal separator")
     gate=validate_for_export(note)
     if gate["blocked"]: raise ValueError("export blocked: "+" | ".join(x["message"] for x in gate["findings"] if x["severity"]=="STOP"))
     if document == PROFESSIONAL_REPORT_PDF:
         return export_sections_docx(professional_report_sections(note), out_path)
-    return export_sections_docx(note_to_sections(note, document, plan_course_transfer), out_path)
+    return export_sections_docx(note_to_sections(note, document, plan_course_transfer, display_decimal), out_path)
 
 
 def _arabic_word_runs(text):
@@ -803,14 +812,16 @@ def _pdf_fonts(cjk=False):
     return fonts
 
 
-def export_pdf(note, out_path, document="full", plan_course_transfer=None):
+def export_pdf(note, out_path, document="full", plan_course_transfer=None, display_decimal="."):
+    if display_decimal not in (".", ","):
+        raise ValueError("Unsupported decimal separator")
     gate = validate_for_export(note)
     if gate["blocked"]:
         raise ValueError("export blocked: " + " | ".join(
             x["message"] for x in gate["findings"] if x["severity"] == "STOP"))
     if document == PROFESSIONAL_REPORT_PDF:
         return export_sections_pdf(professional_report_sections(note), out_path, report_body=True, language=note.get("language"))
-    return export_sections_pdf(note_to_sections(note, document, plan_course_transfer), out_path, language=note.get("language"))
+    return export_sections_pdf(note_to_sections(note, document, plan_course_transfer, display_decimal), out_path, language=note.get("language"))
 
 
 
@@ -857,8 +868,11 @@ def _pdf_report_markup(line, sans_glyphs, font_size):
                 width = max(cell, column * cell - offset)
             # An interior single space stays a normal word-wrap opportunity.
             single_space = value == " " and token.start() > 0 and token.end() < len(line)
-            padding = " " if single_space else "\xa0" * count
-            size = font_size * width / (count * cell)
+            # Distribute wide-character padding across cells. An oversized space
+            # would grow the font ascent into the preceding line.
+            count = max(count, math.ceil((width - 1e-6) / cell))
+            padding = "\xa0" * (count - 1) + (" " if single_space else "\xa0")
+            size = min(font_size, font_size * width / (count * cell))
             runs.append(padding if abs(size - font_size) < 1e-6 else
                         f'<font name="Courier" size="{size:.8f}">{padding}</font>')
             offset += width
@@ -929,7 +943,11 @@ def _pdf_block(paragraphs, frame_height, continuation_style, language_key="es"):
     first = paragraphs[0]
     header_text = getattr(first, "text", "") or ""
     # `text` is the already escaped markup of the first line: append the escaped suffix only.
-    repeat = header_text + html.escape(_CONTINUATION.get(language_key, _CONTINUATION["es"])) if _DISCREPANCY_HEADER.search(header_text) else None
+    suffix = html.escape(_CONTINUATION.get(language_key, _CONTINUATION["es"]))
+    if language_key == "zh" and _DISCREPANCY_HEADER.search(header_text):
+        _pdf_fonts(cjk=True)  # An ASCII body may still require a Chinese continuation.
+        suffix = f'<font name="EmergencyCJK">{suffix}</font>'
+    repeat = header_text + suffix if _DISCREPANCY_HEADER.search(header_text) else None
     return Block(list(paragraphs), repeat)
 
 
@@ -996,7 +1014,9 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None,
             outer = None
         entries = [("title" if index == 0 else "heading", heading)]
         body_kind = "report" if report_body and index == 0 else "normal"
-        entries.extend((body_kind, str(p)) for p in paragraphs)
+        for position, paragraph in enumerate(paragraphs):
+            banner = body_kind == "report" and position == 0 and paragraph == simulation_banner(language)
+            entries.append(("normal" if banner else body_kind, str(paragraph)))
         for kind, text in entries:
             style = styles[kind]
             if kind == "report":

@@ -8,7 +8,7 @@ import { ReviewResult, ReviewNotice } from './ScoreReview';
 import ScoreIndex from './ScoreIndex';
 import { GbsBands } from './GbsBands';
 import scoreText from '../i18n/scoreText.json';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -39,6 +39,7 @@ async function post<T>(path:string, body:unknown, signal?:AbortSignal):Promise<T
 }
 
 export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?: string; embedded?: boolean } = {}) {
+  const hintPrefix = useId();
   const { t, i18n } = useTranslation();
   const lang=i18n.resolvedLanguage??'es';
   const local=(value:string)=>import.meta.env.DEV?scoreLabel(value,lang):value;
@@ -135,16 +136,17 @@ export default function ClinicalScores({ scoreId, embedded = false }: { scoreId?
           {score.id === 'glasgow-blatchford' && score.bands && <GbsBands lang={lang} bands={score.bands} />}
           {score.id === 'nihss' && <NihssAssessmentIntro />}
           <div className="grid gap-4 md:grid-cols-2">{score.fields.filter(f=>!extended||applicable(score.id,f.key,values)).map(f=>{
+            const hintId = hintPrefix + '-' + encodeURIComponent(f.key);
             const help = f.type === 'choice' ? nihssHelpFor(score.id, f.key) : undefined;
             if (help) return <NihssAssessmentField key={f.key} field={f} help={help} label={local(f.label) + (f.unit ? ' (' + f.unit + ')' : '')}
               labelLanguage={textLang(f.label)} unrecorded={t('scores.unrecorded')} value={values[f.key] || ''}
               onChange={value=>edit(f.key,value)} requirement={t(f.optional?'scores.optional':'scores.required')}/>;
             return <label key={f.key} className="min-w-0"><span className="label" lang={textLang(f.label)}>{local(f.label)}{f.unit?` (${f.unit})`:''}</span>
-            {f.type==='choice'?<select data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{visibleScoreOptions(f.options).map(o=>{
+            {f.type==='choice'?<select aria-describedby={hintId} data-field={f.key} className="input" value={values[f.key]||''} onChange={e=>edit(f.key,e.target.value)}><option value="">{t('scores.unrecorded')}</option>{visibleScoreOptions(f.options).map(o=>{
               const explanation = news2SpO2ScaleLabel(score.id, f.key, o.value);
               return <option key={JSON.stringify(o.value)} value={JSON.stringify(o.value)} lang={explanation ? 'es' : textLang(o.label)}>{explanation ?? local(o.label)}</option>;
-            })}</select>:<ClinicalNumericInput aria-label={local(f.label)+(f.unit?` (${f.unit})`:'')} data-field={f.key} className="input" contract={{unit:f.unit??'',integer:f.integer,...(f.minimum!=null?{minimum:decimalBoundary(f.minimum)}:{}),...(f.maximum!=null?{maximum:decimalBoundary(f.maximum)}:{})}} scope={`scores:${id}:${mode}:${f.key}`} value={numeric.entry(f.key,values[f.key]??'',f.unit??'')} onChange={value=>edit(f.key,value)}/>}
-            <span className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}`:''}</span>
+            })}</select>:<ClinicalNumericInput aria-describedby={hintId} aria-label={local(f.label)+(f.unit?` (${f.unit})`:'')} data-field={f.key} className="input" contract={{unit:f.unit??'',integer:f.integer,...(f.minimum!=null?{minimum:decimalBoundary(f.minimum)}:{}),...(f.maximum!=null?{maximum:decimalBoundary(f.maximum)}:{})}} scope={`scores:${id}:${mode}:${f.key}`} value={numeric.entry(f.key,values[f.key]??'',f.unit??'')} onChange={value=>edit(f.key,value)}/>}
+            <span id={hintId} className="text-xs text-muted">{t(f.optional?'scores.optional':'scores.required')}{f.type==='number'?` · ${t(f.integer?'scores.integer':'scores.finite')}${f.minimum!=null?` ≥ ${f.minimum}`:''}${f.maximum!=null?` ≤ ${f.maximum}`:''}`:''}</span>
           </label>})}</div>
           <div className="flex gap-2"><button className="btn-primary" disabled={busy} type="submit">{t(busy?'scores.calculating':id==='grace-2'?'scores.validateGrace':'scores.calculate')}</button><button className="btn-ghost" type="button" onClick={clear}>{t('scores.reset')}</button></div>
         </form>}

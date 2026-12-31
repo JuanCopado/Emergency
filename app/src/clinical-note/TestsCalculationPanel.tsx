@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { ClinicalNotePayload, ReviewedTestResult, ReviewedTestValues, TestCalculationCandidate, TestCalculatorId, TestCandidateMatch, TestFieldCandidate, TestReportReference } from './types';
 import { useTherapyCopy } from './therapyCopy';
 import fieldCopy from './testsFields.locales.json';
-import { formatCanonicalNumber } from '../lib/format';
+import { displayValue } from '../lib/displayDecimal';
 import { useFormat } from '../lib/useFormat';
 
 /** A prepared candidate bound to the note snapshot it was prepared from. Its metadata is signed: it is never edited here. */
@@ -141,7 +141,7 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
             {invalid && <span role="alert" className="mt-1 block text-sm text-danger">{c.prepInvalid}{key==='weight_kg'&&` ${c.testsCalcWeightRange}`}</span>}
           </label>
           {field.matches.length > 0 && <ul className="space-y-1 text-sm">{field.matches.map((match: TestCandidateMatch, index) => <li key={index} className="flex flex-wrap items-center gap-2">
-            <span>“{match.raw}” → {!finiteMatch(match.value) ? '—' : formatCanonicalNumber(match.value, locale)} {match.unit ?? ''}</span>
+            <span>“{match.raw}” → {!finiteMatch(match.value) ? '—' : displayValue(match.value, locale)} {match.unit ?? ''}</span>
             {finiteMatch(match.value) && <button type="button" className="btn-ghost" onClick={() => patch(base => ({ ...base, values: { ...base.values, [key]: match.numeric_entry??String(match.value) }, confirmed: false }))}>{c.testsCalcUse}</button>}
           </li>)}</ul>}
         </div>;
@@ -156,10 +156,10 @@ export default function TestsCalculationPanel(props: TestsCalcProps) {
     {props.error && <p role="alert" className="text-sm font-semibold text-danger">{props.error}</p>}
 
     {props.result && <section className="space-y-1 rounded-xl border border-border p-3 text-sm" data-testid="tests-calc-result">
-      <p className="font-semibold">{props.result.calculator === 'anion-gap' ? c.testsCalcResultTitle : `${f.resultTitle} (${(f.calculators as Record<string, string>)[props.result.calculator] ?? props.result.calculator})`}: {formatCanonicalNumber(props.result.value, locale)} {props.result.unit}</p>
+      <p className="font-semibold">{props.result.calculator === 'anion-gap' ? c.testsCalcResultTitle : `${f.resultTitle} (${(f.calculators as Record<string, string>)[props.result.calculator] ?? props.result.calculator})`}: {displayValue(props.result.value, locale)} {props.result.unit}</p>
       {props.result.calculator === 'anion-gap'
-        ? <p>{c.testsCalcInputs}: Na {formatCanonicalNumber(typeof props.result.inputs.Na==='number'?props.result.inputs.Na:NaN, locale)} · Cl {formatCanonicalNumber(typeof props.result.inputs.Cl==='number'?props.result.inputs.Cl:NaN, locale)} · HCO₃ {formatCanonicalNumber(typeof props.result.inputs.HCO3==='number'?props.result.inputs.HCO3:NaN, locale)} mmol/L</p>
-        : <p>{c.testsCalcInputs}: {Object.entries(props.result.inputs).map(([key, value]) => `${fieldName(key, c, f)} ${typeof value === 'number' ? formatCanonicalNumber(value, locale) : ((f.choices as Record<string, string>)[value] ?? value)}`).join(' · ')}</p>}
+        ? <p>{c.testsCalcInputs}: Na {displayValue(typeof props.result.inputs.Na==='number'?props.result.inputs.Na:NaN, locale)} · Cl {displayValue(typeof props.result.inputs.Cl==='number'?props.result.inputs.Cl:NaN, locale)} · HCO₃ {displayValue(typeof props.result.inputs.HCO3==='number'?props.result.inputs.HCO3:NaN, locale)} mmol/L</p>
+        : <p>{c.testsCalcInputs}: {Object.entries(props.result.inputs).map(([key, value]) => `${fieldName(key, c, f)} ${typeof value === 'number' ? displayValue(value, locale) : ((f.choices as Record<string, string>)[value] ?? value)}`).join(' · ')}</p>}
       <p className="text-muted">{c.testsCalcResultNote}</p>
       <p className="text-xs text-muted">{c.testsCalcCalculator}: {props.result.calculator} · {c.testsCalcRevision}: {props.result.calculator_revision} · {c.testsCalcReviewedAt}: {props.result.reviewed_at}</p>
       {!props.resultCurrent && <p role="status" className="font-semibold text-warn">{c.testsCalcResultStale}</p>}

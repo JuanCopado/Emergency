@@ -9,7 +9,7 @@ import { withClinicalApp } from './functional-harness.mjs';
 const fixtures = JSON.parse(readFileSync(new URL('../../clinical/qa/V1.44_PEDIATRIC_BROWSER_CASES.json', import.meta.url), 'utf8'));
 const catalog = JSON.parse(readFileSync(new URL('../src/data/generatedPediatricOutpatient.json', import.meta.url), 'utf8'));
 const only = process.env.PEDIATRIC_CASE_FILTER;
-const target = new URL(`../../clinical/qa/V1.44_PEDIATRIC_${only ? 'FILTERED' : 'COMPLETE'}_BROWSER_RESULTS.json`, import.meta.url);
+const target = process.env.PEDIATRIC_COMPLETE_QA_OUTPUT || new URL(`../../clinical/qa/V1.44_PEDIATRIC_${only ? 'FILTERED' : 'COMPLETE'}_BROWSER_RESULTS.json`, import.meta.url);
 const source = readFileSync(new URL('../../clinical/qa/pediatric-outpatient-medications.json', import.meta.url));
 assert.equal(createHash('sha256').update(source).digest('hex'), fixtures.source_sha256, 'Regenerate stale pediatric fixtures');
 assert.deepEqual([...new Set(fixtures.cases.map(c => c.regimen_id))].sort(), catalog.regimens.map(r => r.id).sort(), 'Fixtures must cover the entire catalog');
@@ -114,6 +114,12 @@ await withClinicalApp(async ({page, base, browser}) => {
           assert.ok(visible.includes('requiere revisión clínica'));
           record.visible_result_sha256 = createHash('sha256').update(visible).digest('hex');
           if (c.scenario === 'nominal') {
+            await page.getByText('Exportar o imprimir',{exact:true}).click();
+            assert.equal(await page.locator('.pediatric-print-sheet').count(),0);
+            assert.equal(await page.getByRole('button',{name:'Exportar JSON',exact:true}).count(),0);
+            const review = page.getByRole('checkbox',{name:/Confirmo haber revisado el resultado completo/});
+            assert.equal(await review.isChecked(),false);
+            await review.check();
             const pending = page.waitForEvent('download');
             await page.getByRole('button', {name:'Exportar JSON', exact:true}).click();
             const exported = JSON.parse(readFileSync(await (await pending).path(), 'utf8'));

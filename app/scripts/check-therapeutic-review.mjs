@@ -77,6 +77,8 @@ async function fillSyntheticPlan(page) {
 }
 
 async function confirmAndReview(page) {
+  assert.equal(await page.getByLabel('He retirado identificadores y revisado la privacidad del texto y de los archivos', { exact: true }).isChecked(), false);
+  await page.getByLabel('He retirado identificadores y revisado la privacidad del texto y de los archivos', { exact: true }).check();
   await page.getByLabel('He revisado el caso actual y la pauta completa', { exact: false }).check();
   await page.getByLabel('He aplicado la seguridad farmacológica central', { exact: false }).check();
   const response = await realApi(page, '/api/clinical-note/therapy/validate', () => page.getByRole('button', { name: /^(?:Validar pauta|Validar cambios)$/ }).click());
@@ -108,9 +110,9 @@ async function prepareCase(page, { age, unit, weight, moduleId, label }) {
   await page.getByRole('combobox', { name: 'Referencia clínica', exact: true }).selectOption(moduleId);
   await page.getByLabel('Peso (kg)', { exact: true }).fill(weight);
   await page.getByLabel('He revisado las alergias de este caso', { exact: true }).check();
-  await page.getByLabel('He retirado identificadores y revisado la privacidad del texto y de los archivos', { exact: true }).check();
   // The unified flow prepares a plan only for a diagnosis the physician explicitly establishes.
   await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
+  await page.getByLabel('He retirado identificadores y revisado la privacidad del texto y de los archivos', { exact: true }).check();
   return realApi(page, '/api/clinical-note/therapy/flow', () => page.getByRole('button', { name: 'Preparar pauta', exact: true }).click());
 }
 
@@ -144,7 +146,7 @@ try {
   await result.waitFor();
   assert.equal(await result.locator('tbody tr').count(), 8);
   assert.match(await result.innerText(), /Endotext 2018/);
-  assert.equal(await result.getByRole('row').filter({ hasText: 'Dexametasona' }).getByRole('cell').first().innerText(), '0.75');
+  assert.equal(await result.getByRole('row').filter({ hasText: 'Dexametasona' }).getByRole('cell').first().innerText(), '0,75');
   assert.match(await comparator.getByRole('region', { name: 'Adultos', exact: true }).innerText(), /50 mg IV\/IM cada 6 h/);
   assert.match(await comparator.getByRole('region', { name: 'Pediatría · Crisis suprarrenal', exact: true }).innerText(), /No trasladar al niño/);
   await captureAtWidths(comparator, result, 'corticosteroid-comparison');

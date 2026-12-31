@@ -148,6 +148,10 @@ describe('Existing TREATMENT panel entry and scope', () => {
     expect(screen.getByTestId('therapy-section-progress')).toHaveTextContent('5/5');
     fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.individualized }));
     fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.safety }));
+    const privacy=screen.getByRole('checkbox',{name:THERAPY_COPY.es.privacy});
+    expect(privacy).not.toBeChecked();
+    expect(screen.getByRole('button',{name:THERAPY_COPY.es.validateChanges})).toBeDisabled();
+    fireEvent.click(privacy);
     // Editing does not validate: after an edit the action is «Validar cambios».
     fireEvent.click(screen.getByRole('button', { name: THERAPY_COPY.es.validateChanges }));
     await screen.findByRole('button', { name: THERAPY_COPY.es.validated });

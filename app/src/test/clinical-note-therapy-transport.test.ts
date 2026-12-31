@@ -1,3 +1,4 @@
+import {syntheticExport} from './syntheticExport';
 // Integration of PR114 transport failures with PR116's typed review refusals.
 import { afterEach, expect, it, vi } from 'vitest';
 import { calculateReviewedTest, ClinicalApiResponseError, exportClinicalNote, generateTherapeuticFlow, prepareTestCalculation, previewTherapeuticFlow, suggestTherapeuticPlan, validateTherapeuticPlan, type PlanCourseTransfer } from '../clinical-note/api';
@@ -34,7 +35,7 @@ it('sends the discharge document selector and includes course-transfer metadata 
   const transfer: PlanCourseTransfer = { field: 'disposition', source_text: 'Synthetic source', evolution: ['Synthetic course'] };
   vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
     bodies.push(JSON.parse(String(init.body)));
-    return new Response(JSON.stringify({ filename: 'x.docx', mime_type: 'application/octet-stream', content_base64: 'QQ==' }), { status: 200 });
+    return new Response(JSON.stringify(await syntheticExport(String(init.body))), { status: 200 });
   }));
   await exportClinicalNote(note, 'docx');
   await exportClinicalNote(note, 'docx', 'patient', transfer);

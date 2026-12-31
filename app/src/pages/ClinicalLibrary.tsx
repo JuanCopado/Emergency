@@ -80,7 +80,10 @@ export default function ClinicalLibrary() {
             <Link key={item.id} to={`/clinical/${item.id}`} className="card p-4 transition hover:border-primary/60">
               <div className="flex items-start justify-between gap-3">
                 <span className="min-w-0 font-bold">{name(item)}</span>
-                <StatusPill status={item.status} />
+                <div className="min-w-0 text-end">
+                  <StatusPill status={item.status} />
+                  {item.lastChecked && <time className="block text-xs text-muted" dateTime={item.lastChecked}>{t('source.lastChecked')} · <bdi dir="ltr">{item.lastChecked}</bdi></time>}
+                </div>
               </div>
               <p className="mt-2 text-xs text-muted">{topics(item)}</p>
             </Link>
@@ -116,7 +119,10 @@ export default function ClinicalLibrary() {
               <h1 className="mt-1 text-3xl font-black tracking-tight">{name(guide)}</h1>
               <p className="mt-2 text-sm text-muted">{topics(guide)}</p>
             </div>
-            <StatusPill status={guide.status} />
+            <div className="min-w-0 text-end">
+              <StatusPill status={guide.status} />
+              {guide.lastChecked && <time className="block text-xs text-muted" dateTime={guide.lastChecked}>{t('source.lastChecked')} · <bdi dir="ltr">{guide.lastChecked}</bdi></time>}
+            </div>
           </div>
         </header>
 

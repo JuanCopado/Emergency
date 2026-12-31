@@ -3,6 +3,13 @@ import { useTranslation } from 'react-i18next';
 import messages from '../i18n/numericInput.json';
 import { canonicalDecimal, clinicalNumber, decimalCandidates, numericText, structuredDecimal, validateClinicalDecimal, type NumericContract, type NumericEntry } from '../lib/clinicalNumber';
 
+// Distinguish a rejected edit from an intentionally empty optional field.
+const INVALID_EDIT = '—';
+function pastedText(data: DataTransfer | null): string | null {
+  const raw = data?.getData?.('text/plain');
+  return raw && !/\s/u.test(raw) ? raw : null;
+}
+
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type' | 'min' | 'max'> & {
   value: NumericEntry;
   onChange: (value: NumericEntry) => void;
@@ -61,41 +68,60 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, retainS
     <span id={`${id}-field`} className="sr-only">{fieldLabel}</span>
     <span className="flex items-center gap-1">
       <input {...props} type="text" inputMode="decimal" lang="en" dir="ltr" autoComplete="off" spellCheck={false}
+        aria-describedby={[props['aria-describedby'], text && accepted === null && !candidates && fraction === null ? `${id}-invalid` : undefined].filter(Boolean).join(' ') || undefined}
         aria-invalid={props['aria-invalid'] || (text && accepted === null ? true : undefined)} value={fraction === null ? text : whole.current} onChange={event => {
           setFraction(null); emit(event.target.value);
         }} onPaste={event=>{
           props.onPaste?.(event);
           if(event.defaultPrevented)return;
           event.preventDefault();
+          if (props.disabled || props.readOnly) return;
+          const pasted = pastedText(event.clipboardData);
+          if (pasted === null) {
+            setFraction(null);
+            emit(INVALID_EDIT);
+            return;
+          }
           const input=event.currentTarget;
           const start=input.selectionStart??0,end=input.selectionEnd??input.value.length;
-          const raw=input.value.slice(0,start)+event.clipboardData.getData('text/plain')+input.value.slice(end);
+          const raw=input.value.slice(0,start)+pasted+input.value.slice(end);
           setFraction(null);emit(raw);
         }} />
       <button type="button" className="btn-ghost" disabled={props.disabled || !(contract.signed?/^-?[0-9]+$/:/^[0-9]+$/).test(text)}
         aria-describedby={`${id}-field`}
-        onClick={() => { whole.current = text; setFraction(''); emit(''); requestAnimationFrame(() => fractionInput.current?.focus()); }}>
+        onClick={() => { whole.current = text; setFraction(''); emit(INVALID_EDIT); requestAnimationFrame(() => fractionInput.current?.focus()); }}>
         {copy[0]}
       </button>
     </span>
     {fraction !== null && <span className="flex items-center gap-1">
       <span aria-hidden="true">.</span>
       <input ref={fractionInput} className="input" inputMode="numeric" dir="ltr" aria-label={`${fieldLabel} ${copy[5]}`} value={fraction}
-        aria-invalid={accepted===null} aria-describedby={accepted===null?`${id}-invalid`:undefined}
+        disabled={props.disabled}
+        onPaste={event => {
+          // Single-line inputs silently join digits across pasted line breaks.
+          // Invalidate the old fraction before the browser can collapse them.
+          if (props.disabled || props.readOnly) { event.preventDefault(); return; }
+          if (pastedText(event.clipboardData) === null) {
+            event.preventDefault();
+            setFraction('');
+            emit(INVALID_EDIT);
+          }
+        }}
+        aria-invalid={accepted===null} aria-describedby={[props['aria-describedby'], accepted===null ? `${id}-invalid` : undefined].filter(Boolean).join(' ') || undefined}
         onChange={event => {
           const digits = event.target.value;
           setFraction(digits);
           const selected = structuredDecimal(whole.current + '.' + digits, contract.unit, { kind: 'decimal_control' },contract.signed);
-          emit(selected && validateClinicalDecimal(selected, contract) !== null ? selected : '');
+          emit(selected && validateClinicalDecimal(selected, contract) !== null ? selected : INVALID_EDIT);
         }} />
-      <button type="button" className="btn-ghost" aria-describedby={`${id}-field`} onClick={cancel}>{copy[2]}</button>
+      <button type="button" className="btn-ghost" disabled={props.disabled} aria-describedby={`${id}-field`} onClick={cancel}>{copy[2]}</button>
       {accepted===null&&<span id={`${id}-invalid`} role="status">{copy[3]}</span>}
     </span>}
     <span className="block text-sm num" dir="ltr" aria-live="polite" aria-atomic="true">
       {accepted === null ? '—' : typeof value === 'object' ? numericText(value) : (text.startsWith('-')&&accepted!==0?'-':'')+canonicalDecimal(text.replace(/^-/,''))} {displayUnit}
     </span>
     {typeof value==='object'&&accepted!==null&&value.origin.kind!=='decimal_control'&&<span className="block text-xs num" dir="ltr" data-numeric-origin>{value.origin.raw} → {numericText(value)} {displayUnit}</span>}
-    {text && accepted === null && !candidates && fraction === null && <span role="status">{copy[3]}</span>}
+    {text && accepted === null && !candidates && fraction === null && <span id={`${id}-invalid`} role="status">{copy[3]}</span>}
     {candidates && <span role="group" aria-labelledby={id} aria-live="polite" className="block border border-warn p-2">
       <span id={id}>{copy[1]}</span>
       {candidates.map((candidate, index) => {
@@ -108,7 +134,7 @@ export function ClinicalNumericInput({ value, onChange, contract, scope, retainS
           {!valid && <span id={`${id}-${interpretation}-reason`} role="note">{copy[3]}</span>}
         </span>;
       })}
-      <button type="button" className="btn-ghost" aria-describedby={`${id}-field`} onClick={cancel}>{copy[2]}</button>
+      <button type="button" className="btn-ghost" disabled={props.disabled} aria-describedby={`${id}-field`} onClick={cancel}>{copy[2]}</button>
     </span>}
     {unitPresentation&&<span className="block text-xs text-muted" role="note" data-unit-translation-status="machine_draft_unreviewed">{unitPresentation.notice}</span>}
     <span className="block text-xs text-muted" role="note">{copy[4]}</span>

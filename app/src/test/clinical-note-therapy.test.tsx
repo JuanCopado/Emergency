@@ -49,6 +49,11 @@ async function openPlan(months = false) {
   fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.allergies }));
   fireEvent.click(screen.getByRole('checkbox', { name: THERAPY_COPY.es.privacy }));
 }
+function recheckPrivacy(){
+  const privacy = screen.getByRole('checkbox', {name:THERAPY_COPY.es.privacy});
+  expect(privacy).not.toBeChecked();
+  fireEvent.click(privacy);
+}
 async function generate() {
   fireEvent.click(screen.getByRole('button', { name: 'Preparar pauta' }));
   await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
@@ -80,6 +85,7 @@ describe('Exact therapeutic plan review', () => {
     tab('history');
     fireEvent.change(screen.getByLabelText(/^Alergias/), { target: { value: 'penicilina\nmetformina' } });
     tab('plan');
+    recheckPrivacy();
     await generate();
     fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
     change('Medicación y pauta completa', 'No administrar:\n- metformina 500 mg cada 12 h');
@@ -139,6 +145,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByTestId('free-text-structure'));
     fireEvent.click(screen.getByTestId('free-text-apply'));
     tab('plan');
+    recheckPrivacy();
     await generate();
     await validate();
     const clinicalTimeline = [{ time_label: '', event: course, source: 'texto-libre:evolution' }];
@@ -155,6 +162,7 @@ describe('Exact therapeutic plan review', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByTestId('final-plan-apply'));
     expect(screen.getByTestId('final-plan-undo')).toHaveFocus();
+    recheckPrivacy();
     expect(screen.getByTestId('medication-review')).toHaveTextContent(/amoxicilina.*alergia a.*penicilina/i);
     expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument();
     reviewForExport();
@@ -215,6 +223,7 @@ describe('Exact therapeutic plan review', () => {
       response.plan!.sections.reassessment = 'Reevaluación: completar control';
       return response;
     });
+    recheckPrivacy();
     await generate();
     expect(screen.getByTestId('medication-review')).toHaveTextContent('metformina');
     expect(screen.getByTestId('medication-review')).toHaveTextContent('enalapril');
@@ -226,6 +235,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.change(screen.getByTestId('final-plan-target'), { target: { value: 'disposition' } });
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByTestId('final-plan-apply'));
+    recheckPrivacy();
     expect(screen.getByTestId('medication-review')).toHaveTextContent('metformina');
     expect(screen.getByTestId('medication-review')).not.toHaveTextContent('enalapril');
 
@@ -280,6 +290,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Editar pauta' }));
     change('Medicación y pauta completa', 'SYNTHETIC_PHYSICIAN_EDIT');
     expect(screen.queryByRole('button', { name: 'Pauta validada' })).not.toBeInTheDocument();
+    recheckPrivacy();
     expect(screen.queryByTestId('therapy-alerts-stale')).not.toBeInTheDocument();
     expect(screen.getByTestId('therapy-alerts-edited')).toHaveTextContent(THERAPY_COPY.es.alertsEditedTextBanner);
     expect(screen.getByRole('button', { name: 'Validar cambios' })).toBeInTheDocument();
@@ -305,6 +316,7 @@ describe('Exact therapeutic plan review', () => {
     vi.mocked(api.generateTherapeuticFlow).mockImplementation(async request => withRules(request));
     await openPlan();
     fireEvent.change(screen.getByTestId('flow-coexisting'), { target: { value: ' SYNTHETIC_CKD \n\nSYNTHETIC_DM2 ' } });
+    recheckPrivacy();
     await generate();
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
     expect(request.facts?.coexisting_diagnoses).toEqual(['SYNTHETIC_CKD', 'SYNTHETIC_DM2']);
@@ -334,6 +346,7 @@ describe('Exact therapeutic plan review', () => {
     change('Peso (kg)', '-9');
     expect(refresh).toBeDisabled();
     change('Peso (kg)', '9');
+    recheckPrivacy();
     expect(refresh).toBeEnabled();
     confirm(); expect(screen.getByRole('button', { name: 'Validar pauta' })).toBeDisabled();
     vi.mocked(api.generateTherapeuticFlow).mockImplementationOnce(async request => {
@@ -366,6 +379,7 @@ describe('Exact therapeutic plan review', () => {
     change('Peso (kg)', '72');
     await act(async () => { resolve(flowResponse(request)); await delayed; });
     expect(screen.queryByLabelText('Medicación y pauta completa')).not.toBeInTheDocument();
+    recheckPrivacy();
     expect(screen.getByRole('button', { name: 'Preparar pauta' })).toBeEnabled();
   });
 
@@ -384,6 +398,7 @@ describe('Exact therapeutic plan review', () => {
     fireEvent.click(screen.getByRole('button',{name:'Actualizar apoyo diagnóstico'}));
     await screen.findByText('SYNTHETIC_SELECTED_DIAGNOSIS');
     expect(api.generateTherapeuticFlow).not.toHaveBeenCalled();
+    tab('plan'); recheckPrivacy(); tab('diagnostic');
     fireEvent.click(screen.getByRole('button',{name:'Preparar pauta'}));
     await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
     expect(vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0].intent.diagnosis).toEqual({label:'SYNTHETIC_SELECTED_DIAGNOSIS',module_id:'synthetic-module',status:'established',origin:'episode'});
@@ -643,6 +658,7 @@ describe('Exact therapeutic plan review', () => {
     await openPlan();
     fireEvent.click(screen.getByRole('radio', { name: THERAPY_COPY.es.statusEstablished }));
     change('Consulta o petición', 'perfusión de isoprenalina, BAV completo, 80 años');
+    recheckPrivacy();
     fireEvent.click(screen.getByRole('button', { name: 'Consultar' }));
     await waitFor(() => expect(api.generateTherapeuticFlow).toHaveBeenCalledTimes(1));
     const request = vi.mocked(api.generateTherapeuticFlow).mock.calls[0]![0];
@@ -724,6 +740,7 @@ describe('Exact therapeutic plan review', () => {
     }
     const query = 'SYNTHETIC_FAST_QUERY';
     change(c.flowQuery, query);
+    if (!hasSelection) recheckPrivacy();
     fireEvent.click(screen.getByRole('button', { name: c.flowRun }));
     await screen.findByDisplayValue('SYNTHETIC_MEDICATION_REGIMEN');
     await validate();
@@ -731,6 +748,7 @@ describe('Exact therapeutic plan review', () => {
     change(c.weight, '71');
     const warning = within(screen.getByTestId('therapy-alerts-stale'));
     const refresh = warning.getByRole('button', { name: c.regenerate });
+    recheckPrivacy();
     expect(refresh).toBeEnabled();
     change(c.flowQuery, ' ');
     expect(refresh).toBeDisabled();
@@ -875,4 +893,33 @@ describe('Exact therapeutic plan review', () => {
     expect(Object.values(THERAPY_COPY[lang]).every(value=>value.trim())).toBe(true);
     await screen.findByRole('option', { name: 'SYNTHETIC_REFERENCE' });
   });
+});
+
+it('does not revive a reviewed plan by undoing a coexisting diagnosis edit', async()=>{
+  await openPlan(); await generate(); await validate();
+  const input=screen.getByTestId('flow-coexisting');
+  for(const value of ['SYNTHETIC','']) fireEvent.change(input,{target:{value}});
+  expect(screen.getByRole('checkbox',{name:THERAPY_COPY.es.privacy})).not.toBeChecked();
+  expect(screen.queryByRole('button',{name:'Pauta validada'})).toBeNull();
+  reviewForExport();
+  expect(screen.getByRole('button',{name:'JSON'})).toBeDisabled();
+});
+
+it('rejects an in-flight validation on discharge edit and requires privacy before retry', async()=>{
+  let resolve!: (value: Awaited<ReturnType<typeof api.validateTherapeuticPlan>>) => void;
+  const pending = new Promise<Awaited<ReturnType<typeof api.validateTherapeuticPlan>>>(done=>{resolve=done;});
+  vi.mocked(api.validateTherapeuticPlan).mockReturnValueOnce(pending);
+  await openPlan(); await generate(); confirm();
+  fireEvent.click(screen.getByRole('button',{name:'Validar pauta'}));
+  expect(api.validateTherapeuticPlan).toHaveBeenCalledOnce();
+  tab('discharge');
+  const field=within(screen.getByTestId('discharge-editor')).getAllByRole('textbox')[0]!;
+  fireEvent.change(field,{target:{value:'SYNTHETIC'}});
+  await act(async()=>{resolve({blocked:false,issues:[],review:syntheticTherapeuticReview()});await pending;});
+  tab('export');
+  expect(screen.getByRole('checkbox',{name:/El médico ha revisado/})).not.toBeChecked();
+  tab('plan');
+  expect(screen.getByRole('button',{name:'Validar pauta'})).toBeDisabled();
+  recheckPrivacy();
+  expect(screen.getByRole('button',{name:'Validar pauta'})).toBeEnabled();
 });

@@ -1,21 +1,38 @@
 """Canonical pediatric snapshot and existing document formats; no dose logic."""
 import base64
 import json
+import re
+import sys
 import tempfile
 from copy import deepcopy
+from itertools import groupby
 from pathlib import Path
 from pediatric_outpatient_calculator import resolve_profile
 from pediatric_catalog import build_catalog, ROOT, reference_decisions
 from clinical_note_exporter import export_sections_docx, export_sections_pdf
 
 
-def lines(value, prefix=''):
+def _human_result(snapshot):
+    result = deepcopy(snapshot['result'])
+    for owner, key in ((result, 'dose_mg'), (result.get('volume_per_dose'), 'exact_ml'),
+                       (result, 'estimated_total_course_ml')):
+        value = owner.get(key) if isinstance(owner, dict) else None
+        if isinstance(value, float) and 1e-6 <= value < 1e9 and len(str(value)) >= 16:
+            candidate = float(format(value, '.12g'))
+            if abs(candidate - value) <= sys.float_info.epsilon * value:
+                owner[key] = int(candidate) if candidate.is_integer() else candidate
+    return result
+
+
+def lines(value, prefix='', separator='.'):
     """Lossless field paths. Absent fields stay absent; explicit null stays null."""
     if isinstance(value, dict) and value:
-        return [line for k, v in value.items() for line in lines(v, f'{prefix}.{k}' if prefix else k)]
+        return [line for k, v in value.items() for line in lines(v, f'{prefix}.{k}' if prefix else k, separator)]
     if isinstance(value, list) and value:
-        return [line for i, v in enumerate(value) for line in lines(v, f'{prefix}[{i}]')]
+        return [line for i, v in enumerate(value) for line in lines(v, f'{prefix}[{i}]', separator)]
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, allow_nan=False)
+    if isinstance(value, float):
+        text = text.replace('.', separator)
     return [f'{prefix}: {text}']
 
 
@@ -69,6 +86,27 @@ def build_report(payload, result, numeric_provenance=None):
     return {'snapshot': snapshot, 'sections': sections}
 
 
+def _print_sections(sections, snapshot=None, separator='.'):
+    """Keep consecutive fields of a single age/weight band together in PDF and Word."""
+    def band(line):
+        match = re.match(r'^([^:\n]*\bbands\[\d+\])\.', line)
+        return match[1] if match else None
+
+    if separator not in ('.', ','):
+        raise ValueError("Unsupported decimal separator")
+    for title, rows in sections:
+        # Only re-render typed operands and results; never parse a source or a quote.
+        if snapshot and title in ('Datos utilizados', 'Resultado canónico'):
+            rows = lines(snapshot['inputs'] if title == 'Datos utilizados' else _human_result(snapshot), separator=separator)
+        blocks = []
+        for key, fields in groupby(rows, key=band):
+            if key:
+                blocks.append('\n'.join(fields))
+            else:
+                blocks.extend(fields)
+        yield title, blocks
+
+
 def export_request(payload):
     from pediatric_outpatient_api import calculate_request
     if not isinstance(payload, dict) or payload.get('format') not in ('json', 'pdf', 'docx'):
@@ -87,7 +125,7 @@ def export_request(payload):
             filename, exporter = {'pdf': ('pediatric-result.pdf', export_sections_pdf),
                                   'docx': ('pediatric-result.docx', export_sections_docx)}[fmt]
             path = Path(directory) / filename
-            exporter(report['sections'], path)
+            exporter(list(_print_sections(report['sections'], report['snapshot'], payload.get('display_decimal', '.'))), path)
             data = path.read_bytes()
     mime = {'json': 'application/json', 'pdf': 'application/pdf', 'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[fmt]
     return {'filename': {'json': 'pediatric-result.json', 'pdf': 'pediatric-result.pdf', 'docx': 'pediatric-result.docx'}[fmt], 'mime_type': mime, 'content_base64': base64.b64encode(data).decode('ascii')}

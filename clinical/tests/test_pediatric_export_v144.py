@@ -25,6 +25,39 @@ def request(case):
 def norm(s): return ''.join(s.split())
 
 class PediatricExportTests(unittest.TestCase):
+    def test_display_precision_keeps_raw_snapshot_and_non_artifacts(self):
+        from pediatric_result_exporter import _human_result
+        snapshot = {'result': dict(dose_mg=2.6999999999999997, volume_per_dose=dict(exact_ml=6.749999999999999),
+                                   estimated_total_course_ml=6.749999999999999, other=2.6999999999999997)}
+        original = deepcopy(snapshot)
+        self.assertEqual(_human_result(snapshot), dict(dose_mg=2.7, volume_per_dose=dict(exact_ml=6.75),
+                                                      estimated_total_course_ml=6.75, other=2.6999999999999997))
+        self.assertEqual(snapshot, original)
+        for value in [0, 1e-12, 0.0625, 1.2345678901234567, 2.699999999999998, 1.00000000000123]:
+            self.assertEqual(_human_result({'result': {'dose_mg': value}})['dose_mg'], value)
+
+    def test_human_decimal_never_rewrites_quotes_or_rounds(self):
+        from pediatric_result_exporter import _print_sections
+        sections = [('Datos utilizados', []), ('Resultado canónico', []), ('Fuente', ['1.25'])]
+        values = dict(inputs={'x': 0.5}, result={'x': [2.6999999999999997, '1.25']})
+        original = deepcopy(values)
+        result = list(_print_sections(sections, values, ','))
+        self.assertEqual(result[0][1], ['x: 0,5'])
+        self.assertEqual(result[1][1], ['x[0]: 2,6999999999999997', 'x[1]: 1.25'])
+        self.assertEqual(result[2], sections[2])
+        self.assertEqual(original, values)
+        with self.assertRaises(ValueError):
+            list(_print_sections(sections, values, ';'))
+
+    def test_consecutive_band_fields_print_as_one_block_without_editing_the_snapshot(self):
+        from pediatric_result_exporter import _print_sections
+        rows = ["bands[0].a: A", "bands[0].b: B", "bands[1].a: C", "label: bands[1].b: D"]
+        original = deepcopy(rows)
+        [(title, blocks)] = _print_sections([("Title", rows)])
+        self.assertEqual(title, "Title")
+        self.assertEqual(blocks, ["\n".join(rows[:2]), *rows[2:]])
+        self.assertEqual(rows, original)
+
     def test_clindamycin_warning_keeps_english_original_with_local_translation_notice(self):
         body = dict(regimen_id='clindamycin-mrsa-skin', source_revision=build_catalog()['source_revision'],
                     patient=dict(age_months=60, actual_weight_kg=20, allergies=[], active_medications=[],
@@ -137,7 +170,15 @@ class PediatricExportTests(unittest.TestCase):
                             xml=ElementTree.fromstring(z.read('word/document.xml'))
                             text='\n'.join(x.text or '' for x in xml.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t'))
                     for heading,paragraphs in report['sections']:
-                        for line in [heading,*paragraphs]:self.assertIn(norm(line),norm(text))
+                        expected_display = {
+                            'dose_mg: 2.6999999999999997': 'dose_mg: 2.7',
+                            'volume_per_dose.exact_ml: 6.749999999999999': 'volume_per_dose.exact_ml: 6.75',
+                            'estimated_total_course_ml: 6.749999999999999': 'estimated_total_course_ml: 6.75',
+                        } if heading == 'Resultado canónico' else {}
+                        for line in [heading, *paragraphs]:
+                            self.assertIn(norm(expected_display.get(line, line)), norm(text))
+                            if line in expected_display:
+                                self.assertNotIn(norm(line), norm(text))
 
     def test_profile_change_requires_recalculation_even_below_both_caps(self):
         body = request(next(case for case in CASES if case['id'] == 'queensland'))

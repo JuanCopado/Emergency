@@ -78,14 +78,17 @@ await withClinicalApp(async ({ page, base, browser }) => {
   await page.getByTestId('note-tab-plan').click();
   await page.getByLabel('He revisado las alergias de este caso', { exact: true }).check();
   await page.getByRole('radio', { name: 'Establecido por el médico', exact: true }).check();
+  await page.getByLabel('He retirado identificadores', { exact: false }).check();
   await page.getByRole('button', { name: copy.flowRun, exact: true }).click();
   const proposal = page.getByTestId('flow-infusion-proposal').first();
   await page.getByRole('button', { name: copy.flowDoseConfirm.replace('{dose}', '5'), exact: true }).click();
   await proposal.waitFor();
+  assert.match(await page.getByTestId('flow-tests-facts').innerText(), /25 mmol\/L/);
   await proposal.getByRole('button', { name: /^250 mL/ }).click();
   await page.waitForFunction(() => /75 mL\/h · 4 mcg\/mL/.test(document.body.innerText));
   await page.getByRole('button', { name: 'Editar pauta', exact: true }).click();
   await page.getByRole('textbox', { name: 'Reevaluación', exact: true }).fill(MARK.plan);
+  await page.getByLabel('He retirado identificadores', { exact: false }).check();
   await page.getByLabel('He revisado el caso actual y la pauta completa', { exact: false }).check();
   await page.getByLabel('He aplicado la seguridad farmacológica central', { exact: false }).check();
   await page.getByRole('button', { name: /^(?:Validar pauta|Validar cambios)$/ }).click();
@@ -117,10 +120,12 @@ await withClinicalApp(async ({ page, base, browser }) => {
 
   // 6. EXPORT: full JSON, professional report and patient instructions, read back.
   await page.getByTestId('note-tab-export').click();
-  await page.getByLabel('Médico revisa y valida el contenido clínico actual.', { exact: true }).check().catch(async () => {
-    const boxes = page.getByRole('checkbox');
-    for (let index = 0; index < await boxes.count(); index += 1) if (!(await boxes.nth(index).isChecked())) await boxes.nth(index).check();
-  });
+  const boxes = page.getByRole('checkbox');
+  assert.equal(await boxes.count(), 2);
+  assert.equal(await boxes.first().isChecked(), false);
+  assert.equal(await boxes.last().isChecked(), false);
+  await boxes.first().check();
+  await boxes.last().check();
   assert.match(await (async () => { await page.getByTestId('note-tab-plan').click(); return page.getByTestId('therapy-review-state').innerText(); })(), /Revisión médica vigente/, 'writing the discharge documents must not invalidate the validated plan'); await page.getByTestId('note-tab-export').click();
   const download = async testid => {
     const pending = page.waitForEvent('download');

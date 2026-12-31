@@ -87,3 +87,21 @@ it.each(['edit target','reject target','edit another accepted card','unchanged']
     expect(current.timeline.some(event => event.event === 'SYNTHETIC_ACCEPT_RESPONSE_A')).toBe(action === 'unchanged');
   },
 );
+
+it('discards a late upload from the previous episode', async()=>{
+  let resolve!:(value:PreparedUpload)=>void;
+  const pending=new Promise<PreparedUpload>(done=>{resolve=done;});
+  const prepare=vi.spyOn(api,'prepareClinicalUpload').mockReturnValueOnce(pending);
+  vi.spyOn(window,'confirm').mockReturnValue(true);
+  await renderAt('/clinical-note',[{path:'/clinical-note',element:<ClinicalNote/>}],'es');
+  const encounter=screen.getByTestId('note-encounter').textContent;
+  fireEvent.click(screen.getByTestId('note-tab-mcdt'));
+  const input=document.querySelector<HTMLInputElement>('input[type=file]')!;
+  await userEvent.upload(input,new File(['SYNTHETIC'],'synthetic.txt',{type:'text/plain'}));
+  expect(prepare).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole('button',{name:'Nueva nota'}));
+  expect(screen.getByTestId('note-encounter').textContent).not.toBe(encounter);
+  await act(async()=>{resolve(prepared); await pending;});
+  fireEvent.click(screen.getByTestId('note-tab-mcdt'));
+  expect(screen.queryByTestId('mcdt-review-card')).toBeNull();
+});

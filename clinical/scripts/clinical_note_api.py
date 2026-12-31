@@ -13,6 +13,9 @@ Safety properties:
 """
 
 import ssl
+import io
+import zipfile
+from xml.parsers import expat
 import html
 import argparse
 import base64
@@ -522,7 +525,9 @@ def medication_preflight(payload):
     }
 
 
-def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
+def export_note_bytes(note, fmt, document="full", plan_course_transfer=None, display_decimal="."):
+    if display_decimal not in (".", ","):
+        raise ValueError("Unsupported decimal separator")
     fmt = str(fmt or "").lower()
     if document not in (*DISCHARGE_DOCUMENTS, PROFESSIONAL_REPORT_PDF):
         raise ValueError("document must be full, professional, patient or professional-report")
@@ -542,9 +547,9 @@ def export_note_bytes(note, fmt, document="full", plan_course_transfer=None):
     with tempfile.TemporaryDirectory() as directory:
         out = Path(directory) / {"docx": "clinical-note.docx", "pdf": "clinical-note.pdf"}[fmt]
         if fmt == "docx":
-            export_docx(note, out, document, plan_course_transfer)
+            export_docx(note, out, document, plan_course_transfer, display_decimal)
         elif fmt == "pdf":
-            export_pdf(note, out, document, plan_course_transfer)
+            export_pdf(note, out, document, plan_course_transfer, display_decimal)
         return out.read_bytes()
 
 
@@ -553,6 +558,60 @@ _PAYLOAD_ROUTES = {
     "/api/clinical-note/history-review/attest": attest_history_review,
     "/api/clinical-note/medication/preflight": lambda payload: medication_preflight(payload),
 }
+
+
+def _check_word_xml(xml):
+    """Check generated WordprocessingML without loading DTDs or expanding entities."""
+    namespace = "http://schemas.openxmlformats.org/wordprocessingml/2006/main "
+    path = []
+    bodies = 0
+
+    def reject(*_args):
+        raise ValueError("invalid generated document")
+
+    def start(tag, _attrs):
+        nonlocal bodies
+        path.append(tag)
+        if path == [namespace + "document", namespace + "body"]:
+            bodies += 1
+
+    parser = expat.ParserCreate(namespace_separator=" ")
+    parser.StartDoctypeDeclHandler = reject
+    parser.EntityDeclHandler = reject
+    parser.ExternalEntityRefHandler = reject
+    parser.StartElementHandler = start
+    parser.EndElementHandler = lambda _tag: path.pop()
+    try:
+        parser.Parse(xml, True)
+    except expat.ExpatError as exc:
+        raise ValueError("invalid generated document") from exc
+    if bodies != 1:
+        reject()
+
+
+def _check_generated_word(content):
+    # Only locally generated files. Validate the archive and the main document before binding it.
+    with zipfile.ZipFile(io.BytesIO(base64.b64decode(content, validate=True))) as archive:
+        if archive.testzip() is not None:
+            raise ValueError("invalid generated document")
+        _check_word_xml(archive.read("word/document.xml"))
+
+
+def _bind_export(path, raw, status, body):
+    """Bind the exact HTTP request to its file without modifying the document."""
+    if status != HTTPStatus.OK or path not in ("/api/clinical-note/export", "/api/pediatric-outpatient/export"):
+        return body
+    # A transport acknowledgement contains no file and must not acquire a digest.
+    if "filename" not in body and "content_base64" not in body:
+        return body
+    if not isinstance(body.get("filename"), str) or not isinstance(body.get("content_base64"), str):
+        raise ValueError("incomplete generated file")
+    if body["filename"].endswith(".docx"):
+        _check_generated_word(body["content_base64"])
+    digest = hashlib.sha256(raw)
+    digest.update(b"\0")
+    digest.update(body["content_base64"].encode("ascii"))
+    return {**body, "export_sha256": digest.hexdigest()}
 
 
 def dispatch(path, payload):
@@ -668,7 +727,7 @@ def dispatch(path, payload):
     if path == "/api/clinical-note/export":
         fmt = payload.get("format")
         document = payload.get("document", "full")
-        data = export_note_bytes(payload.get("note") or {}, fmt, document, payload.get("plan_course_transfer"))
+        data = export_note_bytes(payload.get("note") or {}, fmt, document, payload.get("plan_course_transfer"), payload.get("display_decimal", "."))
         ext = {"docx": "docx", "pdf": "pdf", "json": "json"}[str(fmt).lower()]
         mime = {
             "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -752,7 +811,7 @@ class ClinicalNoteHandler(DeadlineRequestHandler):
             if not isinstance(payload, dict):
                 raise ValueError("request body must be a JSON object")
             status, body = dispatch(self.path, payload)
-            self._send(status, body)
+            self._send(status, _bind_export(self.path, raw, status, body))
         except RequestRejection as exc:
             self._send(exc.status, {"error": str(exc)})
         except (TimeoutError, ConnectionError):

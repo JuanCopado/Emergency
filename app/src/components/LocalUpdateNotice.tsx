@@ -14,12 +14,13 @@ export function LocalUpdateNotice() {
   const { i18n } = useTranslation();
   const { hasContent } = useClinicalNoteDraft();
   const update = useSyncExternalStore(subscribeLocalUpdate, localUpdateSnapshot, localUpdateSnapshot);
-  const [confirmed, setConfirmed] = useState(false);
+  const [confirmedPrompt, setConfirmedPrompt] = useState<number>();
+  const confirmed = confirmedPrompt === update.prompt;
   const [minimized, setMinimized] = useState(false);
   const guard = useRef({ hasContent, confirmed });
   guard.current = { hasContent, confirmed };
   useEffect(() => setLocalReloadGuard(() => !guard.current.hasContent && guard.current.confirmed), []);
-  useEffect(() => { if (hasContent) setConfirmed(false); }, [hasContent]);
+  useEffect(() => { if (hasContent) setConfirmedPrompt(undefined); }, [hasContent]);
   const language = i18n.language.split('-')[0];
   const t = text[language as keyof typeof text] ?? text.en;
   if (!update.available) return null;
@@ -29,7 +30,7 @@ export function LocalUpdateNotice() {
       <h2 className="font-bold">{t.title}</h2><p className="mt-1">{t.body}</p>
       {hasContent && <p className="mt-2 font-semibold">{t.dirty}</p>}
       {update.failed && <p role="alert" className="mt-2">{t.failed}</p>}
-      <label className="mt-3 flex items-start gap-2"><input data-testid="local-update-confirm" type="checkbox" checked={confirmed} disabled={hasContent || update.applying} onChange={event => setConfirmed(event.target.checked)} />{t.confirm}</label>
+      <label className="mt-3 flex items-start gap-2"><input data-testid="local-update-confirm" type="checkbox" checked={confirmed} disabled={hasContent || update.applying} onChange={event => setConfirmedPrompt(event.target.checked ? update.prompt : undefined)} />{t.confirm}</label>
       <div className="mt-3 flex gap-2"><button data-testid="local-update-apply" type="button" className="rounded border border-border px-3 py-2 font-semibold disabled:opacity-50" disabled={hasContent || !confirmed || update.applying} onClick={() => { void requestLocalUpdate(); }}>{t.update}</button>
       <button type="button" className="rounded border border-border px-3 py-2" disabled={update.applying} onClick={() => setMinimized(true)}>{t.later}</button></div>
     </div>

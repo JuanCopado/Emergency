@@ -1,3 +1,4 @@
+import { useDisplayCountry } from '../lib/displayDecimal';
 import SingleDose from './SingleDose';
 import { singleDoseDrugs } from './singleDoseDrugs';
 import QuickPlan from './QuickPlan';
@@ -27,13 +28,14 @@ import { DoseConfirmation, FlowAlertList } from '../clinical-note/TherapeuticFlo
 import { doseToConfirm, issueText } from '../clinical-note/therapyPresentation';
 import { useTherapyCopy } from '../clinical-note/therapyCopy';
 import { drugs } from '../data';
-import { formatCanonicalNumber } from '../lib/format';
+import { displayValue } from '../lib/displayDecimal';
 import type { TherapeuticFlowResponse } from '../clinical-note/types';
 
 type Copy = typeof copy.es;
 const COPY: Record<'es' | 'en' | 'pt' | 'zh', Copy> = copy;
 
 export default function Fast() {
+  useDisplayCountry();
   const { i18n } = useTranslation();
   const acuteLabel=(v:string)=>acuteText(v,i18n.resolvedLanguage);
   const c = COPY[i18n.resolvedLanguage as keyof typeof COPY] ?? COPY.en;
@@ -326,11 +328,11 @@ function EngineResult({ response, c, therapyCopy, locale, query, weight, age, bu
       {proposal && (
         <section className="space-y-2" data-testid="fast-engine-proposal">
           <p className="font-semibold">{c.engineProposal}</p>
-          <p>{c.engineDose}: <strong>{formatCanonicalNumber(proposal.dose_mcg_min, locale)} mcg/min</strong> · {c.engineBase}: {formatCanonicalNumber(proposal.base_amount_mg, locale)} mg · {c.engineNoWeight}</p>
+          <p>{c.engineDose}: <strong>{displayValue(proposal.dose_mcg_min, locale)} mcg/min</strong> · {c.engineBase}: {displayValue(proposal.base_amount_mg, locale)} mg · {c.engineNoWeight}</p>
           <ul className="grid gap-2 sm:grid-cols-3">{proposal.options.map(option => (
             <li key={option.final_volume_ml} className="rounded-xl border border-border p-2">
-              <span className="block font-semibold">{c.engineVolume}: {formatCanonicalNumber(option.final_volume_ml, locale)} mL</span>
-              <span className="block text-xs">{c.engineRate}: {formatCanonicalNumber(option.rate_ml_h, locale)} mL/h · {c.engineConcentration}: {formatCanonicalNumber(option.concentration_mcg_ml, locale)} mcg/mL</span>
+              <span className="block font-semibold">{c.engineVolume}: {displayValue(option.final_volume_ml, locale)} mL</span>
+              <span className="block text-xs">{c.engineRate}: {displayValue(option.rate_ml_h, locale)} mL/h · {c.engineConcentration}: {displayValue(option.concentration_mcg_ml, locale)} mcg/mL</span>
             </li>))}
           </ul>
           <p>{proposal.ampoule_message}</p>

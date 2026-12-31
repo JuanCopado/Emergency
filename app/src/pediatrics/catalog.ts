@@ -1,3 +1,4 @@
+import { checkedCalculation } from './calculationGuard';
 import { clinicalNumber, numericTransport, type NumericEntry } from '../lib/clinicalNumber';
 import i18n from '../i18n';
 import { localRevisionHeaders } from '../lib/individualTransport';
@@ -35,7 +36,10 @@ export async function calculatePediatric(body: Fields, signal?: AbortSignal): Pr
   });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || 'No se pudo calcular la pauta');
-  return result as Calculation;
+  const original = typeof body.regimen_id === 'string' ? findRegimen(body.regimen_id) : undefined;
+  const profile = body.patient && typeof body.patient === 'object' && !Array.isArray(body.patient)
+    ? body.patient.mrsa_profile : undefined;
+  return checkedCalculation(result, original && displayedRegimen(original, typeof profile === 'string' ? profile : undefined));
 }
 
 export function displayedRegimen(regimen: Regimen, profile?: string): Regimen {

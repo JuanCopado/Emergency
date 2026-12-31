@@ -17,6 +17,7 @@ test('module table and every frontend status match authoritative evidence', asyn
   assert.equal(guides.length, Object.keys(evidence).length);
   for (const guide of guides) {
     assert.equal(statuses.get(guide.id), evidence[guide.id].status, `MODULES: ${guide.id}`);
+    assert.equal(guide.lastChecked, evidence[guide.id].last_checked);
     assert.equal(guide.status, evidence[guide.id].status, `frontend: ${guide.id}`);
   }
   const groups = JSON.parse(await readFile(resolve(repo, 'app/src/data/generatedGuideGroups.json'), 'utf8'));
@@ -55,7 +56,8 @@ test('shared safety preamble and exact section body survive once, including CRLF
   const section = '### Scope\n\nSpecific body ≥ threshold.';
   const guides = await buildFixture(t, '| example | `modules/example.md` |\n', {
     'modules/example.md': `${preamble}\n\n## example-long\nWrong section.\n\n## example\n\n${section}\n\n## next\nOther.`.replaceAll('\n', '\r\n'),
-  }, { registry: { example: { status: 'yellow' } }, table: '| `example` | Example | yellow |\n' });
+  }, { registry: { example: { status: 'yellow', last_checked: '2024-02-29' } }, table: '| `example` | Example | yellow |\n' });
+  assert.equal(guides[0].lastChecked, '2024-02-29');
   assert.equal(guides[0].sharedPreamble, preamble);
   assert.equal(guides[0].sectionBody, section);
   const text = [guides[0].sharedPreamble, guides[0].sectionBody].filter(Boolean).join('\n\n');
@@ -67,7 +69,7 @@ test('shared safety preamble and exact section body survive once, including CRLF
 test('a section without shared preamble still retains its full body', async (t) => {
   const guides = await buildFixture(t, '| alone | `modules/alone.md` |\n', {
     'modules/alone.md': '## alone\n\nBody without preamble.\n',
-  }, { registry: { alone: { status: 'yellow' } }, table: '| `alone` | Alone | yellow |\n' });
+  }, { registry: { alone: { status: 'yellow', last_checked: '2024-02-29' } }, table: '| `alone` | Alone | yellow |\n' });
   assert.equal(guides[0].sharedPreamble, '');
   assert.equal(guides[0].sectionBody, 'Body without preamble.');
 });
@@ -141,4 +143,14 @@ test('ECG-PT-20261120 v1 remains consistent in canonical and generated guide', a
   assert.equal(ecg?.status, 'green');
   assert.ok(!canonical.includes('Peñaloza–Tranchesi sign (historical eponym)'));
   assert.ok(!ecg?.sectionBody.includes('Peñaloza–Tranchesi sign (historical eponym)'));
+});
+
+test('projection refuses missing, malformed and impossible evidence dates', async (t) => {
+  for (const last_checked of [undefined, null, '', '01/02/2026', '2026-02-29', '2026-13-01']) {
+    const { result } = await runFixture(t, '| example | `modules/example.md` |\n', {
+      'modules/example.md': '## example\n\nSynthetic body.\n',
+    }, { registry: { example: { status: 'yellow', last_checked } }, table: '| `example` | Example | yellow |\n' });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Missing or invalid evidence date: example/);
+  }
 });
