@@ -8,6 +8,12 @@ let reload = () => window.location.reload();
 let accepted = false;
 let controlledUpdate = false;
 
+/** Only defer background maintenance. Version checks and reload consent are independent. */
+export async function checkLocalUpdate(registration: Pick<ServiceWorkerRegistration, 'update'>) {
+  if (navigator.onLine === false) return;
+  try { await registration.update(); } catch { /* Keep the current version until the next check. */ }
+}
+
 function publish(next: UpdateSnapshot) { state = next; for (const listener of listeners) listener(); }
 export const localUpdateSnapshot = () => state;
 export function subscribeLocalUpdate(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; }

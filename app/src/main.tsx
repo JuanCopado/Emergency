@@ -6,7 +6,7 @@ import './i18n';
 import './index.css';
 import App from './App';
 import { SettingsProvider } from './state/settings';
-import { configureLocalUpdater, localWorkerNeedsReload, markLocalUpdateAvailable } from './lib/localUpdate';
+import { checkLocalUpdate, configureLocalUpdater, localWorkerNeedsReload, markLocalUpdateAvailable } from './lib/localUpdate';
 
 const localReview = document.querySelector('meta[name="blood-gas-local"], meta[name="emergency-local-review"]');
 if (!localReview) {
@@ -17,7 +17,7 @@ if (!localReview) {
       onNeedReload: localWorkerNeedsReload,
       onRegisteredSW(_url, registration) {
         if (!registration) return;
-        const check = () => { void registration.update().catch(() => { /* Offline retains this version. */ }); };
+        const check = () => { void checkLocalUpdate(registration); };
         window.addEventListener('online', check);
         window.addEventListener('focus', check);
         window.setInterval(check, 30_000);

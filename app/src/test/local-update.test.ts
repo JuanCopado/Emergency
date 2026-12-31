@@ -1,11 +1,30 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { configureLocalUpdater, localUpdateSnapshot, localWorkerNeedsReload, markLocalUpdateAvailable,
+import { checkLocalUpdate, configureLocalUpdater, localUpdateSnapshot, localWorkerNeedsReload, markLocalUpdateAvailable,
   requestLocalUpdate, resetLocalUpdateForTest, setLocalReloadGuard, subscribeLocalUpdate } from '../lib/localUpdate';
 import { localRevisionHeaders } from '../lib/individualTransport';
 
 describe('individual update consent and transport identity', () => {
   const reload = vi.fn();
   beforeEach(() => { reload.mockClear(); resetLocalUpdateForTest(reload); });
+
+  it('defers background checks offline, retries online and never grants reload consent', async () => {
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    const update = vi.fn().mockRejectedValueOnce(new TypeError('Unreachable')).mockResolvedValue(undefined);
+    try {
+      markLocalUpdateAvailable();
+      const before = localUpdateSnapshot();
+      await checkLocalUpdate({ update });
+      await checkLocalUpdate({ update });
+      expect(update).not.toHaveBeenCalled();
+      online.mockReturnValue(true);
+      await checkLocalUpdate({ update });
+      expect(update).toHaveBeenCalledTimes(1);
+      await checkLocalUpdate({ update });
+      expect(update).toHaveBeenCalledTimes(2);
+      expect(localUpdateSnapshot()).toEqual(before);
+      expect(reload).not.toHaveBeenCalled();
+    } finally { online.mockRestore(); }
+  });
 
   it('does not add a local revision contract to ordinary builds', () => {
     expect(localRevisionHeaders('0', 'a'.repeat(40))).toEqual({});
