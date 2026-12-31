@@ -1,7 +1,7 @@
 {
   "status": "TEMPORARY_LOCAL_MITIGATION_NOT_OFFICIAL_FIX",
   "advisory": "GHSA-fc5q-39xc-vjpf",
-  "lock_sha256": "d1cce3adb02a23f92683d40c29ecbc1fe6a67af3427a4515c0b719c8c7711fbb",
+  "lock_sha256": "d9d58c4c0518b9eccdeaba84d3495d1fd398084ab7aa44adf9bd8a758e93cdcc",
   "policy_sha256": "86ffe4062dedbb98639c8673ba4a4c697592f062b850704d88a9915a2e1a1166",
   "targets": [
     {
