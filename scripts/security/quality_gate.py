@@ -32,8 +32,20 @@ PROTECTED = (
     "app/eslint.config.js", "app/vite.config.ts", "scripts/security/quality_gate.py", "scripts/security/combine_measured_coverage.py",
     "scripts/security/report.py", "security/quality-thresholds.json", "security/quality-baseline.json", "security/ruff.toml", "security/jscpd.json",
     "security/requirements-quality.in", "security/requirements-quality.txt", "security/quality-tools/package.json",
+    "security/baseline.json", "security/requirements-ci.txt", "security/requirements-blood-gas-ci.txt", "security/requirements-ptbxl-ci.txt", "security/requirements-t06-ci.txt",
+    "security/picomatch-mitigation.json", ".github/workflows/picomatch-mitigation-ci.yml",
+    "app/scripts/picomatch-mitigation.mjs", "app/scripts/picomatch-mitigation.node-test.mjs", "app/scripts/picomatch-runtime-policy.cjs",
+    "app/scripts/check-picomatch-coverage.mjs", "app/scripts/build-dependency-guard.mjs", "app/scripts/build-identity.mjs",
+    "app/scripts/clinical-api-boundary.mjs", "tools/t06-localhost-lab/recovered/b1/requirements.lock",
+    "security/tests/test_governance_contract.py", "security/tests/test_quality_gate.py", "security/tests/test_report.py",
+    "security/tests/test_combine_measured_coverage.py", "security/tests/test_coverage_artifact_handoff.py",
     "security/quality-tools/package-lock.json", "security/rules/security.yml", "security/trivy.yaml", "security/eslint.extra-scope.config.mjs",
 )
+
+
+def protected_path(path):
+    # Semgrep consumes the whole rules directory, including newly added files.
+    return path in PROTECTED or path.startswith("security/rules/")
 
 
 class ConfigurationError(ValueError):
@@ -377,7 +389,7 @@ def evaluate_governance(name_status, base, head):
         parts = line.split("\t")
         if len(parts) < 2 or not re.fullmatch(r"[ACDMRTUX]\d*", parts[0]):
             raise ToolError("Malformed git name-status line")
-        changed += [{"change": parts[0][0], "path": path} for path in parts[1:] if path in PROTECTED]
+        changed += [{"change": parts[0][0], "path": path} for path in parts[1:] if protected_path(path)]
     reasons = ["GOVERNANCE_CHANGE_REQUIRES_INDEPENDENT_REVIEW"] if changed else []
     return {"tool": "governance", "status": "FAIL" if reasons else "PASS", "passed": not reasons, "reasons": reasons,
             "base": base, "head": head, "protected_changes": changed, "identity": identity()}

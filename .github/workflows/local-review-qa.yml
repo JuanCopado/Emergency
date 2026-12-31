@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: local-review-${{ github.ref }}
+  group: local-review-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -63,7 +63,7 @@ jobs:
         if: matrix.module == 't06'
         run: |
           python -m venv .venv-t06
-          .venv-t06/bin/python -m pip install --only-binary=:all: -r tools/t06-localhost-lab/recovered/b1/requirements.lock
+          .venv-t06/bin/python -m pip install --only-binary=:all: --require-hashes -r security/requirements-t06-ci.txt
           .venv-t06/bin/python -m unittest discover -s tools/t06-localhost-lab -p test_integration.py -v
       - name: Check T06 in the composed app with real Linux transport
         id: native_t06_browser

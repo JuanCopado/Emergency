@@ -3,7 +3,7 @@ name: Security and quality
 on:
   pull_request:
   push:
-    branches: [main, master, 'codex/**', 'v1.*']
+    branches: [main, master, 'codex/**', 'v1.*', 'work/c49-ev01-evidencia-0c66629b']
   workflow_dispatch:
   schedule:
     # GitHub executes schedules from the default branch only.
@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   # Preserve both branch-baseline and PR-diff analysis; neither replaces the other.
-  group: security-quality-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}-${{ github.event_name == 'pull_request' && 'pr' || 'branch' }}
+  group: security-quality-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}-${{ github.event_name == 'pull_request' && 'pr' || github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -355,15 +355,21 @@ jobs:
           GATE_RUN_ID: ${{ github.run_id }}
           BASE_SHA: ${{ needs.quality-identity.outputs.base }}
         run: |
+          set -euo pipefail
           out="$RUNNER_TEMP/quality"
           mkdir -p "$out"
-          status=0
-          if [ -z "$BASE_SHA" ]; then
-            python3 scripts/security/quality_gate.py not-executed governance --reason NO_COMPARISON_BASE > "$out/governance.summary.json" || status=$?
-          else
-            git diff --name-status --no-renames "$BASE_SHA" "$GATE_COMMIT" > "$out/governance.name-status"
-            python3 scripts/security/quality_gate.py governance --name-status "$out/governance.name-status" --base "$BASE_SHA" --head "$GATE_COMMIT" > "$out/governance.summary.json" || status=$?
+          test "$(git rev-parse HEAD)" = "$GATE_COMMIT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$GATE_TREE"
+          # Never let the candidate decide whether its own criteria may change.
+          if ! [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$BASE_SHA" HEAD; then
+            echo '::error::Missing or unrelated comparison base'; exit 2
           fi
+          gate="$RUNNER_TEMP/quality/accepted-gate.py"
+          git show "$BASE_SHA:scripts/security/quality_gate.py" > "$gate"
+          test -s "$gate"
+          git diff --name-status --no-renames "$BASE_SHA" "$GATE_COMMIT" > "$out/governance.name-status"
+          status=0
+          python3 -I -B "$gate" governance --name-status "$out/governance.name-status" --base "$BASE_SHA" --head "$GATE_COMMIT" > "$out/governance.summary.json" || status=$?
           cat "$out/governance.summary.json"
           exit "$status"
       - name: Publish metadata only
@@ -420,12 +426,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/quality"
-          for file in security/quality-thresholds.json security/quality-baseline.json security/ruff.toml security/jscpd.json security/eslint.extra-scope.config.mjs; do
+          for file in security/quality-thresholds.json security/quality-baseline.json security/ruff.toml security/jscpd.json security/eslint.extra-scope.config.mjs app/eslint.config.js; do
             if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:$file" 2>/dev/null; then
               git checkout "$BASE_SHA" -- "$file"
               echo "$file: accepted reference $BASE_SHA"
             else
-              echo "$file: candidate copy, no accepted reference at the base (governance requires independent review)"
+              echo "::error::Missing accepted criterion: $file"; exit 2
             fi
           done | tee "$RUNNER_TEMP/quality/criteria-sources.txt"
       - name: Ruff (Python bugs, security and complexity)
@@ -572,6 +578,7 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Download the summaries of this run
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -580,6 +587,7 @@ jobs:
       - name: Aggregate
         if: always()
         env:
+          BASE_SHA: ${{ needs.quality-identity.outputs.base }}
           NEEDS_JSON: ${{ toJSON(needs) }}
           EVENT_SHA: ${{ github.sha }}
           GATE_RUN_ID: ${{ github.run_id }}
@@ -593,7 +601,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/summaries" "$RUNNER_TEMP/quality"
           printf '%s' "$NEEDS_JSON" > "$RUNNER_TEMP/quality/needs.json"
           status=0
-          python3 scripts/security/quality_gate.py aggregate --needs "$RUNNER_TEMP/quality/needs.json" --summaries-dir "$RUNNER_TEMP/summaries" \
+          # Never let the candidate decide whether its own criteria may change.
+          if ! [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$BASE_SHA" HEAD; then
+            echo '::error::Missing or unrelated comparison base'; exit 2
+          fi
+          gate="$RUNNER_TEMP/quality/accepted-gate.py"
+          git show "$BASE_SHA:scripts/security/quality_gate.py" > "$gate"
+          test -s "$gate"
+          python3 -I -B "$gate" aggregate --needs "$RUNNER_TEMP/quality/needs.json" --summaries-dir "$RUNNER_TEMP/summaries" \
             --require governance --require ruff --require eslint --require jscpd --require diff-coverage \
             > "$RUNNER_TEMP/quality/independent-code-quality.summary.json" || status=$?
           cat "$RUNNER_TEMP/quality/independent-code-quality.summary.json"
