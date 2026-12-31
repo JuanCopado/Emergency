@@ -47,4 +47,42 @@ describe('installed update notice protects the current encounter', () => {
     fireEvent.click(screen.getByText('Update pending'));
     expect(screen.getByTestId('local-update-apply')).toBeDisabled(); expect(reload).not.toHaveBeenCalled();
   });
+  it('unlocks a timed out prompt and requires a new confirmation before retry', async () => {
+    vi.useFakeTimers();
+    try {
+      mount(); act(markLocalUpdateAvailable);
+      const confirm = screen.getByTestId('local-update-confirm');
+      const apply = screen.getByTestId('local-update-apply');
+      fireEvent.click(confirm);
+      await act(async () => { fireEvent.click(apply); });
+      act(() => { vi.advanceTimersByTime(15_000); });
+      expect(screen.getByRole('alert')).toBeVisible();
+      expect(confirm).toBeEnabled(); expect(confirm).not.toBeChecked();
+      expect(apply).toBeDisabled(); expect(screen.getByText('Later')).toBeEnabled();
+      fireEvent.click(confirm);
+      await act(async () => { fireEvent.click(apply); });
+      expect(update).toHaveBeenCalledTimes(2);
+      act(localWorkerNeedsReload);
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally { vi.useRealTimers(); }
+  });
+  it('keeps a new draft and revokes consent while activation is in flight', async () => {
+    mount(); act(markLocalUpdateAvailable);
+    const confirm = screen.getByTestId('local-update-confirm');
+    fireEvent.click(confirm);
+    await act(async () => { fireEvent.click(screen.getByTestId('local-update-apply')); });
+    fireEvent.change(screen.getByLabelText('Synthetic note'), { target: { value: 'NEW SYNTHETIC DRAFT' } });
+    act(localWorkerNeedsReload);
+    expect(screen.getByLabelText('Synthetic note')).toHaveValue('NEW SYNTHETIC DRAFT');
+    expect(confirm).not.toBeChecked(); expect(confirm).toBeDisabled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+  it('does not carry confirmation across a new prompt', () => {
+    mount(); act(markLocalUpdateAvailable);
+    const confirm = screen.getByTestId('local-update-confirm');
+    fireEvent.click(confirm);
+    act(markLocalUpdateAvailable);
+    expect(confirm).not.toBeChecked();
+    expect(screen.getByTestId('local-update-apply')).toBeDisabled();
+  });
 });
