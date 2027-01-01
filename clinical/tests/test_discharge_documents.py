@@ -33,6 +33,27 @@ def text(sections):
 
 
 class DischargeDocumentTests(unittest.TestCase):
+    def test_hindi_searchable_pdf_matches_docx_in_all_four_documents(self):
+        import unicodedata
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+
+        def comparable(text):
+            return "".join(unicodedata.normalize("NFC", text).split())
+
+        sample = "परीक्षण 36.5 mg/mL (TEST) 120/80"
+        note = reviewed_note({key: value + " " + sample for key, value in DISCHARGE.items()})
+        note["language"] = "hi"
+        for mode in ("full", "patient", "professional", "professional-report"):
+            with self.subTest(document=mode):
+                with ZipFile(BytesIO(export_note_bytes(note, "docx", mode))) as doc:
+                    expected = "".join(ElementTree.fromstring(doc.read("word/document.xml")).itertext())
+                reader = PdfReader(BytesIO(export_note_bytes(note, "pdf", mode)))
+                actual = "".join(page.extract_text() for page in reader.pages)
+                self.assertIn(comparable(sample), comparable(actual))
+                self.assertFalse(any(unicodedata.category(c) == "Co" or c == "\ufffd" for c in actual))
+                self.assertEqual(comparable(expected), comparable(actual))
+
     def test_localized_exports_only_change_structured_display(self):
         from io import BytesIO
         from zipfile import ZipFile

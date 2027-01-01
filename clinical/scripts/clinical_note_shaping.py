@@ -56,11 +56,76 @@ def _runs(text, rtl, bold, size, fonts):
         if arabic or name.startswith("EmergencyDevanagari"):
             if not pdfmetrics.getFont(name).shapable:
                 raise ValueError("PDF shaping requires HarfBuzz")
+            original = run
             run = shapeStr(run[::-1] if arabic else run, name, size, force=True)
+            if not arabic:
+                run.logical_text = original
             width = sum(pos.x_advance for pos in run.__shapeData__) * size / 1000
         else:
             width = pdfmetrics.stringWidth(run, name, size)
         yield name, run, width
+
+
+class _OutlinePen:
+    """Draw the positioned glyph without exposing synthetic HarfBuzz character codes."""
+
+    def __init__(self, path):
+        self.path = path
+
+    def moveTo(self, point):
+        self.point = point
+        self.path.moveTo(*point)
+
+    def lineTo(self, point):
+        self.point = point
+        self.path.lineTo(*point)
+
+    def curveTo(self, first, second, end):
+        self.point = end
+        self.path.curveTo(*first, *second, *end)
+
+    def qCurveTo(self, control, end):
+        # PDF paths use cubic Beziers, TrueType outlines use quadratic ones.
+        def handle(point):
+            return tuple((a + 2 * b) / 3 for a, b in zip(point, control))
+
+        self.curveTo(handle(self.point), handle(end), end)
+
+    def closePath(self):
+        self.path.close()
+
+
+def _draw_devanagari(canvas, name, run, size, width, x, y):
+    # ActualText alone is ignored by some readers. Use the very same run for
+    # positioned outlines and a single searchable Unicode layer.
+    font = pdfmetrics.getFont(name)
+    hb = font.hbFont(size)
+    logical = run.logical_text
+    advance = pdfmetrics.stringWidth(logical, name, size)
+    canvas.saveState()
+    try:
+        text = canvas.beginText(x, y)
+        text.setFont(name, size)
+        text.setTextRenderMode(3)
+        if advance and width:
+            text.setHorizScale(100 * width / advance)
+        text.textOut(logical)
+        canvas.drawText(text)
+        canvas.translate(x, y)
+        canvas.scale(size / 1000, size / 1000)
+        for char, pos in zip(run, run.__shapeData__, strict=True):
+            canvas.saveState()
+            try:
+                canvas.translate(pos.x_offset, pos.y_offset)
+                canvas.scale(1000 / hb.scale[0], 1000 / hb.scale[1])
+                path = canvas.beginPath()
+                hb.draw_glyph_with_pen(font.face.charToGlyph[ord(char)], _OutlinePen(path))
+                canvas.drawPath(path, stroke=0, fill=1, fillMode=1)
+            finally:
+                canvas.restoreState()
+            canvas.translate(pos.x_advance, 0)
+    finally:
+        canvas.restoreState()
 
 
 class _Line(Flowable):
@@ -81,7 +146,10 @@ class _Line(Flowable):
         x = 0
         for name, text, width in self.runs:
             self.canv.setFont(name, self.size)
-            self.canv.drawString(x, self.size * .42, text)
+            if name.startswith("EmergencyDevanagari"):
+                _draw_devanagari(self.canv, name, text, self.size, width, x, self.size * .42)
+            else:
+                self.canv.drawString(x, self.size * .42, text)
             x += width
         self.canv.addLiteral("EMC")
 
