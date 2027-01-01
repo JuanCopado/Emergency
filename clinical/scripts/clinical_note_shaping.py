@@ -87,7 +87,7 @@ class _OutlinePen:
     def qCurveTo(self, control, end):
         # PDF paths use cubic Beziers, TrueType outlines use quadratic ones.
         def handle(point):
-            return tuple((a + 2 * b) / 3 for a, b in zip(point, control))
+            return tuple((a + 2 * b) / 3 for a, b in zip(point, control, strict=True))
 
         self.curveTo(handle(self.point), handle(end), end)
 
