@@ -219,6 +219,15 @@ class _Line(Flowable):
         self.keepWithNext = getattr(style, "keepWithNext", False)
 
     def draw(self):
+        if self.arabic:
+            # The local importer must not sort mixed text by visual coordinates.
+            # Expose only structure. The text stays in the single Unicode layer.
+            self.canv.addLiteral("/EmergencyArLine BMC")
+        self._draw_runs()
+        if self.arabic:
+            self.canv.addLiteral("EMC")
+
+    def _draw_runs(self):
         # Preserve logical text for compliant PDF readers, including conjuncts.
         if not self.arabic:
             encoded = self.original.encode("utf-16-be").hex()
@@ -234,9 +243,15 @@ class _Line(Flowable):
         if self.arabic and any(unicodedata.bidirectional(c) in {"AN", "EN", "L"}
                                or unicodedata.mirrored(c) for c in self.original):
             for x, name, text, width, geometry in _search_geometry(positioned, self.size):
+                if not text.strip():
+                    self.canv.addLiteral("/EmergencyArSpace BMC")
                 _draw_positioned(self.canv, name, text, self.size, width, x, self.size * .42, geometry)
+                if not text.strip():
+                    self.canv.addLiteral("EMC")
             return
         for _, x, name, text, width in positioned:
+            if self.arabic and not text.strip():
+                self.canv.addLiteral("/EmergencyArSpace BMC EMC")
             self.canv.setFont(name, self.size)
             if hasattr(text, "search_text"):
                 _draw_positioned(self.canv, name, text, self.size, width, x, self.size * .42)

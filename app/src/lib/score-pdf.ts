@@ -5,6 +5,44 @@ import { samples, type Sample } from './score-document';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
+type PdfItem = import('pdfjs-dist/types/src/display/api').TextItem;
+type Marker = import('pdfjs-dist/types/src/display/api').TextMarkedContent;
+
+// Only Emergency's marked Arabic lines have a guaranteed source order.
+// Markers contain no words or numbers. Read all text from the text items.
+function logicalItems(items:(PdfItem|Marker)[]) {
+  const result:PdfItem[]=[];
+  let line:string[]|undefined;
+  let anchor:PdfItem|undefined;
+  let depth=0;
+  for(const item of items){
+    if('str' in item){
+      if(!line) result.push(item);
+      else if(item.str){
+        anchor??=item;
+        line.push(item.str);
+      }
+    }else if(item.type==='endMarkedContent'){
+      if(line && --depth===0){
+        if(anchor) result.push({...anchor,str:line.join('')});
+        line=undefined;
+        anchor=undefined;
+      }
+    }else{
+      const tag='tag' in item ? item.tag : undefined;
+      if(line){
+        depth++;
+        if(tag==='EmergencyArSpace') line.push(' ');
+      }else if(tag==='EmergencyArLine'){
+        line=[];
+        depth=1;
+      }
+    }
+  }
+  if(line) throw new Error('PDF incompleto.');
+  return result;
+}
+
 export async function readPdf(file:File, signal:AbortSignal):Promise<Sample[]> {
   const data = new Uint8Array(await file.arrayBuffer());
   signal.throwIfAborted();
@@ -22,8 +60,17 @@ export async function readPdf(file:File, signal:AbortSignal):Promise<Sample[]> {
       const content = await page.getTextContent();
       totalItems+=content.items.length;
       if(totalItems>50000) throw new Error("Informe demasiado extenso.");
+      let items=content.items;
+      if(items.some(item=>'str' in item && /[\u0600-\u06ff]/u.test(item.str))){
+        const marked=await page.getTextContent({includeMarkedContent:true, disableNormalization:true});
+        signal.throwIfAborted();
+        const extra=Math.max(0,marked.items.length-items.length);
+        totalItems+=extra;
+        if(totalItems>50000) throw new Error("Informe demasiado extenso.");
+        if(marked.items.some(i=>'tag' in i && i.tag==='EmergencyArLine')) items=logicalItems(marked.items);
+      }
       const rows = new Map<number,{x:number;width:number;text:string}[]>();
-      for (const item of content.items) {
+      for (const item of items) {
         if (!('str' in item) || !item.str.trim()) continue;
         const y = Math.round(item.transform[5]);
         const row = rows.get(y) ?? [];
