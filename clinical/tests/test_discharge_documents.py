@@ -33,6 +33,95 @@ def text(sections):
 
 
 class DischargeDocumentTests(unittest.TestCase):
+    def test_hindi_searchable_pdf_matches_docx_in_all_four_documents(self):
+        import unicodedata
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+
+        def comparable(text):
+            return "".join(unicodedata.normalize("NFC", text).split())
+
+        sample = "परीक्षण 36.5 mg/mL (TEST) 120/80"
+        note = reviewed_note({key: value + " " + sample for key, value in DISCHARGE.items()})
+        note["language"] = "hi"
+        for mode in ("full", "patient", "professional", "professional-report"):
+            with self.subTest(document=mode):
+                with ZipFile(BytesIO(export_note_bytes(note, "docx", mode))) as doc:
+                    expected = "".join(ElementTree.fromstring(doc.read("word/document.xml")).itertext())
+                reader = PdfReader(BytesIO(export_note_bytes(note, "pdf", mode)))
+                actual = "".join(page.extract_text() for page in reader.pages)
+                self.assertIn(comparable(sample), comparable(actual))
+                self.assertFalse(any(unicodedata.category(c) == "Co" or c == "\ufffd" for c in actual))
+                self.assertEqual(comparable(expected), comparable(actual))
+
+    def test_arabic_reading_order_in_all_four_pdf_exports(self):
+        import unicodedata
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+
+        def comparable(text):
+            return "".join(unicodedata.normalize("NFC", text).split())
+
+        sample = "لا حساسية (TEST 120/80 mmHg) · SpO2 98%\nلا جرعة 0.5 mg/kg أو ١٢٣٫٤٥ مل\nالضغط (مستقر)"
+        note = reviewed_note({key: value + "\n" + sample for key, value in DISCHARGE.items()})
+        note["language"] = "ar"
+        for mode in ("full", "patient", "professional", "professional-report"):
+            with self.subTest(document=mode):
+                with ZipFile(BytesIO(export_note_bytes(note, "docx", mode))) as doc:
+                    expected = "".join(ElementTree.fromstring(doc.read("word/document.xml")).itertext())
+                reader = PdfReader(BytesIO(export_note_bytes(note, "pdf", mode)))
+                actual = "".join(page.extract_text() for page in reader.pages)
+                self.assertIn("لا حساسية", actual)
+                self.assertIn("0.5 mg/kg", actual)
+                self.assertIn("١٢٣٫٤٥", actual)
+                self.assertIn(comparable(sample), comparable(actual))
+                self.assertEqual(comparable(expected), comparable(actual))
+
+    def test_arabic_mixed_numeric_tokens_and_unit_direction(self):
+        from reportlab.lib.styles import ParagraphStyle
+        from reportlab.pdfgen.canvas import Canvas
+        from clinical_note_exporter import _pdf_fonts
+        from clinical_note_shaping import shaped_lines
+
+        samples = (
+            "لا جرعة 0.5 mg/kg أو ١٢٣٫٤٥ مل", "لا 50 mg/dL", "لا ١١١٫٠٠ mg/mL",
+            "لا ١٢ ٣٤ مل", "سجل ١-٢-٣ ١٠:٢٣", "لا ١٢.٥٦ mg", "لا ١ ٢ مل",
+            "لا ۹۸٫۵ mg/kg", "١٢٣٫٤٥", "صِفر ٠٫٥ ملغ/كغ، ممنوع 25.59 mg/kg.",
+            "TEST 01: لا تكرار 12.50 mg/mL", "لا حساسية (TEST 120/80 mmHg) · SpO2 98%",
+        )
+        stream = BytesIO()
+        canvas = Canvas(stream)
+        style = ParagraphStyle("ar", fontName="EmergencySans", fontSize=12)
+        for sample in samples:
+            line, = shaped_lines(sample, style, _pdf_fonts, arabic_document=True)
+            line.drawOn(canvas, 100, 700)
+            canvas.showPage()
+        canvas.save()
+        for sample, page in zip(samples, PdfReader(stream).pages, strict=True):
+            with self.subTest(sample=sample):
+                self.assertEqual(page.extract_text().split(), sample.split())
+                # pypdf does not perform spatial bidi sorting. Check the actual
+                # PDF text positions too, to guard against flattening the layer.
+                positions = []
+
+                def record_rise(operator, args, *_):
+                    if operator == b"Ts" and args[0]:
+                        positions.append(float(args[0]))
+
+                page.extract_text(visitor_operand_before=record_rise)
+                self.assertTrue(positions)
+                self.assertLessEqual(max(map(abs, positions)), style.fontSize / 2)
+                if sample == "لا ١٢ ٣٤ مل":
+                    # The two groups must not share a baseline across the space.
+                    first, second = positions[2:4], positions[5:7]
+                    self.assertEqual(len(set(first)), 1)
+                    self.assertEqual(len(set(second)), 1)
+                    self.assertNotEqual(first, second)
+                if sample == "١٢٣٫٤٥":
+                    self.assertEqual(len(set(positions)), 1)
+                else:
+                    self.assertGreater(max(positions) - min(positions), style.fontSize / 2)
+
     def test_localized_exports_only_change_structured_display(self):
         from io import BytesIO
         from zipfile import ZipFile
@@ -193,7 +282,8 @@ class DischargeDocumentTests(unittest.TestCase):
         report_pdf = output['professional-report']
         self.assertEqual(report_pdf.count(shared), 1)
         self.assertIn(report_detail, report_pdf)
-        self.assertIn('Estado de revisión y privacidad', report_pdf); self.assertIn('Autorización médica asistencial: no existe', report_pdf)  # HC-EXPORT-01
+        self.assertIn('Estado de revisión y privacidad', report_pdf)
+        self.assertIn('Autorización médica asistencial: no existe', report_pdf)  # HC-EXPORT-01
         self.assertNotIn(note_detail, report_pdf)
         self.assertNotIn(note['encounter']['encounter_id'], report_pdf)
         for key in ('instructions', 'treatment', 'follow_up', 'warning_signs'):

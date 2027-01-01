@@ -960,7 +960,7 @@ def _complex_line(line):
     return bool(re.search(r"[\u0600-\u06ff\u0900-\u097f\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]", line))
 
 
-def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group):
+def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group, *, arabic_document=False):
     """One Paragraph per non-empty line, a Spacer per blank line; consecutive lines form an A01 block when `group`."""
     from reportlab.platypus import Paragraph, Spacer
 
@@ -977,7 +977,7 @@ def _pdf_line_flowables(lines, markup, style, frame_height, language_key, group)
         if line:
             if _complex_line(line):
                 from clinical_note_shaping import shaped_lines
-                block.extend(shaped_lines(line, style, _pdf_fonts))
+                block.extend(shaped_lines(line, style, _pdf_fonts, arabic_document=arabic_document))
             else:
                 block.append(Paragraph(markup(line), style))
         else:
@@ -1021,7 +1021,7 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None,
             style = styles[kind]
             if kind == "report":
                 markup = partial(_pdf_report_markup, sans_glyphs=fonts["EmergencySans"].face.charToGlyph, font_size=style.fontSize)
-                story.extend(_pdf_line_flowables(text.splitlines(), markup, style, frame_height, _lang_key(language), True))
+                story.extend(_pdf_line_flowables(text.splitlines(), markup, style, frame_height, _lang_key(language), True, arabic_document=language == "ar"))
                 continue
             glyphs = fonts[style.fontName].face.charToGlyph
             missing = sorted({ord(ch) for ch in text if ch not in "\n\r\t" and not glyphs.get(ord(ch))})
@@ -1042,7 +1042,7 @@ def export_sections_pdf(sections, out_path, *, report_body=False, language=None,
             # Escape user text before ReportLab's paragraph markup; never reinterpret it.
             markup = partial(_pdf_plain_markup, primary_glyphs=primary_glyphs, fallback=fallback)
             story.extend(_pdf_line_flowables(text.splitlines() or [""], markup, style, frame_height, _lang_key(language),
-                                             kind not in {"title", "heading"}))
+                                             kind not in {"title", "heading"}, arabic_document=language == "ar"))
         if outer is not None:
             # HC-EXPORT-03: the review/status block is never split across pages.
             outer.append(story)
