@@ -54,6 +54,11 @@ def _visual_order(logical, rtl):
     return [item for item in state["chars"] if item["ch"] != "\u200e"]
 
 
+def _arabic_numeric(char):
+    # Extended Arabic-Indic digits are EN, unlike the AN Arabic-Indic set.
+    return unicodedata.bidirectional(char) == "AN" or "\u06f0" <= char <= "\u06f9"
+
+
 def _runs(text, rtl, bold, size, fonts, *, source_order=False):
     # Resolve punctuation and numeric runs at line level. HarfBuzz needs Arabic
     # letters in logical order and returns positioned glyphs in visual order.
@@ -74,7 +79,7 @@ def _runs(text, rtl, bold, size, fonts, *, source_order=False):
         # Keep RTL punctuation and Arabic-Indic digits addressable in source
         # order even when adjacent to runs of a different embedding level.
         boundary = item["level"] if source_order else None
-        if source_order and not arabic and (item["level"] % 2 or unicodedata.bidirectional(ch) == "AN"):
+        if source_order and not arabic and (item["level"] % 2 or _arabic_numeric(ch)):
             boundary = -item["offset"] - 1
         return _face(ch, bold, fonts).fontName, arabic, boundary
 
@@ -127,35 +132,67 @@ class _OutlinePen:
         self.path.close()
 
 
-def _draw_positioned(canvas, name, run, size, width, x, y):
+def _search_geometry(positioned, size):
+    """Separate conflicting bidi spans inside the line, keeping each number together."""
+    upper = False
+    previous = None
+    for _, x, name, run, width in positioned:
+        value = getattr(run, "search_text", run)
+        number = all(_arabic_numeric(c) for c in value)
+        letters = all(unicodedata.bidirectional(c) in {"AL", "NSM"} for c in value)
+        kind = "number" if number else "letters" if letters else "other"
+        if value.strip():
+            if kind != previous or kind == "other":
+                upper = not upper
+            previous = kind
+        # Readers infer a new segment from vertical separation. Overlap the
+        # search boxes of adjacent AN glyphs so they are not reversed as RTL
+        # letters. Only invisible text metrics change, never painted advances.
+        rise = size * (.48 if upper else -.09)
+        yield x, name, run, width, (size * .42, rise, 1.4 if number else 1)
+
+
+def _glyph_positions(run, name):
+    if hasattr(run, "__shapeData__"):
+        for char, pos in zip(run, run.__shapeData__, strict=True):
+            yield char, pos.x_offset, pos.y_offset, pos.x_advance
+    else:
+        for char in run:
+            yield char, 0, 0, pdfmetrics.stringWidth(char, name, 1000)
+
+
+def _draw_positioned(canvas, name, run, size, width, x, y, geometry=None):
     # ActualText alone is ignored by some readers. Use the very same run for
     # positioned outlines and a single searchable Unicode layer.
     font = pdfmetrics.getFont(name)
     hb = font.hbFont(size)
-    logical = run.search_text
-    advance = pdfmetrics.stringWidth(logical, name, size)
+    logical = getattr(run, "search_text", run)
+    height, rise, scale = geometry or (size, 0, 1)
+    advance = pdfmetrics.stringWidth(logical, name, height)
     canvas.saveState()
     try:
         text = canvas.beginText(x, y)
-        text.setFont(name, size)
+        text.setFont(name, height)
         text.setTextRenderMode(3)
+        text.setRise(rise)
         if advance and width:
-            text.setHorizScale(100 * width / advance)
+            text.setHorizScale(100 * width * scale / advance)
         text.textOut(logical)
+        text.setRise(0)
         canvas.drawText(text)
         canvas.translate(x, y)
         canvas.scale(size / 1000, size / 1000)
-        for char, pos in zip(run, run.__shapeData__, strict=True):
+        for char, dx, dy, advance in _glyph_positions(run, name):
             canvas.saveState()
             try:
-                canvas.translate(pos.x_offset, pos.y_offset)
+                canvas.translate(dx, dy)
                 canvas.scale(1000 / hb.scale[0], 1000 / hb.scale[1])
                 path = canvas.beginPath()
                 hb.draw_glyph_with_pen(font.face.charToGlyph[ord(char)], _OutlinePen(path))
                 canvas.drawPath(path, stroke=0, fill=1, fillMode=1)
             finally:
                 canvas.restoreState()
-            canvas.translate(pos.x_advance, 0)
+            canvas.translate(advance, 0)
     finally:
         canvas.restoreState()
 
@@ -184,7 +221,13 @@ class _Line(Flowable):
         for offset, name, text, width in self.runs:
             positioned.append((offset, x, name, text, width))
             x += width
-        for _, x, name, text, width in sorted(positioned, key=lambda item: item[0]):
+        positioned.sort(key=lambda item: item[0])
+        if self.arabic and any(unicodedata.bidirectional(c) in {"AN", "EN", "L"}
+                               or unicodedata.mirrored(c) for c in self.original):
+            for x, name, text, width, geometry in _search_geometry(positioned, self.size):
+                _draw_positioned(self.canv, name, text, self.size, width, x, self.size * .42, geometry)
+            return
+        for _, x, name, text, width in positioned:
             self.canv.setFont(name, self.size)
             if hasattr(text, "search_text"):
                 _draw_positioned(self.canv, name, text, self.size, width, x, self.size * .42)

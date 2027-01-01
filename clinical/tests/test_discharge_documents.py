@@ -77,6 +77,44 @@ class DischargeDocumentTests(unittest.TestCase):
                 self.assertIn(comparable(sample), comparable(actual))
                 self.assertEqual(comparable(expected), comparable(actual))
 
+    def test_arabic_mixed_numeric_tokens_and_unit_direction(self):
+        from reportlab.lib.styles import ParagraphStyle
+        from reportlab.pdfgen.canvas import Canvas
+        from clinical_note_exporter import _pdf_fonts
+        from clinical_note_shaping import shaped_lines
+
+        samples = (
+            "لا جرعة 0.5 mg/kg أو ١٢٣٫٤٥ مل", "لا 50 mg/dL", "لا ١١١٫٠٠ mg/mL",
+            "لا ۹۸٫۵ mg/kg", "١٢٣٫٤٥", "صِفر ٠٫٥ ملغ/كغ، ممنوع 25.59 mg/kg.",
+            "TEST 01: لا تكرار 12.50 mg/mL", "لا حساسية (TEST 120/80 mmHg) · SpO2 98%",
+        )
+        stream = BytesIO()
+        canvas = Canvas(stream)
+        style = ParagraphStyle("ar", fontName="EmergencySans", fontSize=12)
+        for sample in samples:
+            line, = shaped_lines(sample, style, _pdf_fonts, arabic_document=True)
+            line.drawOn(canvas, 100, 700)
+            canvas.showPage()
+        canvas.save()
+        for sample, page in zip(samples, PdfReader(stream).pages, strict=True):
+            with self.subTest(sample=sample):
+                self.assertEqual(page.extract_text().split(), sample.split())
+                # pypdf does not perform spatial bidi sorting. Check the actual
+                # PDF text positions too, to guard against flattening the layer.
+                positions = []
+
+                def record_rise(operator, args, *_):
+                    if operator == b"Ts" and args[0]:
+                        positions.append(float(args[0]))
+
+                page.extract_text(visitor_operand_before=record_rise)
+                self.assertTrue(positions)
+                self.assertLessEqual(max(map(abs, positions)), style.fontSize / 2)
+                if sample == "١٢٣٫٤٥":
+                    self.assertEqual(len(set(positions)), 1)
+                else:
+                    self.assertGreater(max(positions) - min(positions), style.fontSize / 2)
+
     def test_localized_exports_only_change_structured_display(self):
         from io import BytesIO
         from zipfile import ZipFile
@@ -237,7 +275,8 @@ class DischargeDocumentTests(unittest.TestCase):
         report_pdf = output['professional-report']
         self.assertEqual(report_pdf.count(shared), 1)
         self.assertIn(report_detail, report_pdf)
-        self.assertIn('Estado de revisión y privacidad', report_pdf); self.assertIn('Autorización médica asistencial: no existe', report_pdf)  # HC-EXPORT-01
+        self.assertIn('Estado de revisión y privacidad', report_pdf)
+        self.assertIn('Autorización médica asistencial: no existe', report_pdf)  # HC-EXPORT-01
         self.assertNotIn(note_detail, report_pdf)
         self.assertNotIn(note['encounter']['encounter_id'], report_pdf)
         for key in ('instructions', 'treatment', 'follow_up', 'warning_signs'):
