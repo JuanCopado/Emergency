@@ -136,11 +136,18 @@ def _search_geometry(positioned, size):
     """Separate conflicting bidi spans inside the line, keeping each number together."""
     upper = False
     previous = None
-    for _, x, name, run, width in positioned:
+    for index, (_, x, name, run, width) in enumerate(positioned):
         value = getattr(run, "search_text", run)
         number = all(_arabic_numeric(c) for c in value)
+        following = positioned[index + 1][3] if index + 1 < len(positioned) else ""
+        if previous == "number" and value in {".", ",", ":", "/"} and following:
+            number = _arabic_numeric(following[0])
         letters = all(unicodedata.bidirectional(c) in {"AL", "NSM"} for c in value)
         kind = "number" if number else "letters" if letters else "other"
+        if not value.strip() and previous == "number":
+            # A space ends the number. Otherwise PDFium can read two distinct
+            # groups as one visual run and put the second group first.
+            previous = None
         if value.strip():
             if kind != previous or kind == "other":
                 upper = not upper
@@ -148,8 +155,10 @@ def _search_geometry(positioned, size):
         # Readers infer a new segment from vertical separation. Overlap the
         # search boxes of adjacent AN glyphs so they are not reversed as RTL
         # letters. Only invisible text metrics change, never painted advances.
-        rise = size * (.48 if upper else -.09)
-        yield x, name, run, width, (size * .42, rise, 1.4 if number else 1)
+        rise = size * (.50 if upper else -.20)
+        # Do not extend the final digit into a separating space.
+        scale = 1.4 if number and following.strip() else 1
+        yield x, name, run, width, (size * .40, rise, scale)
 
 
 def _glyph_positions(run, name):

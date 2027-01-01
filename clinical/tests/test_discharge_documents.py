@@ -85,6 +85,7 @@ class DischargeDocumentTests(unittest.TestCase):
 
         samples = (
             "لا جرعة 0.5 mg/kg أو ١٢٣٫٤٥ مل", "لا 50 mg/dL", "لا ١١١٫٠٠ mg/mL",
+            "لا ١٢ ٣٤ مل", "سجل ١-٢-٣ ١٠:٢٣", "لا ١٢.٥٦ mg", "لا ١ ٢ مل",
             "لا ۹۸٫۵ mg/kg", "١٢٣٫٤٥", "صِفر ٠٫٥ ملغ/كغ، ممنوع 25.59 mg/kg.",
             "TEST 01: لا تكرار 12.50 mg/mL", "لا حساسية (TEST 120/80 mmHg) · SpO2 98%",
         )
@@ -110,6 +111,12 @@ class DischargeDocumentTests(unittest.TestCase):
                 page.extract_text(visitor_operand_before=record_rise)
                 self.assertTrue(positions)
                 self.assertLessEqual(max(map(abs, positions)), style.fontSize / 2)
+                if sample == "لا ١٢ ٣٤ مل":
+                    # The two groups must not share a baseline across the space.
+                    first, second = positions[2:4], positions[5:7]
+                    self.assertEqual(len(set(first)), 1)
+                    self.assertEqual(len(set(second)), 1)
+                    self.assertNotEqual(first, second)
                 if sample == "١٢٣٫٤٥":
                     self.assertEqual(len(set(positions)), 1)
                 else:
