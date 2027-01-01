@@ -54,6 +54,29 @@ class DischargeDocumentTests(unittest.TestCase):
                 self.assertFalse(any(unicodedata.category(c) == "Co" or c == "\ufffd" for c in actual))
                 self.assertEqual(comparable(expected), comparable(actual))
 
+    def test_arabic_reading_order_in_all_four_pdf_exports(self):
+        import unicodedata
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+
+        def comparable(text):
+            return "".join(unicodedata.normalize("NFC", text).split())
+
+        sample = "لا حساسية (TEST 120/80 mmHg) · SpO2 98%\nلا جرعة 0.5 mg/kg أو ١٢٣٫٤٥ مل\nالضغط (مستقر)"
+        note = reviewed_note({key: value + "\n" + sample for key, value in DISCHARGE.items()})
+        note["language"] = "ar"
+        for mode in ("full", "patient", "professional", "professional-report"):
+            with self.subTest(document=mode):
+                with ZipFile(BytesIO(export_note_bytes(note, "docx", mode))) as doc:
+                    expected = "".join(ElementTree.fromstring(doc.read("word/document.xml")).itertext())
+                reader = PdfReader(BytesIO(export_note_bytes(note, "pdf", mode)))
+                actual = "".join(page.extract_text() for page in reader.pages)
+                self.assertIn("لا حساسية", actual)
+                self.assertIn("0.5 mg/kg", actual)
+                self.assertIn("١٢٣٫٤٥", actual)
+                self.assertIn(comparable(sample), comparable(actual))
+                self.assertEqual(comparable(expected), comparable(actual))
+
     def test_localized_exports_only_change_structured_display(self):
         from io import BytesIO
         from zipfile import ZipFile
