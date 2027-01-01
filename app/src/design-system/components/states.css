@@ -1,0 +1,47 @@
+/* Design system · DATA STATES and SAFETY MESSAGES (review and validation indicators). Same recipe under every managed
+   theme: each state has a shape and a marker in addition to the colour the application already assigns, so states stay
+   distinguishable in greyscale, with colour-vision deficiencies, in light and dark and whatever the theme. Markers are
+   decorative (empty alternative text); the state is always carried by the existing text. Nothing is hidden, reordered
+   or collapsed. Hooks: [data-ds-state] / [data-ds-alert] for new components; the data-testid selectors adapt the
+   existing screens without touching their markup. Colours come from the FIXED safety tokens. */
+@media screen {
+  /* Read-only projections of the episode history: quieter, clearly secondary */
+  [data-ds] [data-testid^='hc-projection']:not([data-testid$='-review'], [data-testid$='-text'], [data-testid$='-not-exported']) { background: transparent; border: 0; border-inline-start: 3px solid rgb(var(--c-border)); border-radius: 0; }
+
+  [data-ds] :is(:is([data-ds-state='current'], [data-testid^='plan-current-']), :is([data-ds-state='baseline'], [data-testid^='plan-baseline-']:not([data-testid='plan-baseline-notice'])), :is([data-ds-state='contradictory'], [data-testid='hc-conflicts'], [data-testid='integration-demographics-conflict'], [data-testid='hc-report-addendum-conflicts']), :is([data-ds-state='unclassified'], [data-testid='hc-unclassified'])) { display: block; margin-block: 0.375rem; padding: 0.5rem 0.75rem; border-radius: var(--ds-radius-control); }
+  [data-ds] :is(:is([data-ds-state='current'], [data-testid^='plan-current-']), :is([data-ds-state='baseline'], [data-testid^='plan-baseline-']:not([data-testid='plan-baseline-notice'])), :is([data-ds-state='pending'], [data-testid$='-review'][role='status']:not(:empty), [data-testid='therapy-review-state']), :is([data-ds-state='stale'], [data-testid='hc-stale'], [data-testid='hc-report-stale'], [data-testid='free-text-stale'], [data-testid='hc-review-invalid']), :is([data-ds-state='contradictory'], [data-testid='hc-conflicts'] > h4, [data-testid='integration-demographics-conflict'], [data-testid='hc-report-addendum-conflicts']), :is([data-ds-state='unclassified'], [data-testid='hc-unclassified'] > h4))::before { display: inline-block; margin-inline-end: 0.5rem; font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; line-height: 1; vertical-align: -0.05em; }
+  /* Current: value in use — solid bar, filled marker */
+  [data-ds] :is([data-ds-state='current'], [data-testid^='plan-current-']) { border-inline-start: var(--ds-state-bar) solid rgb(var(--c-fg)); background: rgb(var(--ds-primary-tint)); font-weight: 700; color: rgb(var(--c-fg)); }
+  [data-ds] :is([data-ds-state='current'], [data-testid^='plan-current-'])::before { content: var(--ds-mark-current); content: var(--ds-mark-current) / ''; }
+  /* Baseline: reference value, not the one in use — dashed bar, hollow marker, quieter text */
+  [data-ds] :is([data-ds-state='baseline'], [data-testid^='plan-baseline-']:not([data-testid='plan-baseline-notice'])) { border-inline-start: var(--ds-state-bar) dashed rgb(var(--ds-control-border)); color: rgb(var(--c-muted)); }
+  [data-ds] :is([data-ds-state='baseline'], [data-testid^='plan-baseline-']:not([data-testid='plan-baseline-notice']))::before { content: var(--ds-mark-baseline); content: var(--ds-mark-baseline) / ''; }
+  /* Contradictory: sources disagree — full frame in the warning colour, ≠ marker */
+  [data-ds] :is([data-ds-state='contradictory'], [data-testid='hc-conflicts'], [data-testid='integration-demographics-conflict'], [data-testid='hc-report-addendum-conflicts']) { border: 2px solid rgb(var(--c-warn)); background: rgb(var(--c-warn-bg, var(--c-surface-2))); color: rgb(var(--c-fg)); }
+  [data-ds] :is([data-ds-state='contradictory'], [data-testid='hc-conflicts'] > h4, [data-testid='integration-demographics-conflict'], [data-testid='hc-report-addendum-conflicts'])::before { content: var(--ds-mark-contradictory); content: var(--ds-mark-contradictory) / ''; font-size: 1.125em; }
+  /* Pending review: dashed frame, dashed ring marker (colour as assigned by the application) */
+  [data-ds] :is([data-ds-state='pending'], [data-testid$='-review'][role='status']:not(:empty), [data-testid='therapy-review-state']) { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 0.25rem 0.625rem; border: 1.5px dashed currentColor; border-radius: var(--ds-radius-control); font-weight: 700; }
+  [data-ds] :is([data-ds-state='pending'], [data-testid$='-review'][role='status']:not(:empty), [data-testid='therapy-review-state'])::before { content: ''; flex: none; width: 0.75rem; height: 0.75rem; border: 2px dashed currentColor; border-radius: 999px; box-sizing: border-box; }
+  /* Out of date: structure changed after the text — dotted underline, ↻ marker */
+  [data-ds] :is([data-ds-state='stale'], [data-testid='hc-stale'], [data-testid='hc-report-stale'], [data-testid='free-text-stale'], [data-testid='hc-review-invalid']) { padding-block: 0.25rem; border-bottom: 2px dotted currentColor; font-weight: 700; }
+  [data-ds] :is([data-ds-state='stale'], [data-testid='hc-stale'], [data-testid='hc-report-stale'], [data-testid='free-text-stale'], [data-testid='hc-review-invalid'])::before { content: var(--ds-mark-stale); content: var(--ds-mark-stale) / ''; }
+  /* Unclassified text and suggested (inferred) values: dashed / dotted outline */
+  [data-ds] :is([data-ds-state='unclassified'], [data-testid='hc-unclassified']) { border: 1.5px dashed rgb(var(--ds-control-border)); }
+  [data-ds] :is([data-ds-state='unclassified'], [data-testid='hc-unclassified'] > h4)::before { content: var(--ds-mark-unclassified); content: var(--ds-mark-unclassified) / ''; }
+  [data-ds] :is([data-ds-state='inferred'], [data-testid='free-text-inferred']) { border: 1.5px dotted currentColor; background: transparent; }
+  /* Recorded allergy keeps its danger colour and gains weight and a solid frame */
+  [data-ds] [data-testid='hc-allergy-active'] { border-width: 2px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* ---- Safety messages: one shape for every alert, colour untouched ---- */
+  [data-ds] #main :is(p, div)[role='alert']:not(:empty, [data-ds-state], [data-testid='hc-conflicts'], [data-testid='integration-demographics-conflict'], [data-testid='hc-report-addendum-conflicts']),
+  [data-ds] [data-ds-alert] { padding: 0.5rem 0.75rem; border-inline-start: var(--ds-alert-bar) solid currentColor; background: rgb(var(--c-surface-2)); font-weight: 700; border-radius: 0 var(--ds-radius-control) var(--ds-radius-control) 0; }
+  [data-ds] [data-ds-alert='danger'] { color: rgb(var(--c-danger)); }
+  [data-ds] [data-ds-alert='warn'] { color: rgb(var(--c-warn)); background: rgb(var(--c-warn-bg)); }
+  /* The fixed «ok» green reaches AA on the surface colour, not on surface-2 (4.43:1 already in the classic palette). */
+  [data-ds] [data-ds-alert='ok'] { color: rgb(var(--c-ok)); background: rgb(var(--c-surface)); box-shadow: inset 0 0 0 1px rgb(var(--c-border)); }
+  [data-ds] [data-ds-alert='info'] { color: rgb(var(--c-fg)); }
+  [data-ds] [data-ds-alert] > [data-ds-alert-level] { display: block; font-size: max(0.75rem, 12px); letter-spacing: 0.08em; text-transform: uppercase; }
+  @media (forced-colors: active) {
+    [data-ds] :is([data-ds-state], [data-ds-alert], [data-testid^='plan-current-'], [data-testid^='plan-baseline-'], [role='alert']) { border-inline-start-color: CanvasText; }
+  }
+}

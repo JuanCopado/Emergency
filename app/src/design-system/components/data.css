@@ -1,0 +1,42 @@
+/* Design system · recipes for clinical data components: tables, calculator results, algorithms and procedures (steps),
+   therapeutic plans, tabs and cards. Theme-agnostic: reads tokens only. Hooks: [data-ds-c='…'] (emitted by ../ui.tsx)
+   plus adapters for the existing result panels (data-testid), which keep their markup. */
+@media screen {
+  /* Tables. Cell padding is a low-specificity default: a cell with its own spacing utility keeps it. */
+  :where([data-ds] #main, [data-ds] [data-ds-c='table']) :is(th, td) { padding: var(--ds-pad-cell-y) var(--ds-pad-cell-x); }
+  [data-ds] [data-ds-c='table'] { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  [data-ds] [data-ds-c='table'] thead th { text-align: start; font-size: max(0.75rem, 12px); font-weight: 700; letter-spacing: var(--ds-tracking-label); text-transform: uppercase; color: rgb(var(--c-muted)); border-bottom: 2px solid rgb(var(--c-fg) / 0.6); }
+  [data-ds] [data-ds-c='table'] tbody :is(th, td) { text-align: start; border-bottom: 1px solid rgb(var(--c-border)); }
+  [data-ds] [data-ds-c='table'] tbody th { font-weight: 600; }
+  [data-ds] [data-ds-c='table-wrap'] { overflow-x: auto; }
+
+  /* Calculator and score results: the answer is framed more strongly than its surroundings. */
+  [data-ds] :is([data-ds-c='result'], [data-testid='calc-result'], [data-testid='news2-result'], [data-testid='fast-score-result']) { border: 2px solid rgb(var(--c-primary)); border-radius: var(--ds-radius-card); }
+  [data-ds] [data-ds-c='result'] { padding: var(--ds-pad-card); background: rgb(var(--c-surface)); }
+  [data-ds] [data-ds-c='result'] [data-ds-part='value'] { font-size: 2.5rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; color: rgb(var(--c-primary)); }
+  [data-ds] [data-ds-c='result'] [data-ds-part='unit'] { margin-inline-start: 0.375rem; font-size: 1rem; font-weight: 700; color: rgb(var(--c-muted)); }
+  [data-ds] [data-ds-c='result'] [data-ds-part='detail'] { margin-top: 0.375rem; font-size: 0.875rem; color: rgb(var(--c-muted)); }
+
+  /* Algorithms and procedures: numbered steps joined by a line; decisions are dashed. Order is carried by <ol>. */
+  [data-ds] [data-ds-c='steps'] { counter-reset: ds-step; display: grid; gap: var(--ds-gap); margin: 0; padding: 0; list-style: none; }
+  [data-ds] [data-ds-c='steps'] > li { counter-increment: ds-step; position: relative; min-height: 2rem; padding-inline-start: 2.75rem; }
+  [data-ds] [data-ds-c='steps'] > li::before { content: counter(ds-step); position: absolute; inset-inline-start: 0; top: 0; display: grid; place-items: center; box-sizing: border-box; width: 2rem; height: 2rem; border: 2px solid rgb(var(--c-fg)); border-radius: 999px; background: rgb(var(--c-surface)); font-weight: 800; font-variant-numeric: tabular-nums; }
+  [data-ds] [data-ds-c='steps'] > li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: calc(1rem - 1px); top: 2rem; bottom: calc(-1 * var(--ds-gap)); width: 2px; background: rgb(var(--c-border)); }
+  [data-ds] [data-ds-c='steps'] > li[data-ds-step='decision']::before { border-style: dashed; border-radius: var(--ds-radius-control); }
+  [data-ds] [data-ds-c='steps'] [data-ds-part='title'] { display: block; font-weight: 700; }
+  [data-ds] [data-ds-c='steps'] [data-ds-part='detail'] { display: block; font-size: 0.875rem; color: rgb(var(--c-muted)); }
+
+  /* Therapeutic plan: a titled group of orders, each one a row that may carry a data state. */
+  [data-ds] [data-ds-c='plan'] { display: grid; gap: calc(var(--ds-gap) / 2); }
+  [data-ds] [data-ds-c='plan'] > [data-ds-part='title'] { font-weight: 800; }
+  [data-ds] [data-ds-c='plan'] [data-ds-state] { margin-block: 0; }
+
+  /* Tabs */
+  [data-ds] [data-ds-c='tabs'] { display: flex; gap: 0.25rem; overflow-x: auto; border-bottom: 1px solid rgb(var(--c-border)); }
+  [data-ds] [data-ds-c='tabs'] > button { flex: none; min-height: var(--ds-control-h); padding-inline: 0.875rem; border-radius: var(--ds-nav-radius) var(--ds-nav-radius) 0 0; font-weight: var(--ds-weight-nav); color: rgb(var(--c-muted)); }
+  [data-ds] [data-ds-c='tabs'] > button[aria-selected='true'] { color: rgb(var(--c-fg)); font-weight: 700; background: var(--ds-nav-active-bg); box-shadow: inset 0 -3px 0 var(--ds-nav-indicator); }
+
+  /* Cards and controls of design-system components follow the density tokens. */
+  [data-ds] .card[data-ds-c='card'] { padding: var(--ds-pad-card); }
+  [data-ds] [data-ds-c] :is(.input, .btn, .btn-primary, .btn-ghost) { min-height: var(--ds-control-h); }
+}

@@ -1,0 +1,12 @@
+/* Theme · Classic as token values. The application runs «classic» UNMANAGED (no data-ds attribute, src/index.css alone),
+   so this file never applies to the product screens. It exists so that the component preview (ds-preview.html) and any
+   future managed use can show the original look through the same recipes: colours are those of src/index.css. */
+@media screen {
+  [data-ds='classic'] {
+    --ds-control-border: var(--c-border);
+    --ds-primary-tint: var(--c-surface-2);
+    --ds-radius-card: 16px;
+    --ds-radius-control: 12px;
+    --ds-shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06);
+  }
+}

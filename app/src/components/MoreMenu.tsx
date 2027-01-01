@@ -35,8 +35,8 @@ export function MoreMenu({ placement }: { placement: 'above' | 'below' }) {
     <div ref={box} className={placement === 'below' ? 'relative' : undefined} data-testid={`more-menu-${placement}`}>
       <button ref={button} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}
         className={placement === 'above'
-          ? `flex min-h-[60px] w-full flex-col items-center justify-center gap-1 text-[10px] font-semibold sm:text-[11px] ${open || active ? 'text-primary' : 'text-muted'}`
-          : `inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold ${open || active ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'}`}>
+          ? `ux-tab${open || active ? ' ux-active' : ''} flex min-h-[60px] w-full flex-col items-center justify-center gap-1 text-[10px] font-semibold sm:text-[11px] ${open || active ? 'text-primary' : 'text-muted'}`
+          : `ux-nav-link${open || active ? ' ux-active' : ''} inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold ${open || active ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'}`}>
         <Icon name="more" size={placement === 'above' ? 22 : 18} />
         <span className="max-w-full break-words text-center leading-tight">{t('nav.more')}</span>
       </button>

@@ -1,0 +1,74 @@
+/* EMERGENCY · design system · TOKEN CONTRACT (presentation only).
+   Every managed theme is a set of values for the tokens declared here; recipes in ../components and ../compositions
+   read tokens and never hard-code a theme. `classic` is the unmanaged, original appearance: without [data-ds] on <html>
+   nothing in this folder applies.
+
+   Three groups:
+   A · THEMEABLE colour tokens of the application (--c-bg, --c-surface, --c-surface-2, --c-border, --c-fg, --c-muted,
+       --c-primary, --c-primary-fg) — declared in src/index.css, a theme may give them new values.
+   B · THEMEABLE design tokens (--ds-*) — defaults below.
+   C · FIXED safety tokens — never redefined by a theme (enforced by design-system.contract.test.ts):
+       --c-danger, --c-warn, --c-warn-bg, --c-ok, --c-vaso, --c-sed, --c-brand (src/index.css) and the
+       --ds-mark-* / --ds-alert-* / --ds-state-* tokens below. Alert colours and state markers keep one meaning.
+
+   No @media print rule lives in the design system. Colour values are RGB triplets, as in src/index.css. */
+@media screen {
+  [data-ds] {
+    /* B1 · Colour helpers */
+    --ds-control-border: 116 138 157;          /* boundary of inputs, chips, quiet buttons: >= 3:1 on surface and page */
+    --ds-ghost-border: var(--ds-control-border);
+    --ds-ghost-border-hover: var(--c-primary);
+    --ds-primary-strong: var(--c-primary);     /* hover / pressed of the primary action */
+    --ds-primary-tint: var(--c-surface-2);     /* selected and hover backgrounds */
+    --ds-accent: var(--c-primary);             /* decorative accent of a theme; never used for status */
+
+    /* B2 · Typography */
+    --ds-font-body: inherit;
+    --ds-font-display: inherit;
+    --ds-weight-action: 600;
+    --ds-weight-nav: 600;
+    --ds-tracking-label: 0.08em;
+
+    /* B3 · Size, spacing and information density.
+       The spacing and size scale is Tailwind's rem scale (tailwind.config.js); --ds-root-font-size scales it as a whole. */
+    --ds-root-font-size: 100%;
+    --ds-page-max: 72rem;
+    --ds-pad-card: 1rem;
+    --ds-pad-cell-y: 0.5rem;
+    --ds-pad-cell-x: 0.75rem;
+    --ds-gap: 0.75rem;
+    --ds-control-h: 2.75rem;
+
+    /* B4 · Borders and shadows */
+    --ds-radius-card: 16px;
+    --ds-radius-control: 10px;
+    --ds-border-w-control: 1px;
+    --ds-shadow-card: none;
+
+    /* B5 · Iconography */
+    --ds-icon-stroke: 1.9;
+
+    /* B6 · Interaction states */
+    --ds-focus-color: var(--c-primary);
+    --ds-focus-width: 3px;
+    --ds-focus-offset: 2px;
+    --ds-motion: 150ms;
+
+    /* B7 · Shell */
+    --ds-header-bg: rgb(var(--c-surface));
+    --ds-header-rule: rgb(var(--c-border));
+    --ds-footer-rule: 1px solid rgb(var(--c-border));
+    --ds-nav-radius: var(--ds-radius-control);
+    --ds-nav-active-bg: rgb(var(--ds-primary-tint));
+    --ds-nav-indicator: rgb(var(--c-primary));
+
+    /* C · FIXED: alerts and data-state language (shape and marker in addition to colour) */
+    --ds-alert-bar: 5px;
+    --ds-state-bar: 4px;
+    --ds-mark-current: '●';
+    --ds-mark-baseline: '○';
+    --ds-mark-contradictory: '≠';
+    --ds-mark-stale: '↻';
+    --ds-mark-unclassified: '?';
+  }
+}
